@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elections Revision Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,650&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Layout: sticky left contents rail with progress, single reading column of section cards */
+  --ink: #16202e;
+  --muted: #566274;
+  --paper: #f4f6f8;
+  --card: #ffffff;
+  --line: #d9dfe6;
+  --accent: #1d5fa8;
+  --accent-soft: #e5eef8;
+  --formula: #fff7e6;
+  --formula-line: #e9c46a;
+  --good: #217a4b;
+  --good-soft: #e3f3ea;
+  --display: "Literata", Georgia, "Times New Roman", serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ink: #e6ebf1; --muted: #9aa7b8; --paper: #0f141b; --card: #171e28; --line: #2a3443;
+    --accent: #7db3ee; --accent-soft: #1b2b40; --formula: #2a2414; --formula-line: #8a6d24;
+    --good: #6fd29b; --good-soft: #17301f; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --ink: #e6ebf1; --muted: #9aa7b8; --paper: #0f141b; --card: #171e28; --line: #2a3443;
+  --accent: #7db3ee; --accent-soft: #1b2b40; --formula: #2a2414; --formula-line: #8a6d24;
+  --good: #6fd29b; --good-soft: #17301f; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--paper); color: var(--ink); font: 16px/1.65 var(--body); }
+a { color: var(--accent); }
+.wrap { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 32px; max-width: 1120px; margin: 0 auto; padding: 28px 20px 60px; }
+aside { position: sticky; top: 20px; align-self: start; display: grid; gap: 14px; }
+aside h2 { font: 600 13px/1.3 var(--body); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0; }
+.progress { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: grid; gap: 8px; }
+.bar { height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+.bar span { display: block; height: 100%; width: 0; background: var(--good); transition: width .3s; }
+.progress p { margin: 0; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+nav ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+nav a { display: flex; gap: 8px; align-items: baseline; padding: 6px 8px; border-radius: 6px; text-decoration: none; color: var(--ink); font-size: 14px; line-height: 1.35; }
+nav a:hover, nav a:focus-visible { background: var(--accent-soft); outline: none; }
+nav a .tick { width: 14px; flex: none; color: var(--good); font-weight: 600; }
+main { display: grid; gap: 28px; min-width: 0; }
+header.top h1 { font: 650 clamp(28px, 4vw, 40px)/1.15 var(--display); margin: 0 0 8px; text-wrap: balance; }
+header.top p { margin: 0 0 6px; color: var(--muted); max-width: 68ch; }
+.howto { background: var(--accent-soft); border-radius: 10px; padding: 14px 18px; max-width: 70ch; }
+.howto ul { margin: 6px 0 0; padding-left: 20px; }
+section.unit { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 26px 28px; scroll-margin-top: 16px; }
+section.unit.done { border-color: var(--good); }
+section.unit > h2 { font: 650 24px/1.25 var(--display); margin: 0 0 12px; text-wrap: balance; display: flex; gap: 12px; align-items: baseline; }
+section.unit > h2 .num { font: 500 15px var(--mono); color: var(--accent); }
+h3 { font: 600 17px/1.3 var(--body); margin: 22px 0 8px; }
+p, li { max-width: 72ch; }
+ul, ol { padding-left: 22px; }
+li { margin: 4px 0; }
+.formula { background: var(--formula); border-left: 4px solid var(--formula-line); padding: 10px 16px; margin: 14px 0; font: 500 18px/1.5 var(--mono); border-radius: 0 8px 8px 0; overflow-x: auto; }
+.formula small { display: block; font: 400 13px var(--body); color: var(--muted); }
+.example { border: 1px dashed var(--line); border-radius: 8px; padding: 10px 16px; margin: 14px 0; }
+.example strong:first-child { color: var(--accent); }
+.tablewrap { overflow-x: auto; margin: 12px 0; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th, td { border-bottom: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+th { font-weight: 600; background: var(--accent-soft); }
+figure { margin: 16px 0; }
+figure svg { width: 100%; max-width: 560px; height: auto; display: block; }
+figcaption { font-size: 13px; color: var(--muted); }
+svg .stroke { stroke: var(--ink); }
+svg .fillink { fill: var(--ink); }
+svg .acc { stroke: var(--accent); fill: none; }
+svg .accfill { fill: var(--accent); }
+svg text { fill: var(--ink); font: 13px var(--body); }
+.check { margin-top: 22px; border-top: 2px solid var(--accent); padding-top: 14px; }
+.check h3 { margin-top: 0; color: var(--accent); }
+.check > ol { display: grid; gap: 12px; padding-left: 24px; }
+.check li { max-width: 74ch; }
+.star { color: #c48a12; font-weight: 600; }
+details { margin-top: 6px; }
+summary { cursor: pointer; color: var(--accent); font-size: 14px; font-weight: 500; width: fit-content; }
+summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+details .ans { background: var(--good-soft); border-radius: 8px; padding: 8px 12px; margin-top: 6px; font-size: 15px; }
+.done-row { margin-top: 18px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.done-btn { font: 500 15px var(--body); padding: 9px 16px; border-radius: 8px; border: 1px solid var(--good); background: transparent; color: var(--good); cursor: pointer; }
+.done-btn:hover { background: var(--good-soft); }
+.done-btn:focus-visible { outline: 2px solid var(--good); outline-offset: 2px; }
+.done-btn[aria-pressed="true"] { background: var(--good); color: var(--card); }
+.done-row span { font-size: 14px; color: var(--muted); }
+.traps li { margin: 8px 0; }
+@media (max-width: 860px) {
+  .wrap { grid-template-columns: 1fr; }
+  aside { position: static; }
+  section.unit { padding: 20px 18px; }
+}
+@media (prefers-reduced-motion: reduce) { .bar span { transition: none; } }
+
+sup { font-size: .72em; line-height: 0; }
+.formula sup { font-size: .7em; }
+
+.formula.text { font: 500 16px/1.6 var(--body); }
+.formula.text strong { font-weight: 600; }
+.timeline { list-style: none; padding: 0; margin: 14px 0; border-left: 3px solid var(--accent); }
+.timeline li { position: relative; padding: 4px 0 4px 18px; margin: 0; max-width: 72ch; }
+.timeline li::before { content: ""; position: absolute; left: -8px; top: 12px; width: 13px; height: 13px; border-radius: 50%; background: var(--card); border: 3px solid var(--accent); }
+.timeline b { font-family: var(--mono); font-weight: 500; color: var(--accent); margin-right: 6px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<aside>
+  <div class="progress">
+    <h2>Your progress</h2>
+    <div class="bar"><span id="bar"></span></div>
+    <p id="count">0 sections complete</p>
+  </div>
+  <nav aria-label="Sections">
+    <h2>Sections</h2>
+    <ol id="toc"></ol>
+  </nav>
+</aside>
+<main>
+<header class="top">
+  <h1>Elections</h1>
+  <p>Class 9 Social Science (Political Science), Chapter 7. Revision notes covering the whole chapter: why elections matter, electoral systems, election laws, the Election Commission of India, political parties and the challenges to free and fair elections.</p>
+  <div class="howto">
+    <strong>How to use these notes</strong>
+    <ul>
+      <li>Read a section, then answer its quick-check questions on paper before opening the answers.</li>
+      <li>Questions marked <span class="star">★</span> are higher-order (HOTS) questions of the kind set in CBSE case-based and long-answer sections.</li>
+      <li>Press <em>Mark section complete</em> only when you got every question right. Then move on.</li>
+    </ul>
+  </div>
+</header>
+
+<section class="unit" id="why" data-title="Why elections matter">
+<h2><span class="num">01</span>Why elections matter</h2>
+
+<p>Regular and periodic elections lie at the core of democracy. Our vote is the main way we choose representatives and hold them <strong>accountable</strong>. A government cannot stay beyond its term without a fresh mandate, and a contest with only one party offers no real choice.</p>
+<div class="formula text">Elections ensure <strong>accountability · representation · legitimacy · equality</strong></div>
+<div class="tablewrap"><table>
+<thead><tr><th>Type</th><th>Meaning</th><th>Used for</th></tr></thead>
+<tbody>
+<tr><td>Direct election</td><td>Citizens vote for their representatives themselves</td><td>Lok Sabha, Vidhan Sabha, local bodies (Panchayats, municipal corporations) — every 5 years</td></tr>
+<tr><td>Indirect election</td><td>Citizens elect representatives, who then elect the leaders</td><td>President, Vice President, Rajya Sabha</td></tr>
+</tbody></table></div>
+<p><strong>Psephology</strong> is the scientific study of elections, from the Greek <em>psēphos</em> (pebble) — pebbles were used for voting in ancient Greece.</p>
+
+<div class="check">
+<h3>Quick check</h3>
+<ol>
+<li>Give two reasons why elections are important in a democracy.
+<details><summary>Show answer</summary><div class="ans">Any two: they make representatives accountable, ensure representation, give the government legitimacy, and give every citizen an equal voice.</div></details></li>
+<li>Is the President of India directly or indirectly elected?
+<details><summary>Show answer</summary><div class="ans">Indirectly.</div></details></li>
+<li>What does psephology mean and where does the word come from?
+<details><summary>Show answer</summary><div class="ans">The scientific study of elections; from the Greek <em>psēphos</em>, meaning pebble, used for voting in ancient Greece.</div></details></li>
+<li><span class="star">★</span> Why is an election with only one party contesting not truly democratic?
+<details><summary>Show answer</summary><div class="ans">Voters have no real choice, so they cannot express preference or replace those in power; the vote loses its meaning.</div></details></li>
+</ol>
+<div class="done-row"><button class="done-btn" type="button" aria-pressed="false">Mark section complete</button><span>Got all 4 right?</span></div>
+</div>
+</section>
+
+<section class="unit" id="systems" data-title="Electoral systems">
+<h2><span class="num">02</span>Electoral systems</h2>
+
+<p>An electoral system is the method of turning votes into seats. The framers of our Constitution chose the <strong>plurality system</strong>, or <strong>First-Past-The-Post (FPTP)</strong>.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>System</th><th>How it works</th><th>Textbook example</th></tr></thead>
+<tbody>
+<tr><td>FPTP (plurality)</td><td>One vote for one candidate per constituency; the candidate with the <strong>most</strong> votes wins, even below 50%</td><td>Haritbhumi: A 40%, B 35%, C 25% → A wins</td></tr>
+<tr><td>Majority system</td><td>Winner needs <strong>more than 50%</strong>; otherwise the top two face a second round</td><td>Ratnadweep: X 45%, Y 40%, Z 15% → round 2, Y wins with 55%</td></tr>
+<tr><td>Proportional Representation (PR)</td><td>Vote for a party; seats shared <strong>in proportion</strong> to votes</td><td>Swarnalok (100 seats): M 40%, N 35%, O 15%, P 10% → 40, 35, 15, 10 seats</td></tr>
+</tbody></table></div>
+<ul>
+  <li><strong>FPTP:</strong> Lok Sabha and Vidhan Sabha.</li>
+  <li><strong>PR:</strong> Rajya Sabha, President, Vice President.</li>
+  <li><strong>PR by single transferable vote (STV):</strong> Vidhan Parishad.</li>
+</ul>
+<div class="formula">Quota = Total valid votes ÷ (Seats to be filled + 1) + 1<small>the minimum number of votes a candidate needs to win under STV</small></div>
+<div class="example"><strong>Example.</strong> 4,000 valid votes, 3 seats: 4000 ÷ 4 + 1 = <strong>1,001</strong> votes needed.</div>
+<p><strong>STV counting:</strong> voters mark preferences → first preferences counted; those reaching the quota are elected → the lowest candidate is eliminated and their votes go to second preferences → repeat until all seats are filled.</p>
+<h3>Bicameral states</h3>
+<p>Six states have both a <strong>Vidhan Parishad</strong> (Legislative Council) and a Vidhan Sabha: <strong>Andhra Pradesh, Bihar, Karnataka, Maharashtra, Telangana, Uttar Pradesh</strong>. Parishad members are elected by MLAs, local bodies, graduates and teachers; some are nominated by the Governor (art, science, social service, literature, co-operatives).</p>
+
+<div class="check">
+<h3>Quick check</h3>
+<ol>
+<li>Which system is used for Lok Sabha elections?
+<details><summary>Show answer</summary><div class="ans">First-Past-The-Post.</div></details></li>
+<li>Under the majority system, what happens if no one gets more than 50%?
+<details><summary>Show answer</summary><div class="ans">The top two candidates contest a second round.</div></details></li>
+<li>Find the STV quota for 6,000 valid votes and 2 seats.
+<details><summary>Show answer</summary><div class="ans">6000 ÷ 3 + 1 = 2,001 votes.</div></details></li>
+<li>Name any three states with a Vidhan Parishad.
+<details><summary>Show answer</summary><div class="ans">Any three of Andhra Pradesh, Bihar, Karnataka, Maharashtra, Telangana, Uttar Pradesh.</div></details></li>
+<li><span class="star">★</span> A party wins 40% of votes everywhere. Under FPTP it may win most seats; under PR it gets 40% of seats. Why?
+<details><summary>Show answer</summary><div class="ans">FPTP gives each seat to whoever is ahead, however small the lead, so a party leading in many constituencies wins far more seats than its vote share. PR allots seats in direct proportion to votes.</div></details></li>
+</ol>
+<div class="done-row"><button class="done-btn" type="button" aria-pressed="false">Mark section complete</button><span>Got all 5 right?</span></div>
+</div>
+</section>
+
+<section class="unit" id="laws" data-title="Election laws and delimitation">
+<h2><span class="num">03</span>Election laws and delimitation</h2>
+
+<div class="tablewrap"><table>
+<thead><tr><th>Law</th><th>Deals with</th></tr></thead>
+<tbody>
+<tr><td>Representation of the People Act, <strong>1950</strong></td><td>Allocation of seats, delimitation, preparing and revising electoral rolls, the right to vote of every citizen above 18</td></tr>
+<tr><td>Representation of the People Act, <strong>1951</strong></td><td>Conduct of elections: nominations, campaigns, voting, disputes; <strong>electoral offences and corrupt practices</strong></td></tr>
+<tr><td>Presidential and Vice-Presidential Act, 1952</td><td>Elections to these two offices</td></tr>
+</tbody></table></div>
+<h3>Corrupt practices (RPA 1951)</h3>
+<ul>
+  <li>Any gift, offer or promise to make a person contest, withdraw, vote or not vote.</li>
+  <li>Appealing for votes on the basis of religion, caste, race, community or language.</li>
+  <li>Taking help from government staff: gazetted officers, judges, magistrates, armed forces, police, excise officers.</li>
+</ul>
+<h3>Delimitation</h3>
+<div class="formula text">Delimitation = fixing the number of seats and the boundaries of constituencies<small>so that the ratio of seats to population is as equal as possible</small></div>
+<ul>
+  <li>Without it, one MP might represent 5 lakh people and another 25 lakh.</li>
+  <li>Mandated by <strong>Article 82</strong>. Four Delimitation Commissions: <strong>1952, 1963, 1973, 2002</strong>.</li>
+</ul>
+
+<div class="check">
+<h3>Quick check</h3>
+<ol>
+<li>Which Act deals with electoral rolls?
+<details><summary>Show answer</summary><div class="ans">The Representation of the People Act, 1950.</div></details></li>
+<li>Name two corrupt practices under the RPA 1951.
+<details><summary>Show answer</summary><div class="ans">Any two: gifts or promises to influence voting; appeals on religion, caste, race, community or language; using government staff for a candidate.</div></details></li>
+<li>Which Article provides for the Delimitation Commission, and how many have there been?
+<details><summary>Show answer</summary><div class="ans">Article 82; four (1952, 1963, 1973, 2002).</div></details></li>
+<li><span class="star">★</span> Why must constituency boundaries change over time?
+<details><summary>Show answer</summary><div class="ans">Population grows and shifts unevenly; without redrawing, some MPs would represent far more people than others, defeating equal representation.</div></details></li>
+</ol>
+<div class="done-row"><button class="done-btn" type="button" aria-pressed="false">Mark section complete</button><span>Got all 4 right?</span></div>
+</div>
+</section>
+
+<section class="unit" id="eci" data-title="The Election Commission of India">
+<h2><span class="num">04</span>The Election Commission of India</h2>
+
+<div class="formula text">ECI: autonomous, permanent constitutional body set up on <strong>25 January 1950</strong> · <strong>Articles 324–329</strong><small>25 January is celebrated as National Voters' Day</small></div>
+<ul>
+  <li>Conducts elections to the Lok Sabha, Rajya Sabha, Vidhan Sabha, Vidhan Parishad, President and Vice President.</li>
+  <li>In each state: a <strong>Chief Electoral Officer</strong>, appointed by the ECI from civil servants in consultation with the state government. DMs, SDMs and Tahsildars serve as District Election Officers, Returning Officers and Electoral Registration Officers.</li>
+</ul>
+<h3>Functions</h3>
+<ol>
+  <li><strong>Prepares electoral rolls</strong> through house-to-house enumeration, polling-station-wise. The <strong>Special Intensive Revision (SIR)</strong> adds eligible voters (especially those just turned 18) and deletes names for death, change of residence, duplicate entry or being permanently untraceable; claims and objections are settled before the final roll.</li>
+  <li><strong>Fixes the election schedule</strong>, considering weather, the farming cycle, exams and festivals.</li>
+  <li><strong>Registers parties and allots symbols</strong>; classifies them as national, state or registered-unrecognised; insists on inner-party elections; acts as a <strong>quasi-judicial</strong> body in recognition and symbol disputes.</li>
+  <li><strong>Ensures free, fair and inclusive elections.</strong></li>
+</ol>
+<div class="tablewrap"><table>
+<thead><tr><th>Initiative</th><th>For / purpose</th></tr></thead>
+<tbody>
+<tr><td>Home voting</td><td>Senior citizens above <strong>85</strong> and PwDs with 40% benchmark disability (all-India from 2024)</td></tr>
+<tr><td>EVM with Braille</td><td>Visually impaired voters</td></tr>
+<tr><td>ETPBS</td><td><strong>Service voters</strong> cast postal ballots electronically from outside their constituency</td></tr>
+<tr><td>Saksham</td><td>PwDs: registration, finding polling stations</td></tr>
+<tr><td>Voter Helpline</td><td>Registration, transposition, verification, election news</td></tr>
+<tr><td>cVIGIL</td><td>Citizens report Model Code of Conduct violations; flying squads act fast</td></tr>
+<tr><td>Suvidha</td><td>Candidates: nomination forms, permissions for rallies, vehicles, loudspeakers</td></tr>
+<tr><td>ERONET</td><td>Processing forms, maintaining e-rolls</td></tr>
+<tr><td>Sugam</td><td>Managing vehicles requisitioned for election work</td></tr>
+</tbody></table></div>
+<p>India had over <strong>96.8 crore</strong> eligible voters in 2024. Through the <strong>IEVP</strong>, the ECI has MoUs with 28 election bodies and three international organisations (IFES, International IDEA, the UN).</p>
+
+<div class="check">
+<h3>Quick check</h3>
+<ol>
+<li>When was the ECI set up, and which Articles deal with it?
+<details><summary>Show answer</summary><div class="ans">25 January 1950; Articles 324 to 329.</div></details></li>
+<li>What does SIR do?
+<details><summary>Show answer</summary><div class="ans">It updates, verifies and corrects electoral rolls: adds every eligible voter and removes ineligible names.</div></details></li>
+<li>Which app would a citizen use to report a Model Code of Conduct violation?
+<details><summary>Show answer</summary><div class="ans">cVIGIL.</div></details></li>
+<li>Who are served by ETPBS?
+<details><summary>Show answer</summary><div class="ans">Service voters, who vote electronically from outside their constituency.</div></details></li>
+<li><span class="star">★</span> Why does the ECI consider exams and the farming cycle when fixing election dates?
+<details><summary>Show answer</summary><div class="ans">To make sure voters, students, teachers (often on duty) and farmers are free to take part, so turnout and fairness do not suffer.</div></details></li>
+</ol>
+<div class="done-row"><button class="done-btn" type="button" aria-pressed="false">Mark section complete</button><span>Got all 5 right?</span></div>
+</div>
+</section>
+
+<section class="unit" id="parties" data-title="Political parties">
+<h2><span class="num">05</span>Political parties</h2>
+
+<ul>
+  <li><strong>Roles:</strong> organise public opinion, campaign on issues, offer voters meaningful choices, help voters make informed decisions, contest elections and prepare manifestos. The winner forms the government; the opposition ensures accountability.</li>
+  <li>India has a <strong>multi-party system</strong>, reflecting its diversity of languages, cultures, religions and regions.</li>
+  <li><strong>Independent candidates</strong> (not in any party) can also contest.</li>
+  <li><strong>Defection:</strong> leaving, or acting against, the party on whose ticket one was elected. Seen as <em>political opportunism</em> by some, as <em>following one's conscience</em> by others.</li>
+</ul>
+<div class="formula text">Anti-Defection Law: <strong>52nd Amendment, 1985</strong><small>A member who gives up party membership or defies the whip can be disqualified; the Speaker or Chairman decides.</small></div>
+<div class="tablewrap"><table>
+<thead><tr><th>National party (any one)</th><th>State party (any one)</th></tr></thead>
+<tbody>
+<tr><td>6% votes in 4+ states (Lok Sabha or Assembly) <strong>and</strong> 4 Lok Sabha seats</td><td>6% votes in Assembly election <strong>and</strong> 2 Assembly seats</td></tr>
+<tr><td>2% of Lok Sabha seats, from at least 3 states</td><td>6% votes in Lok Sabha election from the state <strong>and</strong> 1 Lok Sabha seat</td></tr>
+<tr><td>Recognised as a state party in 4 states</td><td>3% of Assembly seats or 3 seats, whichever is more</td></tr>
+<tr><td></td><td>1 Lok Sabha seat for every 25 seats allotted to the state</td></tr>
+<tr><td></td><td>8% of valid votes in the state (Lok Sabha or Assembly)</td></tr>
+</tbody></table></div>
+<p><strong>RUPP</strong> (Registered Unrecognised Political Parties): have not won enough votes for recognition, or have never contested since registration.</p>
+<p><strong>Coalitions:</strong> single-party dominance ended in 1967. The <strong>Janata Party</strong> formed the first national coalition in <strong>1977</strong>, after the Emergency (1975–77). Since the late 1990s the main alliances have been the NDA (led by the BJP) and the UPA (led by the INC), reconstituted in 2023 as INDIA.</p>
+
+<h3>Challenges to free and fair elections</h3>
+<p>Misinformation, fake news, intimidation and inducements threaten elections. The ECI responds with the RPA 1950 and 1951, the <strong>Model Code of Conduct</strong>, <strong>EVMs</strong>, <strong>VVPAT</strong> (a printed slip that lets the voter verify their vote), voter-awareness campaigns and citizen vigilance.</p>
+
+<div class="check">
+<h3>Quick check</h3>
+<ol>
+<li>Give three roles of political parties.
+<details><summary>Show answer</summary><div class="ans">Any three: organise public opinion; campaign on issues; offer meaningful choices; contest elections; form government or act as opposition.</div></details></li>
+<li>Through which amendment was the Anti-Defection Law passed?
+<details><summary>Show answer</summary><div class="ans">The 52nd Constitutional Amendment Act, 1985.</div></details></li>
+<li>A party is a state party in four states. Can it be a national party?
+<details><summary>Show answer</summary><div class="ans">Yes — recognition as a state party in at least four states is one criterion for a national party.</div></details></li>
+<li>Which party formed the first coalition government at the national level?
+<details><summary>Show answer</summary><div class="ans">The Janata Party, in 1977.</div></details></li>
+<li><span class="star">★</span> A party wins 7% of the votes and 3 seats in a state Assembly election. Does it qualify as a state party?
+<details><summary>Show answer</summary><div class="ans">Yes: it meets the criterion of at least 6% of valid votes plus at least 2 Assembly seats.</div></details></li>
+</ol>
+<div class="done-row"><button class="done-btn" type="button" aria-pressed="false">Mark section complete</button><span>Got all 5 right?</span></div>
+</div>
+
+</section>
+
+<section class="unit" id="traps" data-title="Common mistakes">
+<h2><span class="num">✓</span>Common mistakes to avoid</h2>
+<ul class="traps">
+  <li><strong>Rajya Sabha is indirectly elected</strong>, not by FPTP.</li>
+  <li><strong>FPTP does not need 50%.</strong> That is the majority system.</li>
+  <li><strong>RPA 1950 = rolls and seats; RPA 1951 = conduct of elections and corrupt practices.</strong></li>
+  <li><strong>Home voting is for those above 85</strong> (and PwDs with 40% disability), not above 60.</li>
+  <li><strong>ETPBS is for service voters,</strong> not for persons with disabilities.</li>
+  <li><strong>The Speaker or Chairman decides</strong> defection cases, not the Election Commission.</li>
+  <li><strong>STV quota formula:</strong> divide by (seats + 1), then add 1.</li>
+  <li><strong>National Voters' Day is 25 January</strong>, the ECI's foundation day — not 26 January.</li>
+</ul>
+</section>
+
+</main>
+</div>
+<script>
+(function () {
+  var KEY = "sst9-elections-done";
+  var sections = Array.prototype.slice.call(document.querySelectorAll("section.unit[data-title]")).filter(function (s) { return s.querySelector(".done-btn"); });
+  var toc = document.getElementById("toc");
+  var done = {};
+  try { done = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { done = {}; }
+  var links = {};
+  document.querySelectorAll("section.unit[data-title]").forEach(function (s, i) {
+    var li = document.createElement("li");
+    var a = document.createElement("a");
+    a.href = "#" + s.id;
+    var t = document.createElement("span"); t.className = "tick"; t.setAttribute("aria-hidden", "true");
+    var label = document.createElement("span"); label.textContent = s.getAttribute("data-title");
+    a.appendChild(t); a.appendChild(label);
+    li.appendChild(a); toc.appendChild(li);
+    links[s.id] = t;
+  });
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} }
+  function render() {
+    var n = 0;
+    sections.forEach(function (s) {
+      var on = !!done[s.id];
+      if (on) n++;
+      s.classList.toggle("done", on);
+      var b = s.querySelector(".done-btn");
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.textContent = on ? "Section complete ✓ (click to undo)" : "Mark section complete";
+      if (links[s.id]) links[s.id].textContent = on ? "✓" : "";
+    });
+    document.getElementById("bar").style.width = (n / sections.length * 100) + "%";
+    document.getElementById("count").textContent = n + " of " + sections.length + " sections complete";
+  }
+  sections.forEach(function (s, i) {
+    s.querySelector(".done-btn").addEventListener("click", function () {
+      done[s.id] = !done[s.id];
+      save(); render();
+      if (done[s.id] && sections[i + 1]) {
+        sections[i + 1].scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      }
+    });
+  });
+  render();
+})();
+</script>
+</body>
+</html>

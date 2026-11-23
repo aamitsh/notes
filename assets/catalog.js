@@ -2,7 +2,7 @@
 // Add notes/tests by dropping files into chapter folders, then run: npm run build
 window.CATALOG = {
   "title": "Class 9 Revision Notes",
-  "tagline": "CBSE Class 9 Physics, Chemistry and Maths: chapter notes and practice test papers, following the new NCERT books (2026-27).",
+  "tagline": "CBSE Class 9 Physics, Chemistry, Maths and Social Science: chapter notes and practice test papers, following the new NCERT books (2026-27).",
   "newForDays": 14,
   "subjects": [
     {
@@ -279,6 +279,97 @@ window.CATALOG = {
             }
           ],
           "updated": "2026-11-13"
+        }
+      ]
+    },
+    {
+      "id": "social-science",
+      "name": "Social Science",
+      "icon": "🌍",
+      "chapters": [
+        {
+          "num": 2,
+          "title": "Shaping of the Earth's Surface",
+          "notes": [
+            {
+              "href": "social-science/02-shaping-of-the-earths-surface/Shaping_of_Earth_Revision_Notes.html",
+              "label": "Notes"
+            }
+          ],
+          "tests": [
+            {
+              "href": "social-science/02-shaping-of-the-earths-surface/Shaping_Earth_Test_SetA.pdf",
+              "label": "Set A"
+            },
+            {
+              "href": "social-science/02-shaping-of-the-earths-surface/Shaping_Earth_Test_SetB.pdf",
+              "label": "Set B"
+            }
+          ],
+          "updated": "2026-11-23"
+        },
+        {
+          "num": 4,
+          "title": "Early Humans and Beginning of Civilisation",
+          "notes": [
+            {
+              "href": "social-science/04-early-humans-and-beginning-of-civilisation/Early_Humans_Revision_Notes.html",
+              "label": "Notes"
+            }
+          ],
+          "tests": [
+            {
+              "href": "social-science/04-early-humans-and-beginning-of-civilisation/Early_Humans_Test_SetA.pdf",
+              "label": "Set A"
+            },
+            {
+              "href": "social-science/04-early-humans-and-beginning-of-civilisation/Early_Humans_Test_SetB.pdf",
+              "label": "Set B"
+            }
+          ],
+          "updated": "2026-11-23"
+        },
+        {
+          "num": 7,
+          "title": "Elections",
+          "notes": [
+            {
+              "href": "social-science/07-elections/Elections_Revision_Notes.html",
+              "label": "Notes"
+            }
+          ],
+          "tests": [
+            {
+              "href": "social-science/07-elections/Elections_Test_SetA.pdf",
+              "label": "Set A"
+            },
+            {
+              "href": "social-science/07-elections/Elections_Test_SetB.pdf",
+              "label": "Set B"
+            }
+          ],
+          "updated": "2026-11-23"
+        },
+        {
+          "num": 9,
+          "title": "The Price Puzzle: What Drives the Market",
+          "notes": [
+            {
+              "href": "social-science/09-the-price-puzzle/Price_Puzzle_Revision_Notes.html",
+              "label": "Notes"
+            }
+          ],
+          "tests": [
+            {
+              "href": "social-science/09-the-price-puzzle/Price_Puzzle_Test_SetA.pdf",
+              "label": "Set A"
+            },
+            {
+              "href": "social-science/09-the-price-puzzle/Price_Puzzle_Test_SetB.pdf",
+              "label": "Set B"
+            }
+          ],
+          "updated": "2026-11-23"
         }
       ]
     }

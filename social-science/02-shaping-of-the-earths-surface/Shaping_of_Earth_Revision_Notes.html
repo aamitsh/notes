@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shaping of the Earth Revision Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,650&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Layout: sticky left contents rail with progress, single reading column of section cards */
+  --ink: #16202e;
+  --muted: #566274;
+  --paper: #f4f6f8;
+  --card: #ffffff;
+  --line: #d9dfe6;
+  --accent: #1d5fa8;
+  --accent-soft: #e5eef8;
+  --formula: #fff7e6;
+  --formula-line: #e9c46a;
+  --good: #217a4b;
+  --good-soft: #e3f3ea;
+  --display: "Literata", Georgia, "Times New Roman", serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ink: #e6ebf1; --muted: #9aa7b8; --paper: #0f141b; --card: #171e28; --line: #2a3443;
+    --accent: #7db3ee; --accent-soft: #1b2b40; --formula: #2a2414; --formula-line: #8a6d24;
+    --good: #6fd29b; --good-soft: #17301f; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --ink: #e6ebf1; --muted: #9aa7b8; --paper: #0f141b; --card: #171e28; --line: #2a3443;
+  --accent: #7db3ee; --accent-soft: #1b2b40; --formula: #2a2414; --formula-line: #8a6d24;
+  --good: #6fd29b; --good-soft: #17301f; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--paper); color: var(--ink); font: 16px/1.65 var(--body); }
+a { color: var(--accent); }
+.wrap { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 32px; max-width: 1120px; margin: 0 auto; padding: 28px 20px 60px; }
+aside { position: sticky; top: 20px; align-self: start; display: grid; gap: 14px; }
+aside h2 { font: 600 13px/1.3 var(--body); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0; }
+.progress { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: grid; gap: 8px; }
+.bar { height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+.bar span { display: block; height: 100%; width: 0; background: var(--good); transition: width .3s; }
+.progress p { margin: 0; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+nav ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+nav a { display: flex; gap: 8px; align-items: baseline; padding: 6px 8px; border-radius: 6px; text-decoration: none; color: var(--ink); font-size: 14px; line-height: 1.35; }
+nav a:hover, nav a:focus-visible { background: var(--accent-soft); outline: none; }
+nav a .tick { width: 14px; flex: none; color: var(--good); font-weight: 600; }
+main { display: grid; gap: 28px; min-width: 0; }
+header.top h1 { font: 650 clamp(28px, 4vw, 40px)/1.15 var(--display); margin: 0 0 8px; text-wrap: balance; }
+header.top p { margin: 0 0 6px; color: var(--muted); max-width: 68ch; }
+.howto { background: var(--accent-soft); border-radius: 10px; padding: 14px 18px; max-width: 70ch; }
+.howto ul { margin: 6px 0 0; padding-left: 20px; }
+section.unit { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 26px 28px; scroll-margin-top: 16px; }
+section.unit.done { border-color: var(--good); }
+section.unit > h2 { font: 650 24px/1.25 var(--display); margin: 0 0 12px; text-wrap: balance; display: flex; gap: 12px; align-items: baseline; }
+section.unit > h2 .num { font: 500 15px var(--mono); color: var(--accent); }
+h3 { font: 600 17px/1.3 var(--body); margin: 22px 0 8px; }
+p, li { max-width: 72ch; }
+ul, ol { padding-left: 22px; }
+li { margin: 4px 0; }
+.formula { background: var(--formula); border-left: 4px solid var(--formula-line); padding: 10px 16px; margin: 14px 0; font: 500 18px/1.5 var(--mono); border-radius: 0 8px 8px 0; overflow-x: auto; }
+.formula small { display: block; font: 400 13px var(--body); color: var(--muted); }
+.example { border: 1px dashed var(--line); border-radius: 8px; padding: 10px 16px; margin: 14px 0; }
+.example strong:first-child { color: var(--accent); }
+.tablewrap { overflow-x: auto; margin: 12px 0; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th, td { border-bottom: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+th { font-weight: 600; background: var(--accent-soft); }
+figure { margin: 16px 0; }
+figure svg { width: 100%; max-width: 560px; height: auto; display: block; }
+figcaption { font-size: 13px; color: var(--muted); }
+svg .stroke { stroke: var(--ink); }
+svg .fillink { fill: var(--ink); }
+svg .acc { stroke: var(--accent); fill: none; }
+svg .accfill { fill: var(--accent); }
+svg text { fill: var(--ink); font: 13px var(--body); }
+.check { margin-top: 22px; border-top: 2px solid var(--accent); padding-top: 14px; }
+.check h3 { margin-top: 0; color: var(--accent); }
+.check > ol { display: grid; gap: 12px; padding-left: 24px; }
+.check li { max-width: 74ch; }
+.star { color: #c48a12; font-weight: 600; }
+details { margin-top: 6px; }
+summary { cursor: pointer; color: var(--accent); font-size: 14px; font-weight: 500; width: fit-content; }
+summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+details .ans { background: var(--good-soft); border-radius: 8px; padding: 8px 12px; margin-top: 6px; font-size: 15px; }
+.done-row { margin-top: 18px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.done-btn { font: 500 15px var(--body); padding: 9px 16px; border-radius: 8px; border: 1px solid var(--good); background: transparent; color: var(--good); cursor: pointer; }
+.done-btn:hover { background: var(--good-soft); }
+.done-btn:focus-visible { outline: 2px solid var(--good); outline-offset: 2px; }
+.done-btn[aria-pressed="true"] { background: var(--good); color: var(--card); }
+.done-row span { font-size: 14px; color: var(--muted); }
+.traps li { margin: 8px 0; }
+@media (max-width: 860px) {
+  .wrap { grid-template-columns: 1fr; }
+  aside { position: static; }
+  section.unit { padding: 20px 18px; }
+}
+@media (prefers-reduced-motion: reduce) { .bar span { transition: none; } }
+
+sup { font-size: .72em; line-height: 0; }
+.formula sup { font-size: .7em; }
+
+.formula.text { font: 500 16px/1.6 var(--body); }
+.formula.text strong { font-weight: 600; }
+.timeline { list-style: none; padding: 0; margin: 14px 0; border-left: 3px solid var(--accent); }
+.timeline li { position: relative; padding: 4px 0 4px 18px; margin: 0; max-width: 72ch; }
+.timeline li::before { content: ""; position: absolute; left: -8px; top: 12px; width: 13px; height: 13px; border-radius: 50%; background: var(--card); border: 3px solid var(--accent); }
+.timeline b { font-family: var(--mono); font-weight: 500; color: var(--accent); margin-right: 6px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<aside>
+  <div class="progress">
+    <h2>Your progress</h2>
+    <div class="bar"><span id="bar"></span></div>
+    <p id="count">0 sections complete</p>
+  </div>
+  <nav aria-label="Sections">
+    <h2>Sections</h2>
+    <ol id="toc"></ol>
+  </nav>
+</aside>
+<main>
+<header class="top">
+  <h1>Shaping of the Earth's Surface</h1>
+  <p>Class 9 Social Science (Geography), Chapter 2. Revision notes covering the whole chapter: the Earth's interior, plate tectonics, weathering and erosion, the landforms made by each agent of gradation, and landform-related disasters.</p>
+  <div class="howto">
+    <strong>How to use these notes</strong>
+    <ul>
+      <li>Read a section, then answer its quick-check questions on paper before opening the answers.</li>
+      <li>Questions marked <span class="star">★</span> are higher-order (HOTS) questions of the kind set in CBSE case-based and long-answer sections.</li>
+      <li>Press <em>Mark section complete</em> only when you got every question right. Then move on.</li>
+    </ul>
+  </div>
+</header>
+
+<section class="unit" id="interior" data-title="The Earth's interior">
+<h2><span class="num">01</span>The Earth's interior</h2>
+
+<p>The Earth's surface is shaped by two sets of forces. <strong>Internal (endogenic) forces</strong> — plate movement, earthquakes, volcanoes, folding and faulting — build mountains, valleys and ocean basins. <strong>External (exogenic) forces</strong> — weathering, erosion and deposition — slowly wear them down and reshape them.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Layer</th><th>What to remember</th></tr></thead>
+<tbody>
+<tr><td>Crust</td><td>Outermost layer we live on. <strong>30–40 km</strong> thick under continents, <strong>5–7 km</strong> under oceans</td></tr>
+<tr><td>Lithosphere</td><td>Rigid outer layer = <strong>crust + upper mantle</strong>; broken into tectonic plates</td></tr>
+<tr><td>Asthenosphere</td><td>Hot, mobile, <strong>partly molten</strong> layer below the lithosphere; lets the plates move</td></tr>
+<tr><td>Mantle</td><td>Very thick, hot, mostly solid layer between the crust and the outer core</td></tr>
+<tr><td>Outer core</td><td><strong>Fluid</strong>; mainly iron and nickel</td></tr>
+<tr><td>Inner core</td><td><strong>Solid</strong>, hot, spinning metal ball; the densest part of the Earth</td></tr>
+</tbody></table></div>
+<div class="formula text">Lithosphere = crust + upper mantle<small>It floats on the semi-molten asthenosphere</small></div>
+
+<div class="check">
+<h3>Quick check</h3>
+<ol>
+<li>How thick is the crust under continents and under oceans?
+<details><summary>Show answer</summary><div class="ans">About 30–40 km under continents and 5–7 km under oceans.</div></details></li>
+<li>Which layer is fluid and which is solid: the outer core or the inner core?
+<details><summary>Show answer</summary><div class="ans">The outer core is fluid (iron and nickel); the inner core is solid.</div></details></li>
+<li>What is the lithosphere made of?
+<details><summary>Show answer</summary><div class="ans">The crust and the upper part of the mantle.</div></details></li>
+<li><span class="star">★</span> Why is the asthenosphere important for plate tectonics?
+<details><summary>Show answer</summary><div class="ans">It is hot and partly molten, so the rigid lithospheric plates can move slowly over it.</div></details></li>
+</ol>
+<div class="done-row"><button class="done-btn" type="button" aria-pressed="false">Mark section complete</button><span>Got all 4 right?</span></div>
+</div>
+</section>
+
+<section class="unit" id="plates" data-title="Plate tectonics">
+<h2><span class="num">02</span>Plate tectonics</h2>
+
+<p>The theory of plate tectonics, given by <strong>W.J. Morgan</strong>, says the lithosphere is broken into large and small <strong>tectonic plates</strong> that move a few centimetres a year.</p>
+<ul>
+  <li><strong>Types of plates:</strong> continental (carry continents), oceanic (carry ocean floors), mixed (carry both).</li>
+  <li><strong>Seven major plates:</strong> Pacific, Eurasian, African, North American, South American, Indo-Australian, Antarctic.</li>
+</ul>
+<div class="formula text">Why plates move: <strong>convection currents</strong> in the mantle<small>Heat from the core makes hot material rise and cooler material sink; this circulation pushes and pulls the plates.</small></div>
+<div class="tablewrap"><table>
+<thead><tr><th>Boundary</th><th>Plate motion</th><th>Result</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>Convergent</td><td>Towards each other</td><td>Continent–continent: fold mountains. Ocean–continent: oceanic plate sinks below, causing volcanoes and earthquakes</td><td>Himalaya</td></tr>
+<tr><td>Divergent</td><td>Away from each other</td><td>Magma rises and forms new crust; mid-ocean ridges</td><td>Mid-Atlantic Ridge</td></tr>
+<tr><td>Transform</td><td>Slide past each other</td><td>No crust made or destroyed; mainly earthquakes</td><td>San Andreas Fault, USA</td></tr>
+</tbody></table></div>
+<ul>
+  <li>Most earthquakes and volcanoes lie along plate boundaries, especially around the Pacific Ocean: the <strong>Ring of Fire</strong>.</li>
+  <li>India: the 2001 <strong>Gujarat</strong> earthquake caused heavy damage. Varahamihira's <em>Brihatsamhita</em> called earthquakes <em>bhūkampa</em> and linked them to Vayu, Agni, Indra and Varuna.</li>
+  <li>India's only <strong>mud volcano</strong> is on <strong>Baratang Island</strong> (Andaman and Nicobar): mud bubbles out because of underground gas and pressure.</li>
+</ul>
+
+<div class="check">
+<h3>Quick check</h3>
+<ol>
+<li>Name the three types of tectonic plates.
+<details><summary>Show answer</summary><div class="ans">Continental, oceanic and mixed plates.</div></details></li>
+<li>At which boundary is new crust formed? Give an example.
+<details><summary>Show answer</summary><div class="ans">Divergent boundary; the Mid-Atlantic Ridge.</div></details></li>
+<li>What happens when an oceanic plate meets a continental plate?
+<details><summary>Show answer</summary><div class="ans">The oceanic plate sinks beneath the continental plate, causing volcanic activity and earthquakes.</div></details></li>
+<li>What is the Ring of Fire?
+<details><summary>Show answer</summary><div class="ans">The belt of frequent earthquakes and volcanoes around the Pacific Ocean, along plate boundaries.</div></details></li>
+<li><span class="star">★</span> "Plate movements explain the distribution of earthquakes and volcanoes." Explain.
+<details><summary>Show answer</summary><div class="ans">Plates collide, separate or grind past each other at their boundaries. These movements release energy (earthquakes) and let magma rise (volcanoes), so both are concentrated along boundaries such as the Ring of Fire.</div></details></li>
+</ol>
+<div class="done-row"><button class="done-btn" type="button" aria-pressed="false">Mark section complete</button><span>Got all 5 right?</span></div>
+</div>
+</section>
+
+<section class="unit" id="weathering" data-title="Weathering and erosion">
+<h2><span class="num">03</span>Weathering and erosion</h2>
+
+<div class="tablewrap"><table>
+<thead><tr><th>Point</th><th>Weathering</th><th>Erosion</th></tr></thead>
+<tbody>
+<tr><td>Meaning</td><td>Rocks break down <strong>in place</strong></td><td>Material is worn away <strong>and carried</strong> elsewhere</td></tr>
+<tr><td>Movement</td><td>None</td><td>Yes — by water, wind, ice or waves</td></tr>
+<tr><td>Types</td><td>Physical (heating and cooling, frost, wind), chemical (reaction with water, air, acids), biological (roots, animals, microbes)</td><td>Water, wind, glacial, coastal</td></tr>
+<tr><td>Main effect</td><td>Forms <strong>soil</strong></td><td>Creates and destroys landforms; removes fertile topsoil</td></tr>
+</tbody></table></div>
+<h3>How erosion affects livelihoods</h3>
+<ul>
+  <li><strong>Farmers</strong> lose fertile topsoil, so yields fall.</li>
+  <li>People near <strong>rivers and coasts</strong> lose land, houses and roads.</li>
+  <li><strong>Construction and mining</strong> become unsafe as land is destabilised.</li>
+  <li><strong>Tourism and fishing</strong> suffer when beaches, rivers and fertile land are destroyed.</li>
+</ul>
+<h3>Traditional conservation</h3>
+<ul>
+  <li><strong>Contouring:</strong> continuous contour trenches dug along hillside contours to hold rainwater.</li>
+  <li><strong>Bunding:</strong> earthen embankments along contours to slow run-off.</li>
+  <li><strong>Terracing:</strong> level steps cut into hillsides.</li>
+  <li><strong>Check dams</strong> on small streams; the <strong>Zabo system</strong> of Nagaland (earthen bunds on hill slopes).</li>
+  <li>The Sindhu–Sarasvatī people used contouring, bunding, terracing, dams and canals; Kautilya's <em>Arthashastra</em> classified land by fertility.</li>
+</ul>
+
+<div class="check">
+<h3>Quick check</h3>
+<ol>
+<li>Give one difference between weathering and erosion.
+<details><summary>Show answer</summary><div class="ans">Weathering breaks rocks in place without moving them; erosion wears material away and carries it elsewhere.</div></details></li>
+<li>Give an example of biological weathering.
+<details><summary>Show answer</summary><div class="ans">Plant roots growing into cracks in rocks and splitting them apart.</div></details></li>
+<li>How does erosion affect farmers?
+<details><summary>Show answer</summary><div class="ans">It removes the fertile topsoil needed for crops, lowering yields.</div></details></li>
+<li>What is the Zabo system?
+<details><summary>Show answer</summary><div class="ans">An integrated farming system in Nagaland using earthen bunds on hill slopes to conserve soil and water.</div></details></li>
+<li><span class="star">★</span> How are deforestation and erosion linked?
+<details><summary>Show answer</summary><div class="ans">Tree roots bind soil and vegetation slows wind and run-off. Without trees, water and wind carry the soil away easily, so erosion increases.</div></details></li>
+</ol>
+<div class="done-row"><button class="done-btn" type="button" aria-pressed="false">Mark section complete</button><span>Got all 5 right?</span></div>
+</div>
+</section>
+
+<section class="unit" id="water" data-title="Running water and waves">
+<h2><span class="num">04</span>Running water and waves</h2>
+
+<p><strong>Agents of gradation</strong> — running water, glaciers, wind, waves and groundwater — wear down, carry and deposit material, lowering high areas and filling low ones.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>River course</th><th>Main process</th><th>Landforms</th></tr></thead>
+<tbody>
+<tr><td>Upper</td><td>Erosion (steep slope)</td><td>V-shaped valleys, waterfalls, rapids</td></tr>
+<tr><td>Middle</td><td>Lateral erosion and deposition</td><td>Meanders, oxbow lakes, floodplains</td></tr>
+<tr><td>Lower</td><td>Deposition (slow flow)</td><td>Deltas, levees, alluvial fans</td></tr>
+</tbody></table></div>
+<ul>
+  <li><strong>Waterfall:</strong> hard rock on top resists erosion; softer rock below wears away, making a sudden drop and a plunge pool. Uses: tourism, hydroelectricity, recreation, cultural value.</li>
+  <li><strong>Meander:</strong> the river erodes the outer bank and deposits on the inner bank, forming loops. A cut-off loop becomes an <strong>oxbow lake</strong>. Fertile banks support farming and settlement. The Grand Anicut (<strong>Kallanai</strong>, Tamil Nadu) shows river use for irrigation.</li>
+  <li><strong>Delta:</strong> sediment dropped at the river mouth forms a fan-shaped or triangular area split by <strong>distributaries</strong>. Fertile (rice, jute), rich in fish where fresh and salt water mix, dense settlement and trade — but <strong>flood-prone</strong>. Example: the <strong>Sundarbans</strong>.</li>
+</ul>
+<h3>Sea waves</h3>
+<div class="tablewrap"><table>
+<thead><tr><th>Erosional</th><th>Depositional</th></tr></thead>
+<tbody>
+<tr><td>Cliff (steep rock face) · wave-cut platform (flat area as the cliff retreats) · sea cave · arch (caves on two sides of a headland meet) · stack (pillar left when the arch collapses)</td><td>Beach (sand, pebbles along the shore) · sand bar</td></tr>
+</tbody></table></div>
+<p>Beaches support tourism and fishing and act as <strong>natural barriers</strong> against strong waves and coastal erosion.</p>
+
+<div class="check">
+<h3>Quick check</h3>
+<ol>
+<li>Name the landforms of a river's upper course.
+<details><summary>Show answer</summary><div class="ans">V-shaped valleys, waterfalls and rapids.</div></details></li>
+<li>How does an oxbow lake form?
+<details><summary>Show answer</summary><div class="ans">When a meander loop is cut off from the main channel, the abandoned loop becomes an oxbow lake.</div></details></li>
+<li>Why are deltas fertile?
+<details><summary>Show answer</summary><div class="ans">They are built of rich alluvial soil deposited by the river.</div></details></li>
+<li>Put in order: arch, cave, stack.
+<details><summary>Show answer</summary><div class="ans">Cave → arch → stack.</div></details></li>
+<li><span class="star">★</span> Why do waterfalls form in the upper course of a river?
+<details><summary>Show answer</summary><div class="ans">The slope is steep and erosion is strong; where hard rock overlies soft rock, the soft rock wears away faster, creating a sudden drop.</div></details></li>
+</ol>
+<div class="done-row"><button class="done-btn" type="button" aria-pressed="false">Mark section complete</button><span>Got all 5 right?</span></div>
+</div>
+</section>
+
+<section class="unit" id="ice-wind" data-title="Glaciers, wind and groundwater">
+<h2><span class="num">05</span>Glaciers, wind and groundwater</h2>
+
+<div class="tablewrap"><table>
+<thead><tr><th>Agent</th><th>Erosional landforms</th><th>Depositional landforms</th><th>Use to humans</th></tr></thead>
+<tbody>
+<tr><td>Glacier</td><td>U-shaped valley, cirque (bowl at the glacier head), arête (sharp ridge), hanging valley, fjord (sea-flooded glacial valley)</td><td>Moraines of till: lateral (sides), medial (where two glaciers join), terminal (end)</td><td>Trekking, skiing; fjords as harbours; fresh water for rivers; moraine soil and lakes</td></tr>
+<tr><td>Wind</td><td>Yardang (streamlined ridge), ventifact (sand-polished rock), deflation hollow, desert pavement</td><td>Dunes: barchan (crescent; one wind, little sand), longitudinal (parallel to wind), star (winds from many sides), parabolic (U-shaped, held by plants)</td><td>Tourism; dunes check desertification and shield coasts; sand for building</td></tr>
+<tr><td>Groundwater (karst)</td><td>Caves, sinkholes/dolines, underground rivers</td><td>Stalactites (hang from roof), stalagmites (rise from floor), pillars</td><td>Fresh water, tourism, study, religious value</td></tr>
+</tbody></table></div>
+<div class="formula text">Stala<strong>c</strong>tite hangs from the <strong>c</strong>eiling; stala<strong>g</strong>mite rises from the <strong>g</strong>round<small>Where they meet, they form a pillar</small></div>
+<p><strong>Karst topography</strong> forms in limestone areas, where acidic water dissolves the rock.</p>
+
+<div class="check">
+<h3>Quick check</h3>
+<ol>
+<li>Name the moraine formed where two glaciers meet.
+<details><summary>Show answer</summary><div class="ans">Medial moraine.</div></details></li>
+<li>What is a fjord, and how is it useful?
+<details><summary>Show answer</summary><div class="ans">A deep, narrow inlet formed when the sea floods a glacial valley; used for harbours and fishing.</div></details></li>
+<li>Which dune forms where winds blow from many directions?
+<details><summary>Show answer</summary><div class="ans">A star dune.</div></details></li>
+<li>What is karst topography?
+<details><summary>Show answer</summary><div class="ans">Landforms created by groundwater dissolving limestone or other soluble rock: caves, sinkholes, stalactites, stalagmites, underground rivers.</div></details></li>
+<li><span class="star">★</span> Why are glaciers called crucial for people living far downstream?
+<details><summary>Show answer</summary><div class="ans">Glaciers feed rivers with fresh water through the year, sustaining drinking water, farming and populations downstream.</div></details></li>
+</ol>
+<div class="done-row"><button class="done-btn" type="button" aria-pressed="false">Mark section complete</button><span>Got all 5 right?</span></div>
+</div>
+</section>
+
+<section class="unit" id="disasters" data-title="Landforms and disasters">
+<h2><span class="num">06</span>Landforms and disasters</h2>
+
+<div class="tablewrap"><table>
+<thead><tr><th>Disaster</th><th>Natural causes</th><th>Human and climate factors</th></tr></thead>
+<tbody>
+<tr><td>Landslide</td><td>Heavy, continuous rain (adds weight, reduces friction); earthquakes and volcanoes; steep slopes; loose weathered rock</td><td>Deforestation, mining, road building, unplanned construction, poor drainage, improper land use</td></tr>
+<tr><td>Avalanche</td><td>Heavy snowfall in a short time; weak snow layers; sudden warming; wind-piled snow; earthquakes</td><td>Skiing, trekking, construction in mountains</td></tr>
+<tr><td>GLOF (Glacial Lake Outburst Flood)</td><td>Fast glacier melt swells lakes held by ice or moraine dams; heavy rain or snow; earthquakes, avalanches or landslides break the dam</td><td>Rising temperatures linked to climate change</td></tr>
+<tr><td>Dust storm</td><td>Strong winds; drought and low rainfall dry the soil; desert and semi-arid areas</td><td>Deforestation, overgrazing, poor farming leave land bare; climate change</td></tr>
+</tbody></table></div>
+<div class="example"><strong>Case.</strong> In <strong>February 2021</strong> a sudden flood struck <strong>Chamoli</strong>, Uttarakhand, killing people and livestock and damaging roads, bridges and hydel projects.</div>
+<p><strong>Landforms in history:</strong> river plains (Ganga, Nile, Indus) gave rise to farming societies; the Himalaya protected India while passes like the Khyber allowed exchange; the Thar limited settlement but encouraged trade routes; coasts helped south Indian kingdoms trade.</p>
+
+<div class="check">
+<h3>Quick check</h3>
+<ol>
+<li>How does heavy rain cause landslides?
+<details><summary>Show answer</summary><div class="ans">Water seeps into soil and rock, increasing their weight and reducing friction, so the slope fails.</div></details></li>
+<li>What holds back the water in a glacial lake before a GLOF?
+<details><summary>Show answer</summary><div class="ans">Natural dams of ice or loose moraine.</div></details></li>
+<li>Name two human activities that increase the risk of dust storms.
+<details><summary>Show answer</summary><div class="ans">Any two: deforestation, overgrazing, poor farming practices.</div></details></li>
+<li><span class="star">★</span> Why are human lives at greater risk from earthquakes in a densely populated country like India?
+<details><summary>Show answer</summary><div class="ans">More people and buildings are packed into the affected area, so collapses cause far more deaths and damage.</div></details></li>
+</ol>
+<div class="done-row"><button class="done-btn" type="button" aria-pressed="false">Mark section complete</button><span>Got all 4 right?</span></div>
+</div>
+</section>
+
+<section class="unit" id="traps" data-title="Common mistakes">
+<h2><span class="num">✓</span>Common mistakes to avoid</h2>
+<ul class="traps">
+  <li><strong>Weathering does not move material.</strong> Erosion does.</li>
+  <li><strong>The outer core is fluid; the inner core is solid.</strong> Don't swap them.</li>
+  <li><strong>Lithosphere ≠ crust.</strong> It is the crust plus the upper mantle.</li>
+  <li><strong>Divergent = new crust</strong> (Mid-Atlantic Ridge); <strong>transform = no crust made or destroyed</strong> (San Andreas).</li>
+  <li><strong>Moraines are depositional;</strong> cirques, arêtes and fjords are erosional.</li>
+  <li><strong>Stalactites hang down,</strong> stalagmites grow up.</li>
+  <li><strong>Deltas form in the lower course,</strong> waterfalls in the upper course.</li>
+  <li><strong>Barchan</strong> = crescent with one wind direction; <strong>star</strong> = many wind directions.</li>
+</ul>
+</section>
+
+</main>
+</div>
+<script>
+(function () {
+  var KEY = "sst9-shaping-earth-done";
+  var sections = Array.prototype.slice.call(document.querySelectorAll("section.unit[data-title]")).filter(function (s) { return s.querySelector(".done-btn"); });
+  var toc = document.getElementById("toc");
+  var done = {};
+  try { done = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { done = {}; }
+  var links = {};
+  document.querySelectorAll("section.unit[data-title]").forEach(function (s, i) {
+    var li = document.createElement("li");
+    var a = document.createElement("a");
+    a.href = "#" + s.id;
+    var t = document.createElement("span"); t.className = "tick"; t.setAttribute("aria-hidden", "true");
+    var label = document.createElement("span"); label.textContent = s.getAttribute("data-title");
+    a.appendChild(t); a.appendChild(label);
+    li.appendChild(a); toc.appendChild(li);
+    links[s.id] = t;
+  });
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} }
+  function render() {
+    var n = 0;
+    sections.forEach(function (s) {
+      var on = !!done[s.id];
+      if (on) n++;
+      s.classList.toggle("done", on);
+      var b = s.querySelector(".done-btn");
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.textContent = on ? "Section complete ✓ (click to undo)" : "Mark section complete";
+      if (links[s.id]) links[s.id].textContent = on ? "✓" : "";
+    });
+    document.getElementById("bar").style.width = (n / sections.length * 100) + "%";
+    document.getElementById("count").textContent = n + " of " + sections.length + " sections complete";
+  }
+  sections.forEach(function (s, i) {
+    s.querySelector(".done-btn").addEventListener("click", function () {
+      done[s.id] = !done[s.id];
+      save(); render();
+      if (done[s.id] && sections[i + 1]) {
+        sections[i + 1].scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      }
+    });
+  });
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Early Humans Revision Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,650&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Layout: sticky left contents rail with progress, single reading column of section cards */
+  --ink: #16202e;
+  --muted: #566274;
+  --paper: #f4f6f8;
+  --card: #ffffff;
+  --line: #d9dfe6;
+  --accent: #1d5fa8;
+  --accent-soft: #e5eef8;
+  --formula: #fff7e6;
+  --formula-line: #e9c46a;
+  --good: #217a4b;
+  --good-soft: #e3f3ea;
+  --display: "Literata", Georgia, "Times New Roman", serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ink: #e6ebf1; --muted: #9aa7b8; --paper: #0f141b; --card: #171e28; --line: #2a3443;
+    --accent: #7db3ee; --accent-soft: #1b2b40; --formula: #2a2414; --formula-line: #8a6d24;
+    --good: #6fd29b; --good-soft: #17301f; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --ink: #e6ebf1; --muted: #9aa7b8; --paper: #0f141b; --card: #171e28; --line: #2a3443;
+  --accent: #7db3ee; --accent-soft: #1b2b40; --formula: #2a2414; --formula-line: #8a6d24;
+  --good: #6fd29b; --good-soft: #17301f; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--paper); color: var(--ink); font: 16px/1.65 var(--body); }
+a { color: var(--accent); }
+.wrap { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 32px; max-width: 1120px; margin: 0 auto; padding: 28px 20px 60px; }
+aside { position: sticky; top: 20px; align-self: start; display: grid; gap: 14px; }
+aside h2 { font: 600 13px/1.3 var(--body); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0; }
+.progress { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: grid; gap: 8px; }
+.bar { height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+.bar span { display: block; height: 100%; width: 0; background: var(--good); transition: width .3s; }
+.progress p { margin: 0; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+nav ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+nav a { display: flex; gap: 8px; align-items: baseline; padding: 6px 8px; border-radius: 6px; text-decoration: none; color: var(--ink); font-size: 14px; line-height: 1.35; }
+nav a:hover, nav a:focus-visible { background: var(--accent-soft); outline: none; }
+nav a .tick { width: 14px; flex: none; color: var(--good); font-weight: 600; }
+main { display: grid; gap: 28px; min-width: 0; }
+header.top h1 { font: 650 clamp(28px, 4vw, 40px)/1.15 var(--display); margin: 0 0 8px; text-wrap: balance; }
+header.top p { margin: 0 0 6px; color: var(--muted); max-width: 68ch; }
+.howto { background: var(--accent-soft); border-radius: 10px; padding: 14px 18px; max-width: 70ch; }
+.howto ul { margin: 6px 0 0; padding-left: 20px; }
+section.unit { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 26px 28px; scroll-margin-top: 16px; }
+section.unit.done { border-color: var(--good); }
+section.unit > h2 { font: 650 24px/1.25 var(--display); margin: 0 0 12px; text-wrap: balance; display: flex; gap: 12px; align-items: baseline; }
+section.unit > h2 .num { font: 500 15px var(--mono); color: var(--accent); }
+h3 { font: 600 17px/1.3 var(--body); margin: 22px 0 8px; }
+p, li { max-width: 72ch; }
+ul, ol { padding-left: 22px; }
+li { margin: 4px 0; }
+.formula { background: var(--formula); border-left: 4px solid var(--formula-line); padding: 10px 16px; margin: 14px 0; font: 500 18px/1.5 var(--mono); border-radius: 0 8px 8px 0; overflow-x: auto; }
+.formula small { display: block; font: 400 13px var(--body); color: var(--muted); }
+.example { border: 1px dashed var(--line); border-radius: 8px; padding: 10px 16px; margin: 14px 0; }
+.example strong:first-child { color: var(--accent); }
+.tablewrap { overflow-x: auto; margin: 12px 0; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th, td { border-bottom: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+th { font-weight: 600; background: var(--accent-soft); }
+figure { margin: 16px 0; }
+figure svg { width: 100%; max-width: 560px; height: auto; display: block; }
+figcaption { font-size: 13px; color: var(--muted); }
+svg .stroke { stroke: var(--ink); }
+svg .fillink { fill: var(--ink); }
+svg .acc { stroke: var(--accent); fill: none; }
+svg .accfill { fill: var(--accent); }
+svg text { fill: var(--ink); font: 13px var(--body); }
+.check { margin-top: 22px; border-top: 2px solid var(--accent); padding-top: 14px; }
+.check h3 { margin-top: 0; color: var(--accent); }
+.check > ol { display: grid; gap: 12px; padding-left: 24px; }
+.check li { max-width: 74ch; }
+.star { color: #c48a12; font-weight: 600; }
+details { margin-top: 6px; }
+summary { cursor: pointer; color: var(--accent); font-size: 14px; font-weight: 500; width: fit-content; }
+summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+details .ans { background: var(--good-soft); border-radius: 8px; padding: 8px 12px; margin-top: 6px; font-size: 15px; }
+.done-row { margin-top: 18px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.done-btn { font: 500 15px var(--body); padding: 9px 16px; border-radius: 8px; border: 1px solid var(--good); background: transparent; color: var(--good); cursor: pointer; }
+.done-btn:hover { background: var(--good-soft); }
+.done-btn:focus-visible { outline: 2px solid var(--good); outline-offset: 2px; }
+.done-btn[aria-pressed="true"] { background: var(--good); color: var(--card); }
+.done-row span { font-size: 14px; color: var(--muted); }
+.traps li { margin: 8px 0; }
+@media (max-width: 860px) {
+  .wrap { grid-template-columns: 1fr; }
+  aside { position: static; }
+  section.unit { padding: 20px 18px; }
+}
+@media (prefers-reduced-motion: reduce) { .bar span { transition: none; } }
+
+sup { font-size: .72em; line-height: 0; }
+.formula sup { font-size: .7em; }
+
+.formula.text { font: 500 16px/1.6 var(--body); }
+.formula.text strong { font-weight: 600; }
+.timeline { list-style: none; padding: 0; margin: 14px 0; border-left: 3px solid var(--accent); }
+.timeline li { position: relative; padding: 4px 0 4px 18px; margin: 0; max-width: 72ch; }
+.timeline li::before { content: ""; position: absolute; left: -8px; top: 12px; width: 13px; height: 13px; border-radius: 50%; background: var(--card); border: 3px solid var(--accent); }
+.timeline b { font-family: var(--mono); font-weight: 500; color: var(--accent); margin-right: 6px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<aside>
+  <div class="progress">
+    <h2>Your progress</h2>
+    <div class="bar"><span id="bar"></span></div>
+    <p id="count">0 sections complete</p>
+  </div>
+  <nav aria-label="Sections">
+    <h2>Sections</h2>
+    <ol id="toc"></ol>
+  </nav>
+</aside>
+<main>
+<header class="top">
+  <h1>Early Humans and Beginning of Civilisation</h1>
+  <p>Class 9 Social Science (History), Chapter 4. Revision notes covering the whole chapter: life before writing, human ancestors, the Stone Age in India, the road to the Harappan civilisation, and the Bronze Age civilisations of Mesopotamia, Egypt and China.</p>
+  <div class="howto">
+    <strong>How to use these notes</strong>
+    <ul>
+      <li>Read a section, then answer its quick-check questions on paper before opening the answers.</li>
+      <li>Questions marked <span class="star">★</span> are higher-order (HOTS) questions of the kind set in CBSE case-based and long-answer sections.</li>
+      <li>Press <em>Mark section complete</em> only when you got every question right. Then move on.</li>
+    </ul>
+  </div>
+</header>
+
+<section class="unit" id="writing" data-title="Before and after writing">
+<h2><span class="num">01</span>Before and after writing</h2>
+
+<p>Human history goes back about <strong>3 million years</strong>, but writing appeared only about <strong>5000 years ago</strong>. The long period before writing is understood mainly through <strong>archaeological evidence</strong>: tools, fossils, cave art and settlement remains.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Point</th><th>Before writing</th><th>After writing</th></tr></thead>
+<tbody>
+<tr><td>Share of human history</td><td>More than 99% (about 3 million years ago to 5000 years ago)</td><td>Less than 1% (the last 5000 years, including today)</td></tr>
+<tr><td>Main sources</td><td>Artefacts: tools, implements and other objects made by humans</td><td>Material remains <strong>and</strong> written documents</td></tr>
+<tr><td>What we can learn</td><td>Thoughts and ideas of people are hard to know</td><td>Names, events, and social, political and cultural life</td></tr>
+<tr><td>Dating</td><td>Only approximate</td><td>Relatively accurate (coronations, wars carry dates)</td></tr>
+</tbody></table></div>
+
+<h3>The earliest scripts</h3>
+<div class="tablewrap"><table>
+<thead><tr><th>Script</th><th>Civilisation</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>Harappan script (Sindhu lipi), pictographic, on seals and pottery</td><td>Sindhu–Sarasvatī (Indus Valley / Harappan)</td><td><strong>Not yet deciphered</strong></td></tr>
+<tr><td>Cuneiform</td><td>Sumerians of Mesopotamia</td><td>Deciphered</td></tr>
+<tr><td>Hieroglyphic</td><td>Ancient Egypt</td><td>Deciphered</td></tr>
+</tbody></table></div>
+<p>The deciphering of cuneiform and hieroglyphics marks the beginning of the <strong>historical period</strong>, about 5000 years ago. Later, from about <strong>400 BCE</strong>, the <strong>Brahmi</strong> script was used in south India and the Ganga valley; it was formalised by Emperor <strong>Aśhoka</strong> (3rd century BCE).</p>
+
+<h3>Why study early human history?</h3>
+<ul>
+  <li><strong>Biological evolution:</strong> the gradual physical and genetic change by which our early ancestors, the <strong>australopithecines</strong> (<em>australis</em> = southern, <em>pithecus</em> = primates), became modern humans, <strong>Homo sapiens</strong>.</li>
+  <li><strong>Cultural evolution:</strong> how humans adapted to changing climate during the <strong>Quaternary Period</strong> (the last 26 lakh years) by making tools and technology.</li>
+  <li>Humans moved from hunting and gathering to food production. <strong>Surplus</strong> food and goods laid the foundation of civilisation.</li>
+</ul>
+
+<div class="check">
+<h3>Quick check</h3>
+<ol>
+<li>What fraction of human history falls in the period before writing?
+<details><summary>Show answer</summary><div class="ans">More than 99 per cent: from about 3 million years ago to 5000 years ago.</div></details></li>
+<li>Name the two scripts that flourished at the same time as the Harappan script and have been deciphered.
+<details><summary>Show answer</summary><div class="ans">Cuneiform (Sumerians, Mesopotamia) and hieroglyphic (ancient Egypt).</div></details></li>
+<li>What is the difference between biological and cultural evolution?
+<details><summary>Show answer</summary><div class="ans">Biological evolution is physical and genetic change (australopithecines to Homo sapiens). Cultural evolution is how humans adapted to their surroundings by developing tools and technology.</div></details></li>
+<li>Why is dating of events before writing only approximate?
+<details><summary>Show answer</summary><div class="ans">There are no written records of specific dates (coronations, wars); dates come only from material remains.</div></details></li>
+<li><span class="star">★</span> Why does our understanding of the Harappans remain limited compared with the Mesopotamians, even though they lived at the same time?
+<details><summary>Show answer</summary><div class="ans">The Harappan script is not deciphered, so we cannot read their names, events, laws or beliefs. Mesopotamian cuneiform tablets can be read: myths, law codes, records of farming and crafts.</div></details></li>
+</ol>
+<div class="done-row"><button class="done-btn" type="button" aria-pressed="false">Mark section complete</button><span>Got all 5 right?</span></div>
+</div>
+</section>
+
+<section class="unit" id="ancestors" data-title="Our human ancestors">
+<h2><span class="num">02</span>Our human ancestors</h2>
+
+<p>Our earliest ancestors evolved in <strong>Africa</strong>. The earliest settlements were in Africa, Asia and Europe, together called the <strong>Old World</strong>.</p>
+<div class="formula text">About <strong>3.3 million years ago</strong> one human ancestor made the earliest stone tools.<small>This marks the start of "human behaviour". Humans are therefore called hominins, or tool makers.</small></div>
+<ul>
+  <li><strong>Hominin:</strong> the group that includes modern humans and our early human-like ancestors.</li>
+  <li><strong>Extra-corporal limbs:</strong> tools, because they work as extensions of the human body.</li>
+  <li><strong>Fossil:</strong> the preserved remains, traces or impressions of plants, animals or humans that slowly turn to stone over thousands or millions of years.</li>
+  <li>Archaeologists also <strong>make and use similar tools</strong> to understand how early humans worked.</li>
+</ul>
+<div class="tablewrap"><table>
+<thead><tr><th>Species</th><th>Where and when</th><th>Tools / note</th></tr></thead>
+<tbody>
+<tr><td><em>Homo habilis</em> ("handy man")</td><td>Olduvai Gorge, Tanzania and Kenya</td><td>Chopper stone tools</td></tr>
+<tr><td><em>Homo erectus</em> (upright, bipedal)</td><td>East African Rift Valley, about 2 million years ago</td><td>Handaxes and cleavers. <strong>First hominin to leave Africa</strong> (spread between 2 and 0.5 million years ago)</td></tr>
+<tr><td><em>Homo neanderthalensis</em></td><td>Europe and Southwest Asia, till about 40,000 years ago</td><td>Middle Palaeolithic flake tools</td></tr>
+<tr><td><em>Homo sapiens</em> (modern humans)</td><td>Evolved in Africa about 300,000 years ago; left Africa about 125,000 years ago</td><td>Only human species alive today; complex technology</td></tr>
+</tbody></table></div>
+<p>The skulls show a gradual <strong>straightening of the face</strong> from <em>Homo habilis</em> to <em>Homo sapiens</em>.</p>
+
+<div class="check">
+<h3>Quick check</h3>
+<ol>
+<li>Why are human beings called hominins?
+<details><summary>Show answer</summary><div class="ans">Because they are tool makers; making tools needs a cognitive ability animals do not have.</div></details></li>
+<li>Which hominin first migrated out of Africa, and what tools did it make?
+<details><summary>Show answer</summary><div class="ans"><em>Homo erectus</em>; handaxes and cleavers.</div></details></li>
+<li>Where did <em>Homo habilis</em> live?
+<details><summary>Show answer</summary><div class="ans">In Africa, especially the Olduvai Gorge in Tanzania and Kenya.</div></details></li>
+<li>When did <em>Homo sapiens</em> evolve and when did they leave Africa?
+<details><summary>Show answer</summary><div class="ans">Evolved about 300,000 years ago; a major exit from Africa took place about 125,000 years ago.</div></details></li>
+<li><span class="star">★</span> Handaxes like those made in Africa have been found in Asia and Europe. What does this tell archaeologists?
+<details><summary>Show answer</summary><div class="ans">That the tool-making tradition began in Africa and spread with <em>Homo erectus</em> as it dispersed beyond the continent between 2 and 0.5 million years ago.</div></details></li>
+</ol>
+<div class="done-row"><button class="done-btn" type="button" aria-pressed="false">Mark section complete</button><span>Got all 5 right?</span></div>
+</div>
+</section>
+
+<section class="unit" id="stoneage" data-title="The Stone Age in India">
+<h2><span class="num">03</span>The Stone Age in India</h2>
+
+<p>Early human history is divided into periods by <strong>technology</strong>: the tools people used, the start of farming, and changes in settlement.</p>
+<ol class="timeline">
+  <li><b>1</b><strong>Palaeolithic</strong> (Old Stone Age; <em>palaeo</em> = old, <em>lithic</em> = stone): hunting–gathering, simple stone tools.</li>
+  <li><b>2</b><strong>Mesolithic:</strong> microliths (tiny stone tools); a transition between hunting–gathering and farming.</li>
+  <li><b>3</b><strong>Neolithic</strong> (New Stone Age): farming, settled life, domestic animals, polished stone tools.</li>
+  <li><b>4</b><strong>Chalcolithic</strong> (Copper–Stone Age): copper used with stone; early metallurgy.</li>
+  <li><b>5</b><strong>Bronze Age:</strong> bronze (copper + tin); trade, towns, early civilisations.</li>
+  <li><b>6</b><strong>Iron Age:</strong> widespread iron smelting; stronger tools and weapons.</li>
+</ol>
+
+<h3>Palaeolithic hunter–gatherers</h3>
+<ul>
+  <li>Oldest settlement in the subcontinent: about <strong>2 million years ago</strong>.</li>
+  <li><strong>Attirampakkam</strong> (Tamil Nadu): 1.5–1.7 million years ago. <strong>Isampur</strong> (Karnataka): 1.2 million years ago.</li>
+  <li>Tools: handaxes, cleavers, scrapers, choppers of quartzite and limestone, used to chop meat, dig tubers, scrape skins and break bones for marrow.</li>
+  <li>Later: smaller tools (scrapers, borers, points) for projectiles; then the <strong>bow and arrow</strong>, blades and microblades of glassy rock, fixed in handles.</li>
+  <li>Symbolic communication, cave paintings, body pigments, the <strong>first beads</strong> of stone, bone and shell; the <strong>burin</strong> (engraver) for marks on bone and ostrich-egg shell.</li>
+  <li><em>Homo sapiens</em> spread over the world, including Australia and the Americas, between 50,000 and 12,000 years ago.</li>
+</ul>
+
+<h3>Mesolithic hunter–gatherers</h3>
+<ul>
+  <li>About <strong>12,000 years ago</strong> the climate warmed; forests and grasslands spread over land once under ice.</li>
+  <li>More food (small game, fish, wild grains) led to the <strong>first population explosion</strong> in human history.</li>
+  <li><strong>Fishing</strong> was the mainstay; art flourished; caves and rock shelters were used often.</li>
+  <li><strong>Bhimbetka</strong> (Madhya Pradesh), a World Heritage Site, has hundreds of painted rock shelters.</li>
+</ul>
+
+<h3>The Neolithic Revolution</h3>
+<div class="formula text">The Neolithic Revolution = the shift from food <strong>gathering</strong> to food <strong>production</strong><small>Its hallmark: domestication of selected plants and animals, and new breeds through cultivation and husbandry</small></div>
+<ul>
+  <li>Neolithic farmers made tools for producing and processing food, made earthenware pottery, and set up the <strong>first villages</strong>, the base of the later urban revolution.</li>
+  <li>The change happened at <strong>different times in different regions</strong>: West Asia (wheat, barley), India (millets; rice in the Ganga plains), China (millets in the north, rice on the Yangtze), West Africa (pearl millet).</li>
+</ul>
+<div class="example"><strong>Mehrgarh</strong> (on the Bolan river, present-day Pakistan), about <strong>7000 BCE</strong>: the oldest Neolithic site and earliest farming village of the subcontinent. Sun-dried brick houses and granaries; burials; ornaments of lapis lazuli, carnelian and shell; wheat and barley; sheep, goats and zebu (humped) cattle. Its people made the <strong>first copper objects</strong> and became Chalcolithic by about 4000 BCE, laying the base for the Bronze Age civilisation around 3500 BCE.</div>
+<p>By <strong>2500 BCE</strong> most of the subcontinent had Neolithic farmers: cattle, sheep and goat herding with cereals, millets and pulses. <strong>Sanganakallu</strong> is a Neolithic site on a granite hill (about 2000 BCE).</p>
+
+<div class="check">
+<h3>Quick check</h3>
+<ol>
+<li>Name the Palaeolithic sites in Tamil Nadu and Karnataka with their dates.
+<details><summary>Show answer</summary><div class="ans">Attirampakkam, Tamil Nadu (1.5–1.7 million years ago); Isampur, Karnataka (1.2 million years ago).</div></details></li>
+<li>What caused the first population explosion in human history?
+<details><summary>Show answer</summary><div class="ans">The warming of the climate about 12,000 years ago spread forests and grasslands, giving more small game, fish and wild grains.</div></details></li>
+<li>What was the hallmark of the Neolithic Revolution?
+<details><summary>Show answer</summary><div class="ans">The domestication of select plants and animals and the development of new breeds by cultivation and husbandry.</div></details></li>
+<li>Give three features of Mehrgarh.
+<details><summary>Show answer</summary><div class="ans">Any three: sun-dried brick houses and granaries; burials; ornaments of lapis lazuli, carnelian, shell; wheat and barley; sheep, goats, zebu cattle; first copper objects.</div></details></li>
+<li><span class="star">★</span> Why is the shift to farming called a <em>revolution</em> and not a simple change?
+<details><summary>Show answer</summary><div class="ans">It changed the whole way of life: people moved from procuring food to producing it, settled in permanent villages, made pottery and new tools, and could produce surplus, which later made towns and civilisation possible.</div></details></li>
+</ol>
+<div class="done-row"><button class="done-btn" type="button" aria-pressed="false">Mark section complete</button><span>Got all 5 right?</span></div>
+</div>
+</section>
+
+<section class="unit" id="harappan" data-title="Road to the Harappan civilisation">
+<h2><span class="num">04</span>Road to the Harappan civilisation</h2>
+
+<ol class="timeline">
+  <li><b>7000 BCE</b>Neolithic begins (Mehrgarh)</li>
+  <li><b>4500 BCE</b>Chalcolithic</li>
+  <li><b>3300 BCE</b>Bronze Age; Early Harappan</li>
+  <li><b>2600 BCE</b>Mature Harappan (urban) civilisation</li>
+  <li><b>1900 BCE</b>Late Harappan, till about 1300 BCE</li>
+</ol>
+<ul>
+  <li>Copper tools in the fertile plains of the <strong>Indus</strong> and <strong>Ghaggar-Sarasvatī</strong> raised productivity and prosperity.</li>
+  <li>Radiocarbon dates at <strong>Bhirrana</strong> and <strong>Kunal</strong> suggest a Pre-Harappan phase between 7000 and 5500 BCE.</li>
+  <li><strong>Early Harappan</strong> = the stage that shows cultural continuity: pottery traditions, semi-precious stone beads, shell bangles, terracotta, copper work. Perimeter walls, seals and the script probably began here.</li>
+  <li>Bead making: Harappa, Kunal (Haryana), Datrana (Gujarat). Graffiti on pottery and early seals: Harappa, Rehman Dheri, Kunal.</li>
+</ul>
+<div class="formula text">Kalibangan ploughed field: criss-cross furrows show <strong>double cropping</strong><small>like today's rabi and kharif seasons — a tradition nearly 5000 years old</small></div>
+<div class="formula text">Harappan weights: <strong>binary</strong> for small units (1, 2, 4, 8, 16 …), <strong>multiples of ten</strong> for large ones<small>cubical stone weights — a standard system needed for long-distance trade</small></div>
+<h3>Water management</h3>
+<ul>
+  <li><strong>Gabarbands:</strong> check dams built by Early Harappans across small streams in Baluchistan for irrigation.</li>
+  <li><strong>Dholavira</strong> (Kachchh): water from two streams diverted by dams and canals into deep interconnected tanks.</li>
+  <li><strong>Lothal:</strong> a huge dockyard built entirely of burnt bricks.</li>
+</ul>
+
+<div class="check">
+<h3>Quick check</h3>
+<ol>
+<li>When did the Mature Harappan civilisation emerge?
+<details><summary>Show answer</summary><div class="ans">By about 2600 BCE.</div></details></li>
+<li>What does the ploughed field at Kalibangan tell us?
+<details><summary>Show answer</summary><div class="ans">Its criss-cross furrows show double crop cultivation, like rabi and kharif today.</div></details></li>
+<li>What were gabarbands?
+<details><summary>Show answer</summary><div class="ans">Check dams built across small streams by Early Harappans in Baluchistan to improve irrigation.</div></details></li>
+<li>Name the Harappan site with a dockyard and the one with an elaborate water-harvesting system.
+<details><summary>Show answer</summary><div class="ans">Lothal (dockyard); Dholavira (water harvesting).</div></details></li>
+<li><span class="star">★</span> How would long-distance trade have suffered without a standard system of weights?
+<details><summary>Show answer</summary><div class="ans">Traders in different regions could not agree on quantities or fair value, disputes would rise, and goods could not be exchanged reliably over long distances.</div></details></li>
+</ol>
+<div class="done-row"><button class="done-btn" type="button" aria-pressed="false">Mark section complete</button><span>Got all 5 right?</span></div>
+</div>
+</section>
+
+<section class="unit" id="mesopotamia" data-title="Mesopotamia">
+<h2><span class="num">05</span>Mesopotamia</h2>
+
+<p>All four early civilisations grew in <strong>river plains</strong>: Harappan (Sindhu and Sarasvatī), Mesopotamian (Euphrates and Tigris), Egyptian (Nile) and Chinese (Huang He). Mesopotamia and the Harappans, being close, had strong trade contacts; Egypt and China show little direct contact with the Harappans.</p>
+<ul>
+  <li><strong>Mesopotamia</strong> = Greek for "land in between" the Euphrates and Tigris. Today mainly Iraq and Kuwait, with parts of Turkey and Iran.</li>
+  <li><strong>Fertile Crescent:</strong> the crescent-shaped foothills of the Zagros and Taurus, from the Mediterranean to the Persian Gulf.</li>
+  <li>Farming began 12,000 years ago; copper arrived about <strong>4500 BCE</strong>. The <strong>earliest city-based civilisation</strong> emerged here.</li>
+  <li><strong>City-state:</strong> a sovereign state centred on a city that rules the surrounding territory.</li>
+</ul>
+<div class="tablewrap"><table>
+<thead><tr><th>Civilisation</th><th>Date</th><th>Key points</th></tr></thead>
+<tbody>
+<tr><td>Sumerian</td><td>from 3500 BCE</td><td>Ur and other cities in southern Iraq. First dams and canals; first mud and burnt bricks; first writing (cuneiform, 3300 BCE)</td></tr>
+<tr><td>Akkadian</td><td>2334 BCE</td><td>City of Akkad; Akkadian language but same cuneiform; <strong>world's first dynastic empire</strong>; King Sargon's trade with Dilmun, Magan, Meluhha</td></tr>
+<tr><td>Assyrian</td><td>2154 BCE</td><td>City-state of Assur in the north; lasted till about 1700 BCE</td></tr>
+<tr><td>Babylonian</td><td>from 1900 BCE</td><td>Hammurabi (1792 BCE) built an empire; <strong>Code of Hammurabi</strong>; declined by 1400 BCE</td></tr>
+</tbody></table></div>
+<h3>Sumerian life</h3>
+<ul>
+  <li>Many gods ruling natural forces. Each city built a <strong>ziggurat</strong> (stepped, pyramid-like temple) for its chief god; it was also the <strong>treasury</strong>, so its walls had one entrance.</li>
+  <li>Agriculture, trade and transport were tied to the temple. Only high priests and priestesses could enter: a clear <strong>social hierarchy</strong>.</li>
+  <li>Kings in palaces, people in small brick houses; farming, metalwork, pottery, textiles, merchants.</li>
+  <li><strong>Cuneiform</strong> (Latin <em>cuneus</em> = wedge): marks pressed into damp clay tablets with wedge-shaped reeds. Scribes had high status. Used for myths, epics, hymns, law codes and records of crafts.</li>
+  <li>Inventions: <strong>wheeled cart, sailboat</strong>; a number system based on <strong>60</strong> (60-minute hour, 60-second minute, 360° circle).</li>
+</ul>
+<div class="example"><strong>Meluhha connection.</strong> Sargon's tablets mention trade with <strong>Dilmun</strong> (Bahrain), <strong>Magan</strong> (Oman) and <strong>Meluhha</strong> (the Sindhu–Sarasvatī civilisation): semi-precious stone beads, ivory, timber, gold dust and probably copper.</div>
+<p>Babylon declined due to attacks by the <strong>Hittites</strong> (Indo-Europeans of Anatolia, modern Turkey), environmental damage, pressure on farmland and internal problems. The <em>Epic of Gilgamesh</em> is one of the earliest written stories.</p>
+
+<div class="check">
+<h3>Quick check</h3>
+<ol>
+<li>What does "Mesopotamia" mean?
+<details><summary>Show answer</summary><div class="ans">"Land in between" — the land between the Euphrates and Tigris rivers.</div></details></li>
+<li>Arrange in order: Babylonian, Sumerian, Assyrian, Akkadian.
+<details><summary>Show answer</summary><div class="ans">Sumerian → Akkadian (2334 BCE) → Assyrian (2154 BCE) → Babylonian (from 1900 BCE).</div></details></li>
+<li>What were the two roles of a ziggurat?
+<details><summary>Show answer</summary><div class="ans">A temple for the city's chief god, and the city's treasury.</div></details></li>
+<li>Identify Dilmun, Magan and Meluhha.
+<details><summary>Show answer</summary><div class="ans">Dilmun = Bahrain, Magan = Oman, Meluhha = the Sindhu–Sarasvatī (Harappan) civilisation.</div></details></li>
+<li><span class="star">★</span> Name two things we use today that come from Sumerian mathematics.
+<details><summary>Show answer</summary><div class="ans">The 60-minute hour / 60-second minute and the 360-degree circle, from their base-60 number system.</div></details></li>
+</ol>
+<div class="done-row"><button class="done-btn" type="button" aria-pressed="false">Mark section complete</button><span>Got all 5 right?</span></div>
+</div>
+</section>
+
+<section class="unit" id="egypt" data-title="Egypt">
+<h2><span class="num">06</span>Egypt</h2>
+
+<ul>
+  <li>Grew along the <strong>Nile</strong>. Summer floods left rich black mud; Egyptians called their land <strong>Kemet</strong>, "the black".</li>
+  <li>City-states emerged about <strong>3000 BCE</strong>. Timeline: Neolithic 5500 BCE → Chalcolithic 4000 BCE → Bronze Age 3100 BCE → Old Kingdom 2686 BCE → Middle Kingdom 2030 BCE → New Kingdom 1570–1069 BCE.</li>
+  <li>Northern part = <strong>Lower Egypt</strong>, southern part = Upper Egypt (the Nile flows north).</li>
+  <li>About 5000 years ago farmers dug ditches to divert Nile water and built reservoirs. This <strong>collective effort</strong> probably led to the earliest local government and an administrative class.</li>
+</ul>
+<h3>Sources</h3>
+<ul>
+  <li><strong>Papyrus:</strong> sheets made from strips of the papyrus plant's inner trunk, criss-crossed, pressed, dried and polished. The <em>Papyrus Ebers</em> lists more than 700 cures and spells.</li>
+  <li>Libraries from 2000 BCE kept scrolls in labelled jars; they hold the oldest versions of "Sindbad the Sailor" and "Cinderella".</li>
+  <li>Greek writer <strong>Herodotus</strong> visited Egypt in the 5th century BCE.</li>
+</ul>
+<div class="formula text">Rosetta Stone: found by <strong>Pierre Bouchard</strong> in <strong>1799</strong>; script deciphered by <strong>Jean-François Champollion</strong> in <strong>1822</strong><small>It carried three kinds of writing, including Greek, which people could still read</small></div>
+<div class="formula text">Egyptian year = 12 × 30 + 5 = <strong>365 days</strong>, based on the rising of Sirius (Dog Star)<small>Three seasons of four months: inundation, growing (peret), harvest (shemu). It lost time because the real year is about ¼ day longer.</small></div>
+<h3>Pharaohs, pyramids and society</h3>
+<ul>
+  <li>Rulers called <strong>Pharaohs</strong> were buried underground under a rectangular <strong>mastaba</strong>; mastabas stacked one on another became a <strong>pyramid</strong> (Step Pyramid at <strong>Saqqara</strong>).</li>
+  <li>Egyptians believed each person had a <strong>ka</strong> (spiritual double) that lived on if the body was preserved.</li>
+  <li><strong>Mummification:</strong> organs removed (except the heart), body dried with natron, oiled, wrapped in linen, placed in a coffin and buried with rituals.</li>
+  <li>Social pyramid: <strong>Pharaoh</strong> → officials, nobles and priests → free landholders, artisans and merchants → serfs and slaves.</li>
+  <li>Leisure: swimming, canoeing, board games, music. Festivals with the <em>sistrum</em>; the <strong>Sed festival</strong> marked a king's 30th year.</li>
+  <li>Women could <strong>own property and run businesses</strong>; Cleopatra (69–30 BCE) became queen at eighteen.</li>
+</ul>
+
+<div class="check">
+<h3>Quick check</h3>
+<ol>
+<li>What did Egyptians call their land and why?
+<details><summary>Show answer</summary><div class="ans">Kemet, "the black", after the black soil left by the Nile floods.</div></details></li>
+<li>How was the Egyptian script deciphered?
+<details><summary>Show answer</summary><div class="ans">Through the Rosetta Stone (found 1799), which had Greek alongside Egyptian writing; Champollion deciphered it in 1822.</div></details></li>
+<li>How did a mastaba become a pyramid?
+<details><summary>Show answer</summary><div class="ans">Mastabas were placed one on top of another, forming a stepped pyramid, such as the Step Pyramid at Saqqara.</div></details></li>
+<li>Why did Egyptians mummify bodies?
+<details><summary>Show answer</summary><div class="ans">They believed the ka, a spiritual double, lived on after death only if the body was preserved.</div></details></li>
+<li><span class="star">★</span> How might digging ditches and dams along the Nile have led to local government?
+<details><summary>Show answer</summary><div class="ans">Such work needed many people working together under planning and supervision; this cooperation gave rise to organisers and an administrative class — the earliest local government.</div></details></li>
+</ol>
+<div class="done-row"><button class="done-btn" type="button" aria-pressed="false">Mark section complete</button><span>Got all 5 right?</span></div>
+</div>
+</section>
+
+<section class="unit" id="china" data-title="China and common features">
+<h2><span class="num">07</span>China and common features</h2>
+
+<ul>
+  <li>Grew along the <strong>Huang He</strong> (Yellow River) and <strong>Yangtze</strong>; Neolithic cultures from about 7000 BCE.</li>
+  <li>Copper/bronze about <strong>2000 BCE</strong>; urban centres about <strong>1600 BCE</strong>; iron popular by <strong>600 BCE</strong>.</li>
+</ul>
+<div class="tablewrap"><table>
+<thead><tr><th>Dynasty</th><th>Dates</th><th>Note</th></tr></thead>
+<tbody>
+<tr><td>Shang</td><td>1600–1046 BCE</td><td>Bronze Age</td></tr>
+<tr><td>Zhou</td><td>1046–256 BCE</td><td>Bronze Age; kings were also priests, "appointees of heaven", but could be dismissed if people did not prosper; officials examined in archery, horsemanship, calculation, writing and music</td></tr>
+<tr><td>Qin (Ch'in)</td><td>221–206 BCE</td><td>First imperial dynasty; unified China; probable source of the name "China"</td></tr>
+<tr><td>Han</td><td>206 BCE–220 CE</td><td>Silk became a major export: the Silk Route</td></tr>
+</tbody></table></div>
+<ul>
+  <li><strong>Oracle bones:</strong> symbols on animal bones and tortoise shells, heated till they cracked; cracks read to foretell the future. The earliest source on China.</li>
+  <li>Script is <strong>logographic</strong>: characters stand for whole words or meaningful units, not sounds.</li>
+  <li>Crafts: <strong>jade</strong> (brought from outside China; ritual and prestige objects; musical jade fish), marble, elaborate bronze vessels; <strong>silk</strong> from the Neolithic period (4000–3000 BCE).</li>
+  <li><strong>Great Wall:</strong> walls from <strong>680 BCE</strong> by the Zhou and others against nomadic raids; later joined; repaired till the 17th century CE.</li>
+  <li>Society by 1500 BCE: rulers, nobles, aristocrats on top; farmers and labourers below.</li>
+  <li>Firsts: metal money (Zhou), a money economy by the 5th century BCE, <strong>paper currency</strong>, and <strong>civil services by public examination</strong>.</li>
+</ul>
+<h3>What the four civilisations shared</h3>
+<div class="formula text">Fertile river plains → farming surplus → cities → administration and social hierarchy → writing for records, then literature<small>They developed independently but along similar lines; many of our cultural roots go back to the Bronze Age.</small></div>
+
+<div class="check">
+<h3>Quick check</h3>
+<ol>
+<li>Name the two rivers along which Chinese civilisation grew.
+<details><summary>Show answer</summary><div class="ans">The Huang He (Yellow River) and the Yangtze.</div></details></li>
+<li>What were oracle bones used for?
+<details><summary>Show answer</summary><div class="ans">Foretelling the future: heated bones and shells cracked, and the cracks were interpreted. Today they tell us about the hopes, desires and fears of the early Chinese.</div></details></li>
+<li>Why was the Great Wall built?
+<details><summary>Show answer</summary><div class="ans">As protection against violent raids by nomadic tribes.</div></details></li>
+<li>Which dynasty gave China its probable name, and why is it important?
+<details><summary>Show answer</summary><div class="ans">The Qin (Ch'in) dynasty, 221–206 BCE, the first imperial dynasty, credited with unifying the country.</div></details></li>
+<li><span class="star">★</span> "Bronze Age civilisations developed independently but shared common features." Give three shared features.
+<details><summary>Show answer</summary><div class="ans">Any three: growth in fertile river plains; agricultural surplus; cities; social and administrative systems; social hierarchy; writing systems; crafts and trade.</div></details></li>
+</ol>
+<div class="done-row"><button class="done-btn" type="button" aria-pressed="false">Mark section complete</button><span>Got all 5 right?</span></div>
+</div>
+</section>
+
+<section class="unit" id="traps" data-title="Common mistakes">
+<h2><span class="num">✓</span>Common mistakes to avoid</h2>
+<ul class="traps">
+  <li><strong>The Harappan script is not deciphered.</strong> Cuneiform and hieroglyphics are.</li>
+  <li><strong><em>Homo erectus</em>, not <em>Homo habilis</em>,</strong> was the first to leave Africa.</li>
+  <li><strong>Mesolithic, not Neolithic,</strong> saw the first population explosion; the Neolithic brought farming and villages.</li>
+  <li><strong>Mehrgarh is in present-day Pakistan</strong>, on the Bolan river, not in India.</li>
+  <li><strong>Lower Egypt is in the north</strong> (near the Mediterranean) because the Nile flows north.</li>
+  <li><strong>Order of Mesopotamian powers:</strong> Sumerian → Akkadian → Assyrian → Babylonian. Hammurabi was Babylonian.</li>
+  <li><strong>Pierre Bouchard found</strong> the Rosetta Stone (1799); <strong>Champollion deciphered</strong> the script (1822).</li>
+  <li><strong>Harappan weights were binary</strong> for small units, not base 60 — base 60 is Sumerian.</li>
+  <li><strong>Neolithic began at different times</strong> in different regions; it was not a single worldwide event.</li>
+</ul>
+</section>
+
+</main>
+</div>
+<script>
+(function () {
+  var KEY = "sst9-early-humans-done";
+  var sections = Array.prototype.slice.call(document.querySelectorAll("section.unit[data-title]")).filter(function (s) { return s.querySelector(".done-btn"); });
+  var toc = document.getElementById("toc");
+  var done = {};
+  try { done = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { done = {}; }
+  var links = {};
+  document.querySelectorAll("section.unit[data-title]").forEach(function (s, i) {
+    var li = document.createElement("li");
+    var a = document.createElement("a");
+    a.href = "#" + s.id;
+    var t = document.createElement("span"); t.className = "tick"; t.setAttribute("aria-hidden", "true");
+    var label = document.createElement("span"); label.textContent = s.getAttribute("data-title");
+    a.appendChild(t); a.appendChild(label);
+    li.appendChild(a); toc.appendChild(li);
+    links[s.id] = t;
+  });
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} }
+  function render() {
+    var n = 0;
+    sections.forEach(function (s) {
+      var on = !!done[s.id];
+      if (on) n++;
+      s.classList.toggle("done", on);
+      var b = s.querySelector(".done-btn");
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.textContent = on ? "Section complete ✓ (click to undo)" : "Mark section complete";
+      if (links[s.id]) links[s.id].textContent = on ? "✓" : "";
+    });
+    document.getElementById("bar").style.width = (n / sections.length * 100) + "%";
+    document.getElementById("count").textContent = n + " of " + sections.length + " sections complete";
+  }
+  sections.forEach(function (s, i) {
+    s.querySelector(".done-btn").addEventListener("click", function () {
+      done[s.id] = !done[s.id];
+      save(); render();
+      if (done[s.id] && sections[i + 1]) {
+        sections[i + 1].scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      }
+    });
+  });
+  render();
+})();
+</script>
+</body>
+</html>

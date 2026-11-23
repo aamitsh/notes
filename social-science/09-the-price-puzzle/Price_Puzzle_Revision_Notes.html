@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Price Puzzle Revision Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,650&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Layout: sticky left contents rail with progress, single reading column of section cards */
+  --ink: #16202e;
+  --muted: #566274;
+  --paper: #f4f6f8;
+  --card: #ffffff;
+  --line: #d9dfe6;
+  --accent: #1d5fa8;
+  --accent-soft: #e5eef8;
+  --formula: #fff7e6;
+  --formula-line: #e9c46a;
+  --good: #217a4b;
+  --good-soft: #e3f3ea;
+  --display: "Literata", Georgia, "Times New Roman", serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ink: #e6ebf1; --muted: #9aa7b8; --paper: #0f141b; --card: #171e28; --line: #2a3443;
+    --accent: #7db3ee; --accent-soft: #1b2b40; --formula: #2a2414; --formula-line: #8a6d24;
+    --good: #6fd29b; --good-soft: #17301f; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --ink: #e6ebf1; --muted: #9aa7b8; --paper: #0f141b; --card: #171e28; --line: #2a3443;
+  --accent: #7db3ee; --accent-soft: #1b2b40; --formula: #2a2414; --formula-line: #8a6d24;
+  --good: #6fd29b; --good-soft: #17301f; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--paper); color: var(--ink); font: 16px/1.65 var(--body); }
+a { color: var(--accent); }
+.wrap { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 32px; max-width: 1120px; margin: 0 auto; padding: 28px 20px 60px; }
+aside { position: sticky; top: 20px; align-self: start; display: grid; gap: 14px; }
+aside h2 { font: 600 13px/1.3 var(--body); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0; }
+.progress { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: grid; gap: 8px; }
+.bar { height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+.bar span { display: block; height: 100%; width: 0; background: var(--good); transition: width .3s; }
+.progress p { margin: 0; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+nav ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+nav a { display: flex; gap: 8px; align-items: baseline; padding: 6px 8px; border-radius: 6px; text-decoration: none; color: var(--ink); font-size: 14px; line-height: 1.35; }
+nav a:hover, nav a:focus-visible { background: var(--accent-soft); outline: none; }
+nav a .tick { width: 14px; flex: none; color: var(--good); font-weight: 600; }
+main { display: grid; gap: 28px; min-width: 0; }
+header.top h1 { font: 650 clamp(28px, 4vw, 40px)/1.15 var(--display); margin: 0 0 8px; text-wrap: balance; }
+header.top p { margin: 0 0 6px; color: var(--muted); max-width: 68ch; }
+.howto { background: var(--accent-soft); border-radius: 10px; padding: 14px 18px; max-width: 70ch; }
+.howto ul { margin: 6px 0 0; padding-left: 20px; }
+section.unit { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 26px 28px; scroll-margin-top: 16px; }
+section.unit.done { border-color: var(--good); }
+section.unit > h2 { font: 650 24px/1.25 var(--display); margin: 0 0 12px; text-wrap: balance; display: flex; gap: 12px; align-items: baseline; }
+section.unit > h2 .num { font: 500 15px var(--mono); color: var(--accent); }
+h3 { font: 600 17px/1.3 var(--body); margin: 22px 0 8px; }
+p, li { max-width: 72ch; }
+ul, ol { padding-left: 22px; }
+li { margin: 4px 0; }
+.formula { background: var(--formula); border-left: 4px solid var(--formula-line); padding: 10px 16px; margin: 14px 0; font: 500 18px/1.5 var(--mono); border-radius: 0 8px 8px 0; overflow-x: auto; }
+.formula small { display: block; font: 400 13px var(--body); color: var(--muted); }
+.example { border: 1px dashed var(--line); border-radius: 8px; padding: 10px 16px; margin: 14px 0; }
+.example strong:first-child { color: var(--accent); }
+.tablewrap { overflow-x: auto; margin: 12px 0; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th, td { border-bottom: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+th { font-weight: 600; background: var(--accent-soft); }
+figure { margin: 16px 0; }
+figure svg { width: 100%; max-width: 560px; height: auto; display: block; }
+figcaption { font-size: 13px; color: var(--muted); }
+svg .stroke { stroke: var(--ink); }
+svg .fillink { fill: var(--ink); }
+svg .acc { stroke: var(--accent); fill: none; }
+svg .accfill { fill: var(--accent); }
+svg text { fill: var(--ink); font: 13px var(--body); }
+.check { margin-top: 22px; border-top: 2px solid var(--accent); padding-top: 14px; }
+.check h3 { margin-top: 0; color: var(--accent); }
+.check > ol { display: grid; gap: 12px; padding-left: 24px; }
+.check li { max-width: 74ch; }
+.star { color: #c48a12; font-weight: 600; }
+details { margin-top: 6px; }
+summary { cursor: pointer; color: var(--accent); font-size: 14px; font-weight: 500; width: fit-content; }
+summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+details .ans { background: var(--good-soft); border-radius: 8px; padding: 8px 12px; margin-top: 6px; font-size: 15px; }
+.done-row { margin-top: 18px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.done-btn { font: 500 15px var(--body); padding: 9px 16px; border-radius: 8px; border: 1px solid var(--good); background: transparent; color: var(--good); cursor: pointer; }
+.done-btn:hover { background: var(--good-soft); }
+.done-btn:focus-visible { outline: 2px solid var(--good); outline-offset: 2px; }
+.done-btn[aria-pressed="true"] { background: var(--good); color: var(--card); }
+.done-row span { font-size: 14px; color: var(--muted); }
+.traps li { margin: 8px 0; }
+@media (max-width: 860px) {
+  .wrap { grid-template-columns: 1fr; }
+  aside { position: static; }
+  section.unit { padding: 20px 18px; }
+}
+@media (prefers-reduced-motion: reduce) { .bar span { transition: none; } }
+
+sup { font-size: .72em; line-height: 0; }
+.formula sup { font-size: .7em; }
+
+.formula.text { font: 500 16px/1.6 var(--body); }
+.formula.text strong { font-weight: 600; }
+.timeline { list-style: none; padding: 0; margin: 14px 0; border-left: 3px solid var(--accent); }
+.timeline li { position: relative; padding: 4px 0 4px 18px; margin: 0; max-width: 72ch; }
+.timeline li::before { content: ""; position: absolute; left: -8px; top: 12px; width: 13px; height: 13px; border-radius: 50%; background: var(--card); border: 3px solid var(--accent); }
+.timeline b { font-family: var(--mono); font-weight: 500; color: var(--accent); margin-right: 6px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<aside>
+  <div class="progress">
+    <h2>Your progress</h2>
+    <div class="bar"><span id="bar"></span></div>
+    <p id="count">0 sections complete</p>
+  </div>
+  <nav aria-label="Sections">
+    <h2>Sections</h2>
+    <ol id="toc"></ol>
+  </nav>
+</aside>
+<main>
+<header class="top">
+  <h1>The Price Puzzle: What Drives the Market</h1>
+  <p>Class 9 Social Science (Economics), Chapter 9. Revision notes covering the whole chapter: demand, supply, their determinants, market equilibrium, dynamic markets, and the role and limits of government in the market.</p>
+  <div class="howto">
+    <strong>How to use these notes</strong>
+    <ul>
+      <li>Read a section, then answer its quick-check questions on paper before opening the answers.</li>
+      <li>Questions marked <span class="star">★</span> are higher-order (HOTS) questions of the kind set in CBSE case-based and long-answer sections.</li>
+      <li>Press <em>Mark section complete</em> only when you got every question right. Then move on.</li>
+    </ul>
+  </div>
+</header>
+
+<section class="unit" id="demand" data-title="Demand and the law of demand">
+<h2><span class="num">01</span>Demand and the law of demand</h2>
+
+<p><strong>Demand</strong> is the quantity of a product people are <strong>willing and able</strong> to buy at a particular price. Desire alone is not demand: it must be backed by <strong>purchasing power</strong> (how much one unit of currency can buy at a given time).</p>
+<div class="formula text">Law of Demand: price ↑ → quantity demanded ↓; price ↓ → quantity demanded ↑<small>an <strong>inverse</strong> relationship, other factors (income, taste, etc.) remaining constant</small></div>
+<ul>
+  <li><strong>Individual demand:</strong> what one consumer buys at different prices. <strong>Market demand:</strong> the sum of all individual demands.</li>
+  <li><strong>Demand schedule:</strong> a table of prices and quantities. Plotted on a graph (price on the y-axis, quantity on the x-axis), it gives the <strong>downward-sloping demand curve</strong>.</li>
+</ul>
+<div class="tablewrap"><table>
+<thead><tr><th>Price of mangoes (₹/kg)</th><th>Srivalli</th><th>Alex</th><th>Israt</th><th>Market demand</th></tr></thead>
+<tbody>
+<tr><td>150</td><td>1 kg</td><td>2 kg</td><td>3 kg</td><td><strong>6 kg</strong></td></tr>
+<tr><td>100</td><td>2 kg</td><td>4 kg</td><td>6 kg</td><td><strong>12 kg</strong></td></tr>
+<tr><td>50</td><td>3 kg</td><td>6 kg</td><td>9 kg</td><td><strong>18 kg</strong></td></tr>
+</tbody></table></div>
+<p><strong>The market demand curve is flatter</strong> than an individual's: when the price falls from ₹150 to ₹50, Srivalli buys 2 kg more, but the market buys 12 kg more.</p>
+<div class="example"><strong>Diminishing marginal utility.</strong> The first mango is delicious, the second good, the third barely wanted. Each extra unit gives less satisfaction, so the willingness to pay — and demand — falls.</div>
+
+<div class="check">
+<h3>Quick check</h3>
+<ol>
+<li>Why is a wish to buy a car not counted as demand for a student with no money?
+<details><summary>Show answer</summary><div class="ans">Demand needs both willingness and ability (purchasing power) to buy.</div></details></li>
+<li>State the law of demand.
+<details><summary>Show answer</summary><div class="ans">Other things remaining constant, quantity demanded falls when price rises and rises when price falls: an inverse relationship.</div></details></li>
+<li>Three buyers demand 2, 4 and 5 units at ₹20. What is the market demand at ₹20?
+<details><summary>Show answer</summary><div class="ans">2 + 4 + 5 = 11 units.</div></details></li>
+<li><span class="star">★</span> Why does the demand curve slope downward?
+<details><summary>Show answer</summary><div class="ans">Because of diminishing marginal utility (each extra unit is worth less to the buyer) and because buyers switch to cheaper substitutes when the price rises.</div></details></li>
+</ol>
+<div class="done-row"><button class="done-btn" type="button" aria-pressed="false">Mark section complete</button><span>Got all 4 right?</span></div>
+</div>
+</section>
+
+<section class="unit" id="demand-factors" data-title="Other determinants of demand">
+<h2><span class="num">02</span>Other determinants of demand</h2>
+
+<div class="tablewrap"><table>
+<thead><tr><th>Factor</th><th>How it changes demand</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>Price of <strong>substitute</strong> goods</td><td>Substitute's price ↑ → demand for this good ↑</td><td>Coffee costlier → more tea bought</td></tr>
+<tr><td>Price of <strong>complementary</strong> goods</td><td>Complement's price ↑ → demand for this good ↓</td><td>Movie tickets costlier → less cinema popcorn</td></tr>
+<tr><td>Income</td><td>Income ↑ → people can buy more or better goods</td><td>Higher household income</td></tr>
+<tr><td>Tastes and preferences</td><td>Liking keeps demand up even if others are cheaper</td><td>Srivalli won't swap mangoes for oranges</td></tr>
+<tr><td>Size and composition of population</td><td>More people, and which age groups, shape what is demanded</td><td>Children → sports shoes; elderly → orthopaedic shoes</td></tr>
+<tr><td>Seasonality</td><td>Weather, festivals, habits</td><td>Books in June, sweaters in winter, sweets at festivals</td></tr>
+<tr><td>Future price expectations</td><td>Expect a fall → postpone; expect a rise → buy now</td><td>Waiting for Diwali discounts</td></tr>
+</tbody></table></div>
+<div class="formula text"><strong>Substitutes</strong> replace each other (tea–coffee, AC–cooler, apple–banana) · <strong>Complements</strong> are used together (mobile–earphones, car–petrol, pencil–eraser)</div>
+
+<div class="check">
+<h3>Quick check</h3>
+<ol>
+<li>Classify: (i) printer and cartridge (ii) tea and coffee.
+<details><summary>Show answer</summary><div class="ans">(i) Complementary goods (ii) Substitute goods.</div></details></li>
+<li>If petrol prices double, what happens to the demand for petrol cars and for public transport?
+<details><summary>Show answer</summary><div class="ans">Demand for petrol cars falls (petrol is a complement); demand for public transport rises (it is a substitute for driving).</div></details></li>
+<li>Why do bookshops get crowded at the start of the academic session?
+<details><summary>Show answer</summary><div class="ans">Seasonality: demand for books rises at that time regardless of price.</div></details></li>
+<li><span class="star">★</span> "An increase in income always increases demand." Defend or refute.
+<details><summary>Show answer</summary><div class="ans">Usually true — higher income lets people buy more or better goods — but not always: people may buy less of some goods as they switch to higher-quality alternatives, so "always" is too strong.</div></details></li>
+</ol>
+<div class="done-row"><button class="done-btn" type="button" aria-pressed="false">Mark section complete</button><span>Got all 4 right?</span></div>
+</div>
+</section>
+
+<section class="unit" id="supply" data-title="Supply and its determinants">
+<h2><span class="num">03</span>Supply and its determinants</h2>
+
+<p><strong>Supply</strong> is the quantity sellers are willing and able to offer at a particular price.</p>
+<div class="formula text">Law of Supply: price ↑ → quantity supplied ↑<small>a <strong>direct</strong> relationship — higher prices mean higher profit and attract new firms; the supply curve slopes <strong>upward</strong></small></div>
+<div class="tablewrap"><table>
+<thead><tr><th>Price (₹/kg)</th><th>Seller A</th><th>Seller B</th><th>Seller C</th><th>Market supply</th></tr></thead>
+<tbody>
+<tr><td>50</td><td>1</td><td>3</td><td>2</td><td><strong>6 kg</strong></td></tr>
+<tr><td>100</td><td>2</td><td>4</td><td>6</td><td><strong>12 kg</strong></td></tr>
+<tr><td>150</td><td>3</td><td>7</td><td>8</td><td><strong>18 kg</strong></td></tr>
+</tbody></table></div>
+<h3>Other determinants of supply</h3>
+<ul>
+  <li><strong>Price of related goods:</strong> if chickpeas pay more than wheat, a farmer grows more chickpeas next season.</li>
+  <li><strong>Number of sellers:</strong> more sellers → more supply → prices fall; fewer sellers → prices rise.</li>
+  <li><strong>Technology:</strong> lowers cost and raises output — drip irrigation, weather sensors, cold storage.</li>
+  <li><strong>Future expectations:</strong> if wholesalers expect potato prices to rise, they hold back supply now.</li>
+  <li><strong>Input costs, weather, disasters</strong> also change supply.</li>
+</ul>
+
+<div class="check">
+<h3>Quick check</h3>
+<ol>
+<li>State the law of supply.
+<details><summary>Show answer</summary><div class="ans">Other things constant, quantity supplied rises as price rises and falls as price falls: a direct relationship.</div></details></li>
+<li>How does drip irrigation affect a farmer's supply?
+<details><summary>Show answer</summary><div class="ans">It cuts costs (less water) and raises yield, so he can and will supply more at every price.</div></details></li>
+<li>Why might a potato wholesaler hold back stock?
+<details><summary>Show answer</summary><div class="ans">He expects prices to rise in the peak season and wants to sell later at a higher price.</div></details></li>
+<li><span class="star">★</span> If many farmers adopt drip irrigation, what happens to market supply and price?
+<details><summary>Show answer</summary><div class="ans">Market supply rises; with more supply than before at each price, the price tends to fall.</div></details></li>
+</ol>
+<div class="done-row"><button class="done-btn" type="button" aria-pressed="false">Mark section complete</button><span>Got all 4 right?</span></div>
+</div>
+</section>
+
+<section class="unit" id="equilibrium" data-title="Market equilibrium">
+<h2><span class="num">04</span>Market equilibrium</h2>
+
+<div class="formula text">Equilibrium: quantity demanded = quantity supplied<small>no shortage, no surplus — the market "clears" and price has no pressure to change</small></div>
+<div class="tablewrap"><table>
+<thead><tr><th>Price (₹)</th><th>Qd (kg)</th><th>Qs (kg)</th><th>Outcome</th><th>Price will</th></tr></thead>
+<tbody>
+<tr><td>40</td><td>38</td><td>6</td><td>Excess demand (shortage)</td><td>Rise</td></tr>
+<tr><td><strong>100</strong></td><td><strong>12</strong></td><td><strong>12</strong></td><td><strong>Equilibrium</strong></td><td>Stay</td></tr>
+<tr><td>150</td><td>8</td><td>43</td><td>Excess supply (surplus)</td><td>Fall</td></tr>
+</tbody></table></div>
+<p>On a graph, equilibrium is where the demand curve crosses the supply curve (here at ₹100 and 12 kg).</p>
+<h3>Equilibrium in the real world</h3>
+<ul>
+  <li>Markets are <strong>dynamic</strong>: technology, wages, interest rates, war, pandemics, weather and disasters keep shifting demand and supply, so equilibrium keeps moving.</li>
+  <li><strong>Face masks, COVID-19 (2020):</strong> demand surged, supply lagged, prices rose; suppliers caught up and prices fell; after the pandemic prices returned to earlier levels.</li>
+  <li><strong>Goa hotel (100 rooms):</strong> ₹1,500 (July weekday), ₹8,000 (December Saturday), ₹25,000 (New Year's Eve); a 40% cut overnight if a group cancels. Tariffs depend on booking speed, nearby hotels' rates, events, weather and days left before arrival.</li>
+  <li><strong>Revenue:</strong> the total money a business earns from sales before expenses are deducted.</li>
+</ul>
+
+<div class="check">
+<h3>Quick check</h3>
+<ol>
+<li>At ₹40, Qd = 38 kg and Qs = 6 kg. Name the situation and what happens to price.
+<details><summary>Show answer</summary><div class="ans">Excess demand (shortage); the price rises.</div></details></li>
+<li>Price ₹10/20/30/40/50; Qd 60/50/40/30/20; Qs 20/30/40/50/60. Find the equilibrium.
+<details><summary>Show answer</summary><div class="ans">₹30, with 40 units demanded and supplied.</div></details></li>
+<li>A hotel room costs ₹8,000. After a 40% cut, what is the new tariff?
+<details><summary>Show answer</summary><div class="ans">₹8,000 − ₹3,200 = ₹4,800.</div></details></li>
+<li><span class="star">★</span> Why do online festival sales offer very low prices, and does this help only consumers?
+<details><summary>Show answer</summary><div class="ans">Sellers clear stock and attract many buyers; lower prices raise quantity demanded, so sellers gain from higher sales volume and revenue, and consumers gain from lower prices.</div></details></li>
+</ol>
+<div class="done-row"><button class="done-btn" type="button" aria-pressed="false">Mark section complete</button><span>Got all 4 right?</span></div>
+</div>
+</section>
+
+<section class="unit" id="government" data-title="Role of government">
+<h2><span class="num">05</span>Role of government</h2>
+
+<p>India, the <strong>fourth-largest economy</strong>, is a market-based, regulated economy. Markets allocate goods by willingness and ability to pay, so the government steps in for fairness and to protect the vulnerable.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Term</th><th>Meaning</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>Price ceiling</td><td>Legal <strong>maximum</strong> price</td><td>Medicines; sanitisers capped at ₹100 per 200 ml (COVID-19)</td></tr>
+<tr><td>Price floor</td><td>Legal <strong>minimum</strong> price; must be set <strong>above</strong> equilibrium to work</td><td>Minimum wage</td></tr>
+<tr><td>Monopoly</td><td>Single seller, no close substitutes, power over price and output</td><td>Charges more, supplies less, poorer quality</td></tr>
+<tr><td>Hoarding</td><td>Stockpiling beyond need, expecting shortage or higher prices</td><td>Shopkeepers storing sanitisers</td></tr>
+<tr><td>Black marketing</td><td>Illegal trade in banned or regulated goods</td><td>Selling sanitisers secretly above the cap</td></tr>
+<tr><td>Public goods</td><td>Provided by government for all; no direct profit for private firms</td><td>Roads, parks, streetlights, defence, drainage</td></tr>
+</tbody></table></div>
+<ul>
+  <li><strong>Essential Commodities Act, 1955:</strong> used to declare sanitisers essential during COVID-19.</li>
+  <li><strong>Park example (free-rider problem):</strong> if each family thinks "others will pay ₹5,000 and I can use it free", the park is never built — so the government provides it.</li>
+  <li><strong>Regulators:</strong> RBI (banking), SEBI (securities), TRAI (telecom), Central Consumer Protection Authority (consumer rights, unfair trade).</li>
+</ul>
+<h3>Limits of government intervention</h3>
+<ol>
+  <li><strong>Price distortion:</strong> a ceiling of ₹20/kg on wheat when the market price is ₹30 cuts farmers' incentive → lower output → shortage.</li>
+  <li><strong>Compliance burden:</strong> many licences (food safety, fire, pollution, local) hurt ease of doing business for small firms.</li>
+  <li><strong>Less innovation:</strong> low returns discourage investment in seeds, irrigation and technology.</li>
+</ol>
+
+<div class="check">
+<h3>Quick check</h3>
+<ol>
+<li>What happens if the government sets a maximum vaccine price below the market price?
+<details><summary>Show answer</summary><div class="ans">A shortage: demand rises at the lower price while producers supply less.</div></details></li>
+<li>Why must a price floor be set above equilibrium?
+<details><summary>Show answer</summary><div class="ans">Below equilibrium the market price is already higher, so the floor would have no effect.</div></details></li>
+<li>Why don't private companies usually build streetlights?
+<details><summary>Show answer</summary><div class="ans">Everyone can use them without paying, so they earn no direct profit.</div></details></li>
+<li>Name the regulators for banking and for the securities market.
+<details><summary>Show answer</summary><div class="ans">RBI for banking; SEBI for securities.</div></details></li>
+<li><span class="star">★</span> Should emergency price controls, like the cap on sanitisers, be kept forever? Give a reason.
+<details><summary>Show answer</summary><div class="ans">No: once supply catches up, a permanent cap can distort prices, reduce producers' incentive and discourage innovation. It suits emergencies, not normal times.</div></details></li>
+</ol>
+<div class="done-row"><button class="done-btn" type="button" aria-pressed="false">Mark section complete</button><span>Got all 5 right?</span></div>
+</div>
+</section>
+
+<section class="unit" id="traps" data-title="Common mistakes">
+<h2><span class="num">✓</span>Common mistakes to avoid</h2>
+<ul class="traps">
+  <li><strong>Demand ≠ desire.</strong> It needs both willingness and ability to pay.</li>
+  <li><strong>Demand is inverse to price; supply is direct.</strong> Don't swap the slopes.</li>
+  <li><strong>Substitute price ↑ → demand ↑; complement price ↑ → demand ↓.</strong></li>
+  <li><strong>Below equilibrium = shortage (price rises); above equilibrium = surplus (price falls).</strong></li>
+  <li><strong>Price ceiling = maximum</strong> (medicines); <strong>price floor = minimum</strong> (minimum wage).</li>
+  <li><strong>A ceiling below equilibrium causes a shortage,</strong> not a surplus.</li>
+  <li><strong>Hoarding is storing goods;</strong> black marketing is selling them illegally.</li>
+  <li><strong>Real-world equilibrium is never fixed.</strong> It keeps shifting as conditions change.</li>
+</ul>
+</section>
+
+</main>
+</div>
+<script>
+(function () {
+  var KEY = "sst9-price-puzzle-done";
+  var sections = Array.prototype.slice.call(document.querySelectorAll("section.unit[data-title]")).filter(function (s) { return s.querySelector(".done-btn"); });
+  var toc = document.getElementById("toc");
+  var done = {};
+  try { done = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { done = {}; }
+  var links = {};
+  document.querySelectorAll("section.unit[data-title]").forEach(function (s, i) {
+    var li = document.createElement("li");
+    var a = document.createElement("a");
+    a.href = "#" + s.id;
+    var t = document.createElement("span"); t.className = "tick"; t.setAttribute("aria-hidden", "true");
+    var label = document.createElement("span"); label.textContent = s.getAttribute("data-title");
+    a.appendChild(t); a.appendChild(label);
+    li.appendChild(a); toc.appendChild(li);
+    links[s.id] = t;
+  });
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} }
+  function render() {
+    var n = 0;
+    sections.forEach(function (s) {
+      var on = !!done[s.id];
+      if (on) n++;
+      s.classList.toggle("done", on);
+      var b = s.querySelector(".done-btn");
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.textContent = on ? "Section complete ✓ (click to undo)" : "Mark section complete";
+      if (links[s.id]) links[s.id].textContent = on ? "✓" : "";
+    });
+    document.getElementById("bar").style.width = (n / sections.length * 100) + "%";
+    document.getElementById("count").textContent = n + " of " + sections.length + " sections complete";
+  }
+  sections.forEach(function (s, i) {
+    s.querySelector(".done-btn").addEventListener("click", function () {
+      done[s.id] = !done[s.id];
+      save(); render();
+      if (done[s.id] && sections[i + 1]) {
+        sections[i + 1].scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      }
+    });
+  });
+  render();
+})();
+</script>
+</body>
+</html>
