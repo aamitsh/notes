@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reproduction Revision Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,650&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Layout: sticky left contents rail with progress, single reading column of section cards */
+  --ink: #16202e;
+  --muted: #566274;
+  --paper: #f4f6f8;
+  --card: #ffffff;
+  --line: #d9dfe6;
+  --accent: #1d5fa8;
+  --accent-soft: #e5eef8;
+  --formula: #fff7e6;
+  --formula-line: #e9c46a;
+  --good: #217a4b;
+  --good-soft: #e3f3ea;
+  --display: "Literata", Georgia, "Times New Roman", serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ink: #e6ebf1; --muted: #9aa7b8; --paper: #0f141b; --card: #171e28; --line: #2a3443;
+    --accent: #7db3ee; --accent-soft: #1b2b40; --formula: #2a2414; --formula-line: #8a6d24;
+    --good: #6fd29b; --good-soft: #17301f; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --ink: #e6ebf1; --muted: #9aa7b8; --paper: #0f141b; --card: #171e28; --line: #2a3443;
+  --accent: #7db3ee; --accent-soft: #1b2b40; --formula: #2a2414; --formula-line: #8a6d24;
+  --good: #6fd29b; --good-soft: #17301f; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--paper); color: var(--ink); font: 16px/1.65 var(--body); }
+a { color: var(--accent); }
+.wrap { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 32px; max-width: 1120px; margin: 0 auto; padding: 28px 20px 60px; }
+aside { position: sticky; top: 20px; align-self: start; display: grid; gap: 14px; }
+aside h2 { font: 600 13px/1.3 var(--body); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0; }
+.progress { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: grid; gap: 8px; }
+.bar { height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+.bar span { display: block; height: 100%; width: 0; background: var(--good); transition: width .3s; }
+.progress p { margin: 0; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+nav ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+nav a { display: flex; gap: 8px; align-items: baseline; padding: 6px 8px; border-radius: 6px; text-decoration: none; color: var(--ink); font-size: 14px; line-height: 1.35; }
+nav a:hover, nav a:focus-visible { background: var(--accent-soft); outline: none; }
+nav a .tick { width: 14px; flex: none; color: var(--good); font-weight: 600; }
+main { display: grid; gap: 28px; min-width: 0; }
+header.top h1 { font: 650 clamp(28px, 4vw, 40px)/1.15 var(--display); margin: 0 0 8px; text-wrap: balance; }
+header.top p { margin: 0 0 6px; color: var(--muted); max-width: 68ch; }
+.howto { background: var(--accent-soft); border-radius: 10px; padding: 14px 18px; max-width: 70ch; }
+.howto ul { margin: 6px 0 0; padding-left: 20px; }
+section.unit { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 26px 28px; scroll-margin-top: 16px; }
+section.unit.done { border-color: var(--good); }
+section.unit > h2 { font: 650 24px/1.25 var(--display); margin: 0 0 12px; text-wrap: balance; display: flex; gap: 12px; align-items: baseline; }
+section.unit > h2 .num { font: 500 15px var(--mono); color: var(--accent); }
+h3 { font: 600 17px/1.3 var(--body); margin: 22px 0 8px; }
+p, li { max-width: 72ch; }
+ul, ol { padding-left: 22px; }
+li { margin: 4px 0; }
+.formula { background: var(--formula); border-left: 4px solid var(--formula-line); padding: 10px 16px; margin: 14px 0; font: 500 18px/1.5 var(--mono); border-radius: 0 8px 8px 0; overflow-x: auto; }
+.formula small { display: block; font: 400 13px var(--body); color: var(--muted); }
+.example { border: 1px dashed var(--line); border-radius: 8px; padding: 10px 16px; margin: 14px 0; }
+.example strong:first-child { color: var(--accent); }
+.tablewrap { overflow-x: auto; margin: 12px 0; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th, td { border-bottom: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+th { font-weight: 600; background: var(--accent-soft); }
+figure { margin: 16px 0; }
+figure svg { width: 100%; max-width: 560px; height: auto; display: block; }
+figcaption { font-size: 13px; color: var(--muted); }
+svg .stroke { stroke: var(--ink); }
+svg .fillink { fill: var(--ink); }
+svg .acc { stroke: var(--accent); fill: none; }
+svg .accfill { fill: var(--accent); }
+svg text { fill: var(--ink); font: 13px var(--body); }
+.check { margin-top: 22px; border-top: 2px solid var(--accent); padding-top: 14px; }
+.check h3 { margin-top: 0; color: var(--accent); }
+.check > ol { display: grid; gap: 12px; padding-left: 24px; }
+.check li { max-width: 74ch; }
+.star { color: #c48a12; font-weight: 600; }
+details { margin-top: 6px; }
+summary { cursor: pointer; color: var(--accent); font-size: 14px; font-weight: 500; width: fit-content; }
+summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+details .ans { background: var(--good-soft); border-radius: 8px; padding: 8px 12px; margin-top: 6px; font-size: 15px; }
+.done-row { margin-top: 18px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.done-btn { font: 500 15px var(--body); padding: 9px 16px; border-radius: 8px; border: 1px solid var(--good); background: transparent; color: var(--good); cursor: pointer; }
+.done-btn:hover { background: var(--good-soft); }
+.done-btn:focus-visible { outline: 2px solid var(--good); outline-offset: 2px; }
+.done-btn[aria-pressed="true"] { background: var(--good); color: var(--card); }
+.done-row span { font-size: 14px; color: var(--muted); }
+.traps li { margin: 8px 0; }
+@media (max-width: 860px) {
+  .wrap { grid-template-columns: 1fr; }
+  aside { position: static; }
+  section.unit { padding: 20px 18px; }
+}
+@media (prefers-reduced-motion: reduce) { .bar span { transition: none; } }
+
+sup { font-size: .72em; line-height: 0; }
+.formula sup { font-size: .7em; }
+
+.formula.text { font: 500 16px/1.6 var(--body); }
+.formula.text strong { font-weight: 600; }
+.timeline { list-style: none; padding: 0; margin: 14px 0; border-left: 3px solid var(--accent); }
+.timeline li { position: relative; padding: 4px 0 4px 18px; margin: 0; max-width: 72ch; }
+.timeline li::before { content: ""; position: absolute; left: -8px; top: 12px; width: 13px; height: 13px; border-radius: 50%; background: var(--card); border: 3px solid var(--accent); }
+.timeline b { font-family: var(--mono); font-weight: 500; color: var(--accent); margin-right: 6px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<aside>
+  <div class="progress">
+    <h2>Your progress</h2>
+    <div class="bar"><span id="bar"></span></div>
+    <p id="count">0 sections complete</p>
+  </div>
+  <nav aria-label="Sections">
+    <h2>Sections</h2>
+    <ol id="toc"></ol>
+  </nav>
+</aside>
+<main>
+<header class="top">
+  <h1>Reproduction: How Life Continues</h1>
+  <p>Class 9 Science (Biology), Chapter 11. Revision notes covering the whole chapter: asexual reproduction, meiosis and variation, flowers and pollination, fertilisation in plants, reproduction in animals, and human reproduction and reproductive health.</p>
+  <div class="howto">
+    <strong>How to use these notes</strong>
+    <ul>
+      <li>Read a section, then answer its quick-check questions on paper before opening the answers.</li>
+      <li>Questions marked <span class="star">★</span> are higher-order (HOTS) questions of the kind set in CBSE case-based and long-answer sections.</li>
+      <li>Press <em>Mark section complete</em> only when you got every question right. Then move on.</li>
+    </ul>
+  </div>
+</header>
+
+<section class="unit" id="asexual" data-title="Asexual reproduction">
+<h2><span class="num">01</span>Asexual reproduction</h2>
+
+<p><strong>Reproduction</strong> is the biological process by which living beings produce new individuals of their own kind. In <strong>asexual</strong> reproduction a <strong>single parent</strong> produces offspring that are genetically identical to it. It is seen in unicellular organisms (bacteria, amoeba, yeast), simple multicellular animals (hydra, sponge) and many plants.</p>
+
+<h3>Vegetative propagation in plants</h3>
+<p>New plants arise from vegetative (growing) parts of a plant, without seeds.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Natural examples</th><th>Part used</th></tr></thead>
+<tbody>
+<tr><td>Potato, ginger</td><td>Fleshy underground stem</td></tr>
+<tr><td>Money plant, sugarcane</td><td>Stem cuttings</td></tr>
+<tr><td><em>Bryophyllum</em></td><td>Leaf (sprouts tiny plantlets along its edge)</td></tr>
+</tbody></table></div>
+<div class="tablewrap"><table>
+<thead><tr><th>Artificial method</th><th>How it is done</th></tr></thead>
+<tbody>
+<tr><td>Cutting</td><td>Remove leaves from the lower half of a shoot cutting; insert about half its length in soil with compost at 45–60°; water regularly</td></tr>
+<tr><td>Grafting</td><td>A stem piece of plant B (e.g. yellow rose) is fitted into a slit on a rooted plant A (e.g. wild rose); the joint is wrapped till it heals</td></tr>
+<tr><td>Layering</td><td>Bury the middle of a flexible twig (e.g. lemon) in soil; roots form in 10–15 days; then cut it from the parent</td></tr>
+<tr><td>Tissue culture</td><td>Mass-produce healthy plantlets from the shoot tip (apical meristem), e.g. banana; removes virus-infected plants</td></tr>
+</tbody></table></div>
+<p><strong>Why farmers use it:</strong> identical plants keep desirable traits, and crops can be grown quickly on a large scale. Krishi Vigyan Kendras (under ICAR) train farmers in such techniques.</p>
+
+<h3>Budding and spore formation</h3>
+<ul>
+  <li><strong>Budding:</strong> repeated cell division at one spot forms an outgrowth (<strong>bud</strong>) that grows and separates. Seen in <strong>yeast</strong> and <strong>hydra</strong> (hydra may carry many buds at once).</li>
+  <li><strong>Spore formation:</strong> moulds such as <em>Rhizopus</em> (spores in a round sac at the tip of thread-like hyphae) and <em>Aspergillus</em> (spores on a swollen vesicle). Spores are light, usually single-celled, made in millions and carried by air; they germinate with warmth (25–35 °C) and moisture. That is why refrigeration slows food spoilage.</li>
+  <li><strong>Louis Pasteur</strong> proved that life comes only from pre-existing life (germ theory of disease; led to sterilisation).</li>
+  <li>Fungi are useful: they degrade wastes, remove heavy metals from industrial waste, and give antibiotics such as penicillin.</li>
+</ul>
+<div class="formula text">Asexual reproduction is based on <strong>mitosis</strong>: each daughter cell gets the same chromosomes as the parent<small>So offspring are genetically identical — called <strong>clones</strong>. It is fast and builds population quickly in good conditions.</small></div>
+
+<div class="check">
+<h3>Quick check</h3>
+<ol>
+<li>Which part of <em>Bryophyllum</em> produces new plants?
+<details><summary>Show answer</summary><div class="ans">The leaf; tiny plantlets sprout along its margin.</div></details></li>
+<li>Name the method in which a twig is bent and buried in soil while still attached to the parent.
+<details><summary>Show answer</summary><div class="ans">Layering.</div></details></li>
+<li>Name two organisms that reproduce by budding.
+<details><summary>Show answer</summary><div class="ans">Yeast and hydra.</div></details></li>
+<li>Why does mould grow on moist bread kept in a warm place but not in a refrigerator?
+<details><summary>Show answer</summary><div class="ans">Mould spores from the air need warmth and moisture to germinate; low temperatures slow or stop their growth.</div></details></li>
+<li><span class="star">★</span> Why are vegetatively propagated plants more vulnerable to disease?
+<details><summary>Show answer</summary><div class="ans">They are genetically identical clones with no variation, so a disease that attacks one plant can attack all of them.</div></details></li>
+</ol>
+<div class="done-row"><button class="done-btn" type="button" aria-pressed="false">Mark section complete</button><span>Got all 5 right?</span></div>
+</div>
+</section>
+
+<section class="unit" id="meiosis" data-title="Meiosis and variation">
+<h2><span class="num">02</span>Meiosis and variation</h2>
+
+<p><strong>Sexual reproduction</strong> involves two parents; both contribute genetic material. If each gamete carried the full chromosome set, the number would double every generation. <strong>Meiosis</strong> solves this.</p>
+<ul>
+  <li><strong>Chromosomes:</strong> thread-like structures in the nucleus that carry genetic information. Humans have <strong>23 pairs = 46</strong>.</li>
+  <li><strong>Meiosis</strong> halves the chromosome number: <strong>diploid</strong> parent cell → <strong>haploid</strong> gametes. Each gamete gets one chromosome from each pair.</li>
+  <li><strong>Gametes:</strong> sperm (male) and egg (female) in animals; in plants, the pollen grain carries male gametes and the ovule contains the egg.</li>
+</ul>
+<div class="tablewrap"><table>
+<thead><tr><th>Point</th><th>Mitosis</th><th>Meiosis</th></tr></thead>
+<tbody>
+<tr><td>Chromosome number in daughter cells</td><td>Same as parent</td><td>Half of parent</td></tr>
+<tr><td>Offspring</td><td>Identical (clones)</td><td>Varied</td></tr>
+<tr><td>Role</td><td>Asexual reproduction, growth</td><td>Forms gametes</td></tr>
+</tbody></table></div>
+<div class="formula">Combinations of gametes = 2<sup>n</sup><small>n = number of chromosome pairs. 3 pairs → 2<sup>3</sup> = 8 (bead activity); humans, 23 pairs → 2<sup>23</sup></small></div>
+<p>This random mixing makes every child genetically different from parents and siblings. <strong>Variation</strong> helps some individuals adapt to changing environments and, over generations, contributes to <strong>evolution</strong> (e.g. tolerating low oxygen at high altitude, digesting milk as adults).</p>
+
+<div class="check">
+<h3>Quick check</h3>
+<ol>
+<li>How many chromosomes are in a human sperm?
+<details><summary>Show answer</summary><div class="ans">23.</div></details></li>
+<li>What problem does meiosis solve in sexual reproduction?
+<details><summary>Show answer</summary><div class="ans">It halves the chromosome number in gametes, so the zygote has the same number as the parents instead of doubling every generation.</div></details></li>
+<li>With 4 pairs of chromosomes, how many different gametes are possible?
+<details><summary>Show answer</summary><div class="ans">2<sup>4</sup> = 16.</div></details></li>
+<li><span class="star">★</span> Why are siblings with the same parents not identical (except identical twins)?
+<details><summary>Show answer</summary><div class="ans">Each gamete carries a random combination of one chromosome from each pair, so each child gets a different mix.</div></details></li>
+</ol>
+<div class="done-row"><button class="done-btn" type="button" aria-pressed="false">Mark section complete</button><span>Got all 4 right?</span></div>
+</div>
+</section>
+
+<section class="unit" id="flower" data-title="Flowers and pollination">
+<h2><span class="num">03</span>Flowers and pollination</h2>
+
+<p>Flowering plants are called <strong>angiosperms</strong>; the flower is their reproductive organ.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Part</th><th>Structure</th><th>Function</th></tr></thead>
+<tbody>
+<tr><td>Sepal</td><td>Green, outermost whorl</td><td>Protects the bud</td></tr>
+<tr><td>Petal</td><td>Coloured, often fragrant</td><td>Attracts pollinators</td></tr>
+<tr><td>Stamen (male)</td><td>Filament + anther</td><td>Anther makes pollen grains (male gametes)</td></tr>
+<tr><td>Pistil (female)</td><td>Stigma + style + ovary</td><td>Stigma receives pollen; style connects to ovary; ovary holds ovules, each with an egg cell</td></tr>
+</tbody></table></div>
+<p>A <strong>complete flower</strong> has all four parts. The pea-flower activity showed that a bud whose stamens were removed and which was covered (no pollen could reach it) formed <strong>no fruit</strong>, so pollen transfer is essential.</p>
+<div class="formula text"><strong>Pollination</strong> = transfer of pollen from the anther to the stigma<small><strong>Self</strong>: same flower or another flower of the same plant · <strong>Cross</strong>: a flower on another plant of the same type</small></div>
+<div class="tablewrap"><table>
+<thead><tr><th>Agent</th><th>Flower features</th><th>Examples</th></tr></thead>
+<tbody>
+<tr><td>Wind</td><td>Small, light pollen in huge numbers; long, feathery stigma</td><td>Wheat, maize, rice</td></tr>
+<tr><td>Water</td><td>Pollen carried by currents</td><td><em>Vallisneria</em>, <em>Hydrilla</em></td></tr>
+<tr><td>Insects</td><td>Bright colours, nectar, fragrance; large sticky or spiny pollen; sticky stigma</td><td>Sunflower, hibiscus, marigold</td></tr>
+<tr><td>Birds</td><td>—</td><td>Coral tree, hibiscus (Indian white-eye, sunbirds)</td></tr>
+</tbody></table></div>
+<div class="tablewrap"><table>
+<thead><tr><th>Strategy</th><th>Pollen per flower</th><th>Seeds formed</th></tr></thead>
+<tbody>
+<tr><td>Wind (maize, wheat)</td><td>5,00,000 – 10,00,000</td><td>50 – 200</td></tr>
+<tr><td>Insect (sunflower)</td><td>20,000 – 40,000</td><td>800 – 1,000</td></tr>
+</tbody></table></div>
+<p>Wind pollination wastes most pollen, so plants make it in enormous numbers; insect pollination is far more efficient per pollen grain.</p>
+
+<div class="check">
+<h3>Quick check</h3>
+<ol>
+<li>Name the three parts of the pistil.
+<details><summary>Show answer</summary><div class="ans">Stigma, style and ovary.</div></details></li>
+<li>Pollen from one maize variety reaches the stigma of another variety. What type of pollination is this?
+<details><summary>Show answer</summary><div class="ans">Cross-pollination.</div></details></li>
+<li>Give two features of wind-pollinated flowers.
+<details><summary>Show answer</summary><div class="ans">Small, light pollen produced in large numbers; long, feathery stigma.</div></details></li>
+<li><span class="star">★</span> Why are night-blooming flowers usually white or pale?
+<details><summary>Show answer</summary><div class="ans">Pale flowers are easier to see in dim light, so they attract night-time pollinators such as moths.</div></details></li>
+<li><span class="star">★</span> Why can producing a huge number of pollen grains still be an effective strategy?
+<details><summary>Show answer</summary><div class="ans">Wind carries pollen randomly and most is lost; large numbers make it likely that at least some grains land on a stigma.</div></details></li>
+</ol>
+<div class="done-row"><button class="done-btn" type="button" aria-pressed="false">Mark section complete</button><span>Got all 5 right?</span></div>
+</div>
+</section>
+
+<section class="unit" id="fertilisation-plants" data-title="Fertilisation in plants">
+<h2><span class="num">04</span>Fertilisation in plants</h2>
+
+<ol class="timeline">
+  <li><b>1</b>Pollination: pollen lands on a compatible stigma</li>
+  <li><b>2</b>Pollen germinates; a <strong>pollen tube</strong> grows down the style into the ovary</li>
+  <li><b>3</b>The male gamete travels down the tube to the ovule</li>
+  <li><b>4</b><strong>Fertilisation:</strong> male gamete fuses with the egg cell → <strong>zygote</strong></li>
+  <li><b>5</b>Zygote → embryo; <strong>ovule → seed</strong>; <strong>ovary → fruit</strong></li>
+  <li><b>6</b>Seed dispersal (wind, water, animals) and germination</li>
+</ol>
+<div class="formula text">After fertilisation: ovary → <strong>fruit</strong> · ovule → <strong>seed</strong> · zygote → <strong>embryo</strong></div>
+<ul>
+  <li>Light, hairy seeds (e.g. madar/calotropis, dandelion) are dispersed by <strong>wind</strong>.</li>
+  <li><strong>P. Maheshwari</strong>, "Father of Indian Embryology", achieved in-vitro fertilisation in flowering plants and grew plant embryos on artificial media; author of <em>An Introduction to the Embryology of Angiosperms</em> (1950).</li>
+</ul>
+<h3>Plant breeding</h3>
+<ul>
+  <li><strong>Selective breeding:</strong> farmers choose plants with desirable characters for reproduction.</li>
+  <li><strong>Artificial hybridisation:</strong> remove stamens, cover the flower with a bag to stop self-pollination, then transfer chosen pollen by hand.</li>
+  <li><strong>Genetic engineering:</strong> insert genetic material for desired traits into the DNA of a variety → high-yielding and disease-resistant varieties.</li>
+</ul>
+
+<div class="check">
+<h3>Quick check</h3>
+<ol>
+<li>Arrange: fertilisation, pollination, zygote formation, pollen germination.
+<details><summary>Show answer</summary><div class="ans">Pollination → pollen germination → fertilisation → zygote formation.</div></details></li>
+<li>Which part of the flower becomes the fruit?
+<details><summary>Show answer</summary><div class="ans">The ovary.</div></details></li>
+<li>Why are flowers bagged during artificial hybridisation?
+<details><summary>Show answer</summary><div class="ans">To prevent self-pollination or unwanted pollen reaching the stigma.</div></details></li>
+<li><span class="star">★</span> A plant's anthers are removed before maturity and pollen from another plant is dusted on its stigma. Seeds form. Which processes have occurred?
+<details><summary>Show answer</summary><div class="ans">Cross-pollination (ensured by removing the anthers), followed by fertilisation.</div></details></li>
+</ol>
+<div class="done-row"><button class="done-btn" type="button" aria-pressed="false">Mark section complete</button><span>Got all 4 right?</span></div>
+</div>
+</section>
+
+<section class="unit" id="animals" data-title="Reproduction in animals">
+<h2><span class="num">05</span>Reproduction in animals</h2>
+
+<div class="tablewrap"><table>
+<thead><tr><th>Point</th><th>External fertilisation</th><th>Internal fertilisation</th></tr></thead>
+<tbody>
+<tr><td>Where</td><td>Outside the body, in water</td><td>Inside the female's body</td></tr>
+<tr><td>Examples</td><td>Frogs, most fish</td><td>Reptiles, birds, mammals</td></tr>
+<tr><td>Eggs</td><td>Very many</td><td>Few</td></tr>
+<tr><td>Survival of young</td><td>Low (eggs washed away or eaten)</td><td>Higher (embryo better protected)</td></tr>
+</tbody></table></div>
+<div class="tablewrap"><table>
+<thead><tr><th>Animal</th><th>Eggs at a time</th><th>Survival</th></tr></thead>
+<tbody>
+<tr><td>Fish</td><td>100s – 1000s</td><td>Low</td></tr>
+<tr><td>Frog</td><td>5,000 – 50,000</td><td>Low</td></tr>
+<tr><td>Lizard</td><td>2 – 20</td><td>Moderate</td></tr>
+<tr><td>Bird</td><td>1 – 15</td><td>Moderate to high</td></tr>
+</tbody></table></div>
+<ul>
+  <li>Fish, amphibians and insects lay many eggs with <strong>just enough yolk to make a larva</strong>. The larva is a <strong>feeding stage</strong>; once it stores enough food it transforms into the adult (butterfly: egg → larva → pupa → adult; frog).</li>
+  <li>Reptile and bird eggs carry enough yolk to nourish the embryo until hatching. In mammals the embryo develops inside the mother and young are fed breast milk after birth.</li>
+</ul>
+
+<div class="check">
+<h3>Quick check</h3>
+<ol>
+<li>Why do frogs lay thousands of eggs?
+<details><summary>Show answer</summary><div class="ans">Fertilisation is external and most eggs are destroyed by water currents or eaten, so large numbers ensure some survive.</div></details></li>
+<li>Name the four stages in the life cycle of a butterfly.
+<details><summary>Show answer</summary><div class="ans">Egg → larva → pupa → adult.</div></details></li>
+<li>In which type of fertilisation are gametes better protected?
+<details><summary>Show answer</summary><div class="ans">Internal fertilisation.</div></details></li>
+<li><span class="star">★</span> Why is the larva described as a "feeding stage"?
+<details><summary>Show answer</summary><div class="ans">The egg's small yolk only makes a larva; the larva eats and stores nutrition needed to transform into the adult.</div></details></li>
+</ol>
+<div class="done-row"><button class="done-btn" type="button" aria-pressed="false">Mark section complete</button><span>Got all 4 right?</span></div>
+</div>
+</section>
+
+<section class="unit" id="human" data-title="Human reproductive system">
+<h2><span class="num">06</span>Human reproductive system</h2>
+
+<div class="tablewrap"><table>
+<thead><tr><th>Male organ</th><th>Function</th></tr></thead>
+<tbody>
+<tr><td>Testes (in the scrotum)</td><td>Make sperm and a hormone that controls sperm production and puberty changes in boys. The scrotum keeps them slightly cooler than body temperature, needed for sperm formation</td></tr>
+<tr><td>Vas deferens</td><td>Carries sperm from the testes to the urethra</td></tr>
+<tr><td>Seminal vesicles, prostate gland</td><td>Add fluids that nourish sperm and keep them active</td></tr>
+<tr><td>Urethra</td><td>Common passage for urine and sperm</td></tr>
+</tbody></table></div>
+<div class="tablewrap"><table>
+<thead><tr><th>Female organ</th><th>Function</th></tr></thead>
+<tbody>
+<tr><td>Ovaries (pair)</td><td>Make eggs and female hormones (puberty changes)</td></tr>
+<tr><td>Oviducts (fallopian tubes)</td><td>Connect ovaries to the uterus; site of fertilisation</td></tr>
+<tr><td>Uterus</td><td>Bag-like organ where the foetus develops</td></tr>
+<tr><td>Cervix</td><td>Narrow passage from uterus to vagina</td></tr>
+<tr><td>Vagina</td><td>Birth canal; receives sperm</td></tr>
+</tbody></table></div>
+<p><strong>Gametogenesis</strong> (gamete formation by meiosis) occurs in the testes and ovaries: body cells have 46 chromosomes, gametes 23.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Feature</th><th>Sperm</th><th>Egg</th></tr></thead>
+<tbody>
+<tr><td>Size</td><td>Very small</td><td>Large</td></tr>
+<tr><td>Number</td><td>Millions</td><td>Few (usually one a month)</td></tr>
+<tr><td>Stored food</td><td>Absent</td><td>Present</td></tr>
+<tr><td>Movement</td><td>Actively motile (tail)</td><td>Non-motile</td></tr>
+</tbody></table></div>
+<div class="example"><strong>IVF.</strong> Egg and sperm are combined in a laboratory dish and the fertilised egg is placed in the uterus ("test-tube baby"). In <strong>1978</strong>, <strong>Subhash Mukhopadhyay</strong> of Kolkata pioneered India's first test-tube baby, Kanupriya Agarwal (Durga).</div>
+
+<div class="check">
+<h3>Quick check</h3>
+<ol>
+<li>Why are the testes located in the scrotum outside the body?
+<details><summary>Show answer</summary><div class="ans">The scrotum keeps them slightly cooler than body temperature, which sperm formation needs.</div></details></li>
+<li>Which tube carries sperm from the testes?
+<details><summary>Show answer</summary><div class="ans">The vas deferens.</div></details></li>
+<li>Give two differences between sperm and egg.
+<details><summary>Show answer</summary><div class="ans">Any two: sperm are tiny, egg is large; millions vs few; no stored food vs stored food; motile vs non-motile.</div></details></li>
+<li><span class="star">★</span> A human zygote has just formed. How many chromosomes does it have, and why?
+<details><summary>Show answer</summary><div class="ans">46: 23 from the sperm plus 23 from the egg.</div></details></li>
+</ol>
+<div class="done-row"><button class="done-btn" type="button" aria-pressed="false">Mark section complete</button><span>Got all 4 right?</span></div>
+</div>
+</section>
+
+<section class="unit" id="cycle" data-title="Fertilisation, cycle and pregnancy">
+<h2><span class="num">07</span>Fertilisation, menstrual cycle and pregnancy</h2>
+
+<ul>
+  <li>From puberty, usually <strong>one mature egg</strong> is released each month from an ovary: <strong>ovulation</strong>. The uterine lining thickens beforehand.</li>
+  <li>Sperm meet the egg in the <strong>oviduct</strong>; fusion forms a <strong>zygote</strong>, which divides by mitosis on its way to the uterus and <strong>implants</strong> in the thickened lining. Implantation marks the start of pregnancy.</li>
+  <li>An unfertilised egg lives about a day. The lining is then shed with some blood: <strong>menstruation</strong> (3–7 days).</li>
+</ul>
+<ol class="timeline">
+  <li><b>Day 1–5</b>Menstruation: uterine lining shed</li>
+  <li><b>Day 6–14</b>Lining rebuilds; egg matures in the ovary</li>
+  <li><b>Day 14</b>Ovulation (in a typical 28-day cycle)</li>
+  <li><b>Day 15–28</b>Lining thick and rich in blood vessels; breaks down around day 28 if no fertilisation</li>
+</ol>
+<div class="formula text">Cycle: every <strong>21–35 days</strong> (often 28) · starts at puberty (<strong>10–14 years</strong>) · stops at menopause (about <strong>50</strong>)<small>Ovulation is near day 14 only in a typical 28-day cycle — it varies with cycle length.</small></div>
+<ul>
+  <li><strong>Sex of the baby:</strong> females XX, males XY. The mother always gives X; the father gives X or Y — so the <strong>father's sperm determines the sex</strong>.</li>
+  <li><strong>Pregnancy</strong> lasts about <strong>nine months</strong> in three <strong>trimesters</strong>. First: embryo forms major organs; from about the <strong>9th week</strong> it is called a <strong>foetus</strong>. Second: foetus grows, movements felt. Third: rapid growth. Birth by contractions of the uterus muscles.</li>
+  <li>Menstruation stops during pregnancy because the lining is needed to nourish the embryo and no new egg is released.</li>
+  <li><strong>Care:</strong> breastfeeding gives complete nutrition and protection; newborn kept warm and vaccinated. Mother needs balanced diet, check-ups, rest, emotional support; avoid smoking, alcohol, unprescribed medicines. Post-partum depression is a treatable condition.</li>
+  <li><strong>Menstrual hygiene:</strong> change pads every 4–6 hours, wash hands before and after, wrap and bin used pads (never flush).</li>
+</ul>
+
+<div class="check">
+<h3>Quick check</h3>
+<ol>
+<li>Where does fertilisation take place in humans?
+<details><summary>Show answer</summary><div class="ans">In the oviduct (fallopian tube).</div></details></li>
+<li>Rina's 28-day cycle last began on 5 March. When is her next period likely?
+<details><summary>Show answer</summary><div class="ans">2 April (5 March + 28 days).</div></details></li>
+<li>From which week is the developing embryo called a foetus?
+<details><summary>Show answer</summary><div class="ans">From about the ninth week.</div></details></li>
+<li>Who determines the sex of a baby, and how?
+<details><summary>Show answer</summary><div class="ans">The father: his sperm carries either X (girl, XX) or Y (boy, XY); the mother always gives X.</div></details></li>
+<li><span class="star">★</span> "Ovulation always happens on day 14." Is this correct?
+<details><summary>Show answer</summary><div class="ans">No. Day 14 is typical only for a 28-day cycle; cycles range from 21–35 days, so the day of ovulation varies.</div></details></li>
+</ol>
+<div class="done-row"><button class="done-btn" type="button" aria-pressed="false">Mark section complete</button><span>Got all 5 right?</span></div>
+</div>
+</section>
+
+<section class="unit" id="health" data-title="Reproductive health">
+<h2><span class="num">08</span>Reproductive health</h2>
+
+<ul>
+  <li><strong>Sexual maturity</strong> (sperm production, menstruation) comes gradually; <strong>emotional maturity</strong> takes longer — handling feelings, communicating, making thoughtful decisions.</li>
+  <li><strong>STIs</strong> (sexually transmitted infections): gonorrhoea, herpes, syphilis, genital warts, HIV (can lead to AIDS). Some are not yet curable. <strong>Condoms</strong> help prevent both STIs and pregnancy.</li>
+</ul>
+<div class="tablewrap"><table>
+<thead><tr><th>Contraceptive method</th><th>How it works</th><th>Note</th></tr></thead>
+<tbody>
+<tr><td>Barrier (condoms, vaginal covers)</td><td>Stops sperm reaching the egg</td><td>Also protects against STIs</td></tr>
+<tr><td>Oral pills</td><td>Change hormones and the release of eggs</td><td>May have side effects; no STI protection</td></tr>
+<tr><td>IUD (Copper-T)</td><td>Placed in the uterus</td><td>May irritate the uterus</td></tr>
+<tr><td>Surgical</td><td>Block the vas deferens (male) or fallopian tubes (female)</td><td>Sperm and egg cannot meet</td></tr>
+</tbody></table></div>
+<ul>
+  <li><strong>Abortion</strong> (surgical removal of a pregnancy) is generally done only in the first trimester. Sex-selective abortion distorts the sex ratio, so <strong>prenatal sex determination is banned by law in India</strong>.</li>
+  <li><strong>CDRI, Lucknow</strong> developed the world's first non-steroidal, non-hormonal oral contraceptive pill, taken <strong>once a week</strong>, free under the National Family Planning Programme.</li>
+  <li>More than <strong>10 lakh ASHA workers</strong> promote hygiene, immunisation, maternal care and family planning under the National Health Mission.</li>
+</ul>
+
+<div class="check">
+<h3>Quick check</h3>
+<ol>
+<li>Name two STIs.
+<details><summary>Show answer</summary><div class="ans">Any two: gonorrhoea, herpes, syphilis, genital warts, HIV/AIDS.</div></details></li>
+<li>Which contraceptive also protects against STIs?
+<details><summary>Show answer</summary><div class="ans">Condoms (barrier method).</div></details></li>
+<li>Why is prenatal sex determination banned in India?
+<details><summary>Show answer</summary><div class="ans">To prevent sex-selective abortion, which causes an imbalance in the sex ratio.</div></details></li>
+<li><span class="star">★</span> A couple uses oral pills but no condoms. Which risk remains?
+<details><summary>Show answer</summary><div class="ans">The risk of STIs, because pills only prevent pregnancy and do not block contact.</div></details></li>
+</ol>
+<div class="done-row"><button class="done-btn" type="button" aria-pressed="false">Mark section complete</button><span>Got all 4 right?</span></div>
+</div>
+</section>
+
+<section class="unit" id="traps" data-title="Common mistakes">
+<h2><span class="num">✓</span>Common mistakes to avoid</h2>
+<ul class="traps">
+  <li><strong>Mitosis → identical cells (asexual); meiosis → half the chromosomes (gametes).</strong> Don't swap them.</li>
+  <li><strong>Ovary → fruit, ovule → seed.</strong> Not the other way round.</li>
+  <li><strong>Pollination ≠ fertilisation.</strong> Pollination is pollen transfer; fertilisation is the fusion of gametes.</li>
+  <li><strong>Self-pollination includes another flower of the same plant,</strong> not only the same flower.</li>
+  <li><strong>Human fertilisation happens in the oviduct,</strong> not the uterus; the zygote implants in the uterus.</li>
+  <li><strong>Ovulation is near day 14 only in a 28-day cycle.</strong></li>
+  <li><strong>The father's sperm decides the baby's sex</strong> (X or Y); the mother always gives X.</li>
+  <li><strong>Gametes have 23 chromosomes, the zygote 46.</strong></li>
+  <li><strong>Pills do not prevent STIs;</strong> only barrier methods such as condoms do.</li>
+  <li><strong>External fertilisation → many eggs, low survival;</strong> internal → few eggs, higher survival.</li>
+</ul>
+</section>
+
+</main>
+</div>
+<script>
+(function () {
+  var KEY = "sci9-reproduction-done";
+  var sections = Array.prototype.slice.call(document.querySelectorAll("section.unit[data-title]")).filter(function (s) { return s.querySelector(".done-btn"); });
+  var toc = document.getElementById("toc");
+  var done = {};
+  try { done = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { done = {}; }
+  var links = {};
+  document.querySelectorAll("section.unit[data-title]").forEach(function (s, i) {
+    var li = document.createElement("li");
+    var a = document.createElement("a");
+    a.href = "#" + s.id;
+    var t = document.createElement("span"); t.className = "tick"; t.setAttribute("aria-hidden", "true");
+    var label = document.createElement("span"); label.textContent = s.getAttribute("data-title");
+    a.appendChild(t); a.appendChild(label);
+    li.appendChild(a); toc.appendChild(li);
+    links[s.id] = t;
+  });
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} }
+  function render() {
+    var n = 0;
+    sections.forEach(function (s) {
+      var on = !!done[s.id];
+      if (on) n++;
+      s.classList.toggle("done", on);
+      var b = s.querySelector(".done-btn");
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.textContent = on ? "Section complete ✓ (click to undo)" : "Mark section complete";
+      if (links[s.id]) links[s.id].textContent = on ? "✓" : "";
+    });
+    document.getElementById("bar").style.width = (n / sections.length * 100) + "%";
+    document.getElementById("count").textContent = n + " of " + sections.length + " sections complete";
+  }
+  sections.forEach(function (s, i) {
+    s.querySelector(".done-btn").addEventListener("click", function () {
+      done[s.id] = !done[s.id];
+      save(); render();
+      if (done[s.id] && sections[i + 1]) {
+        sections[i + 1].scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      }
+    });
+  });
+  render();
+})();
+</script>
+</body>
+</html>

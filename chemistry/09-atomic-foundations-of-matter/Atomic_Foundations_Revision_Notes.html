@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atomic Foundations Revision Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,650&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Layout: sticky left contents rail with progress, single reading column of section cards */
+  --ink: #16202e;
+  --muted: #566274;
+  --paper: #f4f6f8;
+  --card: #ffffff;
+  --line: #d9dfe6;
+  --accent: #1d5fa8;
+  --accent-soft: #e5eef8;
+  --formula: #fff7e6;
+  --formula-line: #e9c46a;
+  --good: #217a4b;
+  --good-soft: #e3f3ea;
+  --display: "Literata", Georgia, "Times New Roman", serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ink: #e6ebf1; --muted: #9aa7b8; --paper: #0f141b; --card: #171e28; --line: #2a3443;
+    --accent: #7db3ee; --accent-soft: #1b2b40; --formula: #2a2414; --formula-line: #8a6d24;
+    --good: #6fd29b; --good-soft: #17301f; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --ink: #e6ebf1; --muted: #9aa7b8; --paper: #0f141b; --card: #171e28; --line: #2a3443;
+  --accent: #7db3ee; --accent-soft: #1b2b40; --formula: #2a2414; --formula-line: #8a6d24;
+  --good: #6fd29b; --good-soft: #17301f; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--paper); color: var(--ink); font: 16px/1.65 var(--body); }
+a { color: var(--accent); }
+.wrap { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 32px; max-width: 1120px; margin: 0 auto; padding: 28px 20px 60px; }
+aside { position: sticky; top: 20px; align-self: start; display: grid; gap: 14px; }
+aside h2 { font: 600 13px/1.3 var(--body); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0; }
+.progress { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: grid; gap: 8px; }
+.bar { height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+.bar span { display: block; height: 100%; width: 0; background: var(--good); transition: width .3s; }
+.progress p { margin: 0; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+nav ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+nav a { display: flex; gap: 8px; align-items: baseline; padding: 6px 8px; border-radius: 6px; text-decoration: none; color: var(--ink); font-size: 14px; line-height: 1.35; }
+nav a:hover, nav a:focus-visible { background: var(--accent-soft); outline: none; }
+nav a .tick { width: 14px; flex: none; color: var(--good); font-weight: 600; }
+main { display: grid; gap: 28px; min-width: 0; }
+header.top h1 { font: 650 clamp(28px, 4vw, 40px)/1.15 var(--display); margin: 0 0 8px; text-wrap: balance; }
+header.top p { margin: 0 0 6px; color: var(--muted); max-width: 68ch; }
+.howto { background: var(--accent-soft); border-radius: 10px; padding: 14px 18px; max-width: 70ch; }
+.howto ul { margin: 6px 0 0; padding-left: 20px; }
+section.unit { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 26px 28px; scroll-margin-top: 16px; }
+section.unit.done { border-color: var(--good); }
+section.unit > h2 { font: 650 24px/1.25 var(--display); margin: 0 0 12px; text-wrap: balance; display: flex; gap: 12px; align-items: baseline; }
+section.unit > h2 .num { font: 500 15px var(--mono); color: var(--accent); }
+h3 { font: 600 17px/1.3 var(--body); margin: 22px 0 8px; }
+p, li { max-width: 72ch; }
+ul, ol { padding-left: 22px; }
+li { margin: 4px 0; }
+.formula { background: var(--formula); border-left: 4px solid var(--formula-line); padding: 10px 16px; margin: 14px 0; font: 500 18px/1.5 var(--mono); border-radius: 0 8px 8px 0; overflow-x: auto; }
+.formula small { display: block; font: 400 13px var(--body); color: var(--muted); }
+.example { border: 1px dashed var(--line); border-radius: 8px; padding: 10px 16px; margin: 14px 0; }
+.example strong:first-child { color: var(--accent); }
+.tablewrap { overflow-x: auto; margin: 12px 0; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th, td { border-bottom: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+th { font-weight: 600; background: var(--accent-soft); }
+figure { margin: 16px 0; }
+figure svg { width: 100%; max-width: 560px; height: auto; display: block; }
+figcaption { font-size: 13px; color: var(--muted); }
+svg .stroke { stroke: var(--ink); }
+svg .fillink { fill: var(--ink); }
+svg .acc { stroke: var(--accent); fill: none; }
+svg .accfill { fill: var(--accent); }
+svg text { fill: var(--ink); font: 13px var(--body); }
+.check { margin-top: 22px; border-top: 2px solid var(--accent); padding-top: 14px; }
+.check h3 { margin-top: 0; color: var(--accent); }
+.check > ol { display: grid; gap: 12px; padding-left: 24px; }
+.check li { max-width: 74ch; }
+.star { color: #c48a12; font-weight: 600; }
+details { margin-top: 6px; }
+summary { cursor: pointer; color: var(--accent); font-size: 14px; font-weight: 500; width: fit-content; }
+summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+details .ans { background: var(--good-soft); border-radius: 8px; padding: 8px 12px; margin-top: 6px; font-size: 15px; }
+.done-row { margin-top: 18px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.done-btn { font: 500 15px var(--body); padding: 9px 16px; border-radius: 8px; border: 1px solid var(--good); background: transparent; color: var(--good); cursor: pointer; }
+.done-btn:hover { background: var(--good-soft); }
+.done-btn:focus-visible { outline: 2px solid var(--good); outline-offset: 2px; }
+.done-btn[aria-pressed="true"] { background: var(--good); color: var(--card); }
+.done-row span { font-size: 14px; color: var(--muted); }
+.traps li { margin: 8px 0; }
+@media (max-width: 860px) {
+  .wrap { grid-template-columns: 1fr; }
+  aside { position: static; }
+  section.unit { padding: 20px 18px; }
+}
+@media (prefers-reduced-motion: reduce) { .bar span { transition: none; } }
+
+sup { font-size: .72em; line-height: 0; }
+.formula sup { font-size: .7em; }
+
+.formula.text { font: 500 16px/1.6 var(--body); }
+.formula.text strong { font-weight: 600; }
+.timeline { list-style: none; padding: 0; margin: 14px 0; border-left: 3px solid var(--accent); }
+.timeline li { position: relative; padding: 4px 0 4px 18px; margin: 0; max-width: 72ch; }
+.timeline li::before { content: ""; position: absolute; left: -8px; top: 12px; width: 13px; height: 13px; border-radius: 50%; background: var(--card); border: 3px solid var(--accent); }
+.timeline b { font-family: var(--mono); font-weight: 500; color: var(--accent); margin-right: 6px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<aside>
+  <div class="progress">
+    <h2>Your progress</h2>
+    <div class="bar"><span id="bar"></span></div>
+    <p id="count">0 sections complete</p>
+  </div>
+  <nav aria-label="Sections">
+    <h2>Sections</h2>
+    <ol id="toc"></ol>
+  </nav>
+</aside>
+<main>
+<header class="top">
+  <h1>Atomic Foundations of Matter</h1>
+  <p>Class 9 Science (Chemistry), Chapter 9. Revision notes covering the whole chapter: the laws of chemical combination, Dalton's atomic theory, covalent and ionic bonding, naming compounds, writing formulae, properties of ionic and covalent compounds, and molecular and formula unit mass. Exam portion: pages 163–172.</p>
+  <div class="howto">
+    <strong>How to use these notes</strong>
+    <ul>
+      <li>Read a section, then answer its quick-check questions on paper before opening the answers.</li>
+      <li>Questions marked <span class="star">★</span> are higher-order (HOTS) questions of the kind set in CBSE case-based and long-answer sections.</li>
+      <li>Press <em>Mark section complete</em> only when you got every question right. Then move on.</li>
+    </ul>
+  </div>
+</header>
+<style>
+.portion{background:#fff4c2;border:2px solid #e0b100;border-radius:10px;padding:12px 16px;max-width:70ch}
+.portion strong{color:#7a5a00}
+.badge{font:600 12px var(--body);padding:3px 9px;border-radius:999px;white-space:nowrap;margin-left:auto}
+.badge.in{background:#fff1a8;color:#6b4f00;border:1px solid #e0b100}
+.badge.part{background:#ffe2b8;color:#7a3e00;border:1px solid #e08a00}
+.badge.no{background:var(--line);color:var(--muted)}
+section.unit.inp{border-left:6px solid #e0b100}
+section.unit.out{opacity:.5}
+.outpart{opacity:.5;border:1px dashed var(--line);border-radius:8px;padding:6px 14px;margin-top:14px}
+.outpart > .tag,.qtag{font:600 12px var(--body);color:var(--muted);text-transform:none}
+li.qout{opacity:.5}
+mark{background:#fff1a8;color:inherit;padding:0 2px;border-radius:3px}
+@media (prefers-color-scheme: dark){.portion{background:#2a2410}mark{background:#5a4a10}}
+</style>
+<div class="portion"><strong>Exam portion: textbook pages 163–172 only.</strong> Sections 01–04 and the start of section 05 (how a sodium atom becomes Na<sup>+</sup>) are in the exam. Everything from the chloride ion onwards (pages 173–183) is greyed out and marked <em>Not in exam</em>.</div>
+
+<section class="unit inp" id="conservation" data-title="Law of Conservation of Mass">
+<h2><span class="num">01</span>Law of Conservation of Mass<span class="badge in">In exam</span></h2>
+
+<div class="formula text">Matter can neither be created nor destroyed in a chemical reaction<small>Total mass of reactants = total mass of products · proposed by <strong>Antoine Lavoisier</strong> (1789), "Father of Modern Chemistry"</small></div>
+<ul>
+  <li><strong>Physical change</strong> (salt dissolving in water, tearing paper): mass stays the same.</li>
+  <li><strong>Vinegar + baking soda, open flask:</strong> the reading falls because CO<sub>2</sub> escapes. <strong>Closed set-up</strong> (balloon tied on the flask): the reading stays the same — the gas is trapped, so mass is conserved.</li>
+  <li><strong>Sodium sulfate + barium chloride → barium sulfate (white precipitate) + sodium chloride.</strong> No gas forms, so it works in an open flask; mass is unchanged.</li>
+  <li>A reading differing by ±1 in the last digit is within experimental error.</li>
+</ul>
+<div class="example"><strong>Example 1.</strong> 4.0 g CaCO<sub>3</sub> + 2.92 g HCl → 1.76 g CO<sub>2</sub> + 0.72 g H<sub>2</sub>O + 4.44 g CaCl<sub>2</sub>. Reactants = 6.92 g; products = 6.92 g. The law holds.</div>
+<div class="example"><strong>Example 2.</strong> 12 g C + 32 g O<sub>2</sub> → 44 g CO<sub>2</sub>. From 2.4 g C: (44 ÷ 12) × 2.4 = <strong>8.8 g CO<sub>2</sub></strong>.</div>
+
+<div class="check">
+<h3>Quick check</h3>
+<ol>
+<li>Why did the reading fall when baking soda was added to vinegar in an open flask?
+<details><summary>Show answer</summary><div class="ans">Carbon dioxide gas formed and escaped into the air.</div></details></li>
+<li>20 g hydrogen reacts completely with 160 g oxygen. How much water forms?
+<details><summary>Show answer</summary><div class="ans">20 + 160 = 180 g.</div></details></li>
+<li>5.3 g sodium carbonate + 6.0 g acetic acid → 2.2 g CO<sub>2</sub> + 0.9 g water + 8.2 g sodium acetate. Is the law obeyed?
+<details><summary>Show answer</summary><div class="ans">Reactants 11.3 g; products 2.2 + 0.9 + 8.2 = 11.3 g. Yes.</div></details></li>
+<li><span class="star">★</span> 10 g of ethanol burns in an open beaker and nothing is left. Is the law violated?
+<details><summary>Show answer</summary><div class="ans">No. The products (CO<sub>2</sub> and water vapour) escaped as gases; their mass plus the oxygen used equals the mass of the reactants.</div></details></li>
+</ol>
+<div class="done-row"><button class="done-btn" type="button" aria-pressed="false">Mark section complete</button><span>Got all 4 right?</span></div>
+</div>
+</section>
+
+<section class="unit inp" id="proportions" data-title="Law of Constant Proportions">
+<h2><span class="num">02</span>Law of Constant Proportions<span class="badge in">In exam</span></h2>
+
+<div class="formula text">In a compound, the elements are always combined in a <strong>fixed ratio by mass</strong>, whatever its source or method of preparation<small>Also called the Law of Definite Proportions or Proust's Law · <strong>Joseph Proust</strong> (studied copper carbonate)</small></div>
+<ul>
+  <li><strong>Water</strong> from any source: hydrogen : oxygen = <strong>1 : 8</strong> by mass. 9 g water → 1 g H + 8 g O.</li>
+  <li><strong>Cinnabar</strong> (<em>hingula</em>, red pigment): mercury 86.22% and sulfur 13.78% by mass.</li>
+  <li>The law holds for <strong>compounds, not mixtures</strong> — a mixture's components can be in any ratio.</li>
+</ul>
+<div class="example"><strong>Example.</strong> NaCl has Na : Cl = 23 : 35.5. Chlorine needed for 46 g Na = (35.5 ÷ 23) × 46 = <strong>71 g</strong>.</div>
+
+<div class="check">
+<h3>Quick check</h3>
+<ol>
+<li>How much oxygen is obtained from 18 g of pure water?
+<details><summary>Show answer</summary><div class="ans">H : O = 1 : 8, so 8/9 × 18 = 16 g.</div></details></li>
+<li>CO has C : O = 3 : 4 by mass. How much oxygen combines with 9 g carbon?
+<details><summary>Show answer</summary><div class="ans">(4 ÷ 3) × 9 = 12 g.</div></details></li>
+<li>A compound has 40% sulfur and 60% oxygen. How much oxygen goes with 20 g sulfur?
+<details><summary>Show answer</summary><div class="ans">(60 ÷ 40) × 20 = 30 g.</div></details></li>
+<li><span class="star">★</span> Students X and Y made copper oxide with Cu : O of 4 : 1 and 8 : 2. Does this support the law?
+<details><summary>Show answer</summary><div class="ans">Yes — 8 : 2 simplifies to 4 : 1, the same fixed ratio.</div></details></li>
+</ol>
+<div class="done-row"><button class="done-btn" type="button" aria-pressed="false">Mark section complete</button><span>Got all 4 right?</span></div>
+</div>
+</section>
+
+<section class="unit inp" id="dalton" data-title="Dalton's atomic theory">
+<h2><span class="num">03</span>Dalton's atomic theory<span class="badge in">In exam</span></h2>
+
+<p><strong>John Dalton</strong> (England) presented his atomic theory in <strong>1808</strong> to explain the two laws. A <strong>postulate</strong> is a basic assumption accepted without formal proof.</p>
+<ol>
+  <li>All matter is made of very tiny particles called <strong>atoms</strong>, which take part in chemical reactions.</li>
+  <li>Atoms are <strong>indivisible</strong> and cannot be created or destroyed in a chemical reaction. <em>(explains conservation of mass)</em></li>
+  <li>Atoms of a given element are <strong>identical</strong> in mass and chemical properties.</li>
+  <li>Atoms of different elements have different masses and chemical properties.</li>
+  <li>Atoms combine in the ratio of <strong>simple whole numbers</strong> to form compounds.</li>
+  <li>The relative number and kinds of atoms are <strong>constant</strong> in a given compound. <em>(explains constant proportions)</em></li>
+</ol>
+<p>In a reaction, atoms simply <strong>rearrange</strong>: e.g. magnesium burns in air to give white magnesium oxide; Mg and O atoms combine, but are not destroyed.</p>
+
+<div class="check">
+<h3>Quick check</h3>
+<ol>
+<li>Which postulate explains the Law of Conservation of Mass?
+<details><summary>Show answer</summary><div class="ans">Atoms cannot be created or destroyed in a chemical reaction.</div></details></li>
+<li>Which postulate explains the Law of Constant Proportions?
+<details><summary>Show answer</summary><div class="ans">The relative number and kinds of atoms are constant in a given compound (and atoms of an element have identical mass).</div></details></li>
+<li><span class="star">★</span> A: 2 g H combines with 16 g O to form 18 g water. R: Dalton said atoms combine in a simple whole-number ratio <em>by mass</em>. Evaluate.
+<details><summary>Show answer</summary><div class="ans">A is true; R is false — Dalton's postulate is about the ratio of the <em>number of atoms</em>, not mass.</div></details></li>
+</ol>
+<div class="done-row"><button class="done-btn" type="button" aria-pressed="false">Mark section complete</button><span>Got all 3 right?</span></div>
+</div>
+</section>
+
+<section class="unit inp" id="covalent" data-title="Covalent bonding">
+<h2><span class="num">04</span>Covalent bonding<span class="badge in">In exam</span></h2>
+
+<ul>
+  <li><strong>Molecule:</strong> an electrically neutral entity of more than one atom that can exist independently and shows all the properties of the substance. Some elements (e.g. <strong>helium</strong>) exist as single atoms because they are already stable.</li>
+  <li>Atoms are stable with <strong>8 valence electrons</strong> (octet), or <strong>2</strong> if only the K-shell (duplet). Others share, gain or lose electrons. Bonding lowers the total energy, making the arrangement more stable. The force holding atoms together is a <strong>chemical bond</strong>.</li>
+</ul>
+<div class="formula text"><strong>Covalent bond</strong> = a bond formed by <strong>sharing</strong> a pair of electrons</div>
+<div class="tablewrap"><table>
+<thead><tr><th>Molecule</th><th>Sharing</th><th>Bond</th></tr></thead>
+<tbody>
+<tr><td>H<sub>2</sub></td><td>Each H shares 1 electron (duplet)</td><td>Single: H—H</td></tr>
+<tr><td>Cl<sub>2</sub></td><td>Each Cl (7 valence e⁻) shares 1</td><td>Single: Cl—Cl</td></tr>
+<tr><td>O<sub>2</sub></td><td>Each O (6 valence e⁻) shares 2</td><td>Double: O=O</td></tr>
+<tr><td>N<sub>2</sub></td><td>Each N (5 valence e⁻) shares 3</td><td>Triple: N≡N</td></tr>
+<tr><td>HCl</td><td>H and Cl share 1 each</td><td>Single: H—Cl</td></tr>
+<tr><td>H<sub>2</sub>O</td><td>O shares one electron with each of two H atoms</td><td>Two single bonds</td></tr>
+</tbody></table></div>
+<h3>Naming covalent compounds</h3>
+<ul>
+  <li>First element keeps its name; second ends in <strong>-ide</strong>. Prefixes: mono (1), di (2), tri (3), tetra (4), penta (5), hexa (6).</li>
+  <li>"Mono" is dropped for the first element. Drop the final <em>o/a</em> before a vowel: <strong>monoxide</strong>, <strong>pentoxide</strong>, <strong>tetroxide</strong>; keep <em>i</em>: dioxide, trioxide.</li>
+  <li>No prefix before hydrogen: H<sub>2</sub>S = hydrogen sulfide. Common names: H<sub>2</sub>O = water, NH<sub>3</sub> = ammonia.</li>
+</ul>
+<div class="tablewrap"><table>
+<thead><tr><th>CO</th><th>CO<sub>2</sub></th><th>CS<sub>2</sub></th><th>PCl<sub>3</sub></th><th>SF<sub>6</sub></th><th>N<sub>2</sub>O<sub>4</sub></th><th>N<sub>2</sub>O<sub>5</sub></th></tr></thead>
+<tbody><tr><td>carbon monoxide</td><td>carbon dioxide</td><td>carbon disulfide</td><td>phosphorus trichloride</td><td>sulfur hexafluoride</td><td>dinitrogen tetroxide</td><td>dinitrogen pentoxide</td></tr></tbody>
+</table></div>
+<p><strong>Raja Ramanna</strong> is called the Father of the Indian Nuclear Programme (nuclear energy from splitting or combining nuclei).</p>
+
+<div class="check">
+<h3>Quick check</h3>
+<ol>
+<li>Why does neon neither share nor transfer electrons?
+<details><summary>Show answer</summary><div class="ans">Its configuration is 2, 8 — it already has a complete octet, so it is stable.</div></details></li>
+<li>What type of bond is in O<sub>2</sub>?
+<details><summary>Show answer</summary><div class="ans">A double covalent bond (two shared pairs).</div></details></li>
+<li>Name NO<sub>2</sub> and PCl<sub>3</sub>.
+<details><summary>Show answer</summary><div class="ans">Nitrogen dioxide; phosphorus trichloride.</div></details></li>
+<li>How many shared pairs are in NH<sub>3</sub>?
+<details><summary>Show answer</summary><div class="ans">Three — N (5 valence e⁻) shares one electron with each of three H atoms.</div></details></li>
+<li><span class="star">★</span> Why is H<sub>2</sub>S not called "dihydrogen sulfide"?
+<details><summary>Show answer</summary><div class="ans">By rule, no prefix is used before hydrogen when it is the first element.</div></details></li>
+</ol>
+<div class="done-row"><button class="done-btn" type="button" aria-pressed="false">Mark section complete</button><span>Got all 5 right?</span></div>
+</div>
+</section>
+
+<section class="unit inp" id="ionic" data-title="Ionic bonding and ions (partly)">
+<h2><span class="num">05</span>Ionic bonding and ions<span class="badge part">Partly in exam</span></h2>
+<p class="qtag" style="color:#7a5a00">In exam (page 172)</p>
+<ul>
+  <li>Atoms with <strong>fewer than 4</strong> valence electrons usually <strong>lose</strong> them to become stable. Atoms with <strong>more than 4</strong> usually <strong>gain or share</strong> electrons to complete an octet.</li>
+  <li><mark><strong>Na</strong> (2, 8, 1) loses its 1 valence electron → <strong>sodium cation, Na<sup>+</sup></strong></mark>. It now has 11 protons but only 10 electrons, so it carries <strong>one unit of positive charge</strong> and is no longer neutral. Its configuration becomes 2, 8 (stable).</li>
+</ul>
+<div class="formula text">Na → Na<sup>+</sup> + e<sup>−</sup><small>A positively charged ion formed by losing electrons is a <strong>cation</strong>.</small></div>
+<div class="outpart"><span class="tag">Not in exam (pages 173–175)</span>
+<ul>
+  <li><strong>Cl</strong> (2, 8, 7) gains 1 e⁻ → <strong>Cl<sup>−</sup></strong> (anion). S gains 2 → S<sup>2−</sup>; O gains 2 → O<sup>2−</sup>; Mg loses 2 → Mg<sup>2+</sup>.</li>
+  <li><strong>Ionic bond</strong> = electrostatic attraction between oppositely charged ions, formed by transfer of electrons.</li>
+  <li>Ionic compounds form 3-D crystals (in NaCl each ion is surrounded by 6 ions of the other kind).</li>
+  <li>Naming: cation first, then anion (-ide). Table of ions: Na<sup>+</sup>, K<sup>+</sup>, Ca<sup>2+</sup>, Mg<sup>2+</sup>, Al<sup>3+</sup>, Fe<sup>2+</sup>/Fe<sup>3+</sup>, Cl<sup>−</sup>, O<sup>2−</sup>, OH<sup>−</sup>, NO<sub>3</sub><sup>−</sup>, CO<sub>3</sub><sup>2−</sup>, SO<sub>4</sub><sup>2−</sup>, NH<sub>4</sub><sup>+</sup>.</li>
+</ul></div>
+
+<div class="check">
+<h3>Quick check</h3>
+<ol>
+<li>Why does a sodium atom lose one electron?
+<details><summary>Show answer</summary><div class="ans">It has only 1 valence electron (2, 8, 1); losing it leaves a stable octet (2, 8).</div></details></li>
+<li>A species has 11 protons, 12 neutrons and 10 electrons. Identify it and explain its charge.
+<details><summary>Show answer</summary><div class="ans">Atomic number 11, mass number 23. It has one more proton than electrons, so it is the sodium cation Na<sup>+</sup>, configuration 2, 8.</div></details></li>
+<li><span class="star">★</span> A: 2, 8, 5 and B: 2, 8, 7. Will they share or transfer electrons? Predict the formula.
+<details><summary>Show answer</summary><div class="ans">Both have more than 4 valence electrons and need 3 and 1 more, so they share electrons (covalent). Formula AB<sub>3</sub>, like PCl<sub>3</sub>.</div></details></li>
+<li class="qout"><span class="qtag">Not in exam ·</span> What ion does oxygen form?
+<details><summary>Show answer</summary><div class="ans">O<sup>2−</sup> (oxide), by gaining two electrons.</div></details></li>
+</ol>
+<div class="done-row"><button class="done-btn" type="button" aria-pressed="false">Mark section complete</button><span>Got all 3 exam questions right?</span></div>
+</div>
+</section>
+
+<section class="unit out" id="formulae" data-title="Writing chemical formulae (not in exam)">
+<h2><span class="num">06</span>Writing chemical formulae<span class="badge no">Not in exam</span></h2>
+
+<div class="formula text">Criss-cross method: write symbols → write valencies (or charge numbers) under them → cross them over as subscripts → divide by a common factor<small>A subscript of 1 is not written. Charges are not shown in the final formula.</small></div>
+<div class="tablewrap"><table>
+<thead><tr><th>Compound</th><th>Valencies / charges</th><th>Formula</th></tr></thead>
+<tbody>
+<tr><td>Hydrogen sulfide</td><td>H 1, S 2</td><td>H<sub>2</sub>S</td></tr>
+<tr><td>Carbon tetrachloride</td><td>C 4, Cl 1</td><td>CCl<sub>4</sub></td></tr>
+<tr><td>Calcium chloride</td><td>Ca 2+, Cl 1−</td><td>CaCl<sub>2</sub></td></tr>
+<tr><td>Aluminium oxide</td><td>Al 3+, O 2−</td><td>Al<sub>2</sub>O<sub>3</sub></td></tr>
+<tr><td>Magnesium oxide</td><td>Mg 2+, O 2−</td><td>Mg<sub>2</sub>O<sub>2</sub> → <strong>MgO</strong></td></tr>
+<tr><td>Calcium carbonate</td><td>Ca 2+, CO<sub>3</sub> 2−</td><td>CaCO<sub>3</sub></td></tr>
+<tr><td>Magnesium hydroxide</td><td>Mg 2+, OH 1−</td><td>Mg(OH)<sub>2</sub></td></tr>
+<tr><td>Aluminium hydroxide</td><td>Al 3+, OH 1−</td><td>Al(OH)<sub>3</sub> (not AlOH<sub>3</sub>)</td></tr>
+<tr><td>Aluminium sulfate</td><td>Al 3+, SO<sub>4</sub> 2−</td><td>Al<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub></td></tr>
+</tbody></table></div>
+<p><strong>Brackets</strong> are used only when there are two or more of the same polyatomic ion.</p>
+
+<div class="check">
+<h3>Quick check</h3>
+<ol>
+<li>Write the formula of ferric chloride and cuprous oxide.
+<details><summary>Show answer</summary><div class="ans">FeCl<sub>3</sub>; Cu<sub>2</sub>O.</div></details></li>
+<li>Write the formula of the compound of Fe<sup>3+</sup> and OH<sup>−</sup>.
+<details><summary>Show answer</summary><div class="ans">Fe(OH)<sub>3</sub>.</div></details></li>
+<li>Write the formula of ammonium sulfate and aluminium nitrate.
+<details><summary>Show answer</summary><div class="ans">(NH<sub>4</sub>)<sub>2</sub>SO<sub>4</sub>; Al(NO<sub>3</sub>)<sub>3</sub>.</div></details></li>
+<li>Write the formula of magnesium nitride (Mg with N).
+<details><summary>Show answer</summary><div class="ans">Mg<sup>2+</sup> and N<sup>3−</sup> → Mg<sub>3</sub>N<sub>2</sub>.</div></details></li>
+<li><span class="star">★</span> Which combination gives a total of 6+ and 6−: (i) 2 Al<sup>3+</sup> + 3 Cl<sup>−</sup> (ii) 2 Fe<sup>3+</sup> + 3 O<sup>2−</sup>?
+<details><summary>Show answer</summary><div class="ans">(ii): 2 × 3+ = 6+ and 3 × 2− = 6−. In (i) the negative charge is only 3−.</div></details></li>
+</ol>
+<div class="done-row"><button class="done-btn" type="button" aria-pressed="false">Mark section complete</button><span>Got all 5 right?</span></div>
+</div>
+</section>
+
+<section class="unit out" id="properties" data-title="Properties and masses (not in exam)">
+<h2><span class="num">07</span>Properties and masses<span class="badge no">Not in exam</span></h2>
+
+<div class="tablewrap"><table>
+<thead><tr><th>Property</th><th>Ionic (NaCl, CuSO<sub>4</sub>)</th><th>Covalent (camphor, naphthalene, sugar)</th></tr></thead>
+<tbody>
+<tr><td>Solubility</td><td>Soluble in water; insoluble in kerosene, petrol</td><td>Mostly insoluble in water (sugar is soluble); soluble in kerosene, petrol</td></tr>
+<tr><td>Conductivity — solid</td><td>No (ions fixed in place)</td><td>No</td></tr>
+<tr><td>Conductivity — in water or molten</td><td>Yes (ions free to move)</td><td>No (no ions; sugar dissolves but gives no ions)</td></tr>
+<tr><td>Melting / boiling points</td><td>High (strong inter-ionic forces)</td><td>Low</td></tr>
+</tbody></table></div>
+<div class="formula">Molecular mass = sum of atomic masses of all atoms in a molecule<small>For covalent compounds. H = 1 u, C = 12 u, N = 14 u, O = 16 u</small></div>
+<div class="formula">Formula unit mass = sum of atomic masses in one formula unit<small>For ionic compounds (formula unit = simplest whole-number ratio of ions)</small></div>
+<div class="tablewrap"><table>
+<thead><tr><th>Substance</th><th>Working</th><th>Mass</th></tr></thead>
+<tbody>
+<tr><td>H<sub>2</sub>O</td><td>2(1) + 16</td><td>18 u</td></tr>
+<tr><td>CO<sub>2</sub></td><td>12 + 2(16)</td><td>44 u</td></tr>
+<tr><td>Na<sub>2</sub>O</td><td>2(23) + 16</td><td>62 u</td></tr>
+<tr><td>Ca(NO<sub>3</sub>)<sub>2</sub></td><td>40 + 2[14 + 3(16)]</td><td>164 u</td></tr>
+</tbody></table></div>
+
+<div class="check">
+<h3>Quick check</h3>
+<ol>
+<li>Find the molecular mass of HNO<sub>3</sub>.
+<details><summary>Show answer</summary><div class="ans">1 + 14 + 48 = 63 u.</div></details></li>
+<li>Find the formula unit mass of KCl (K = 39 u, Cl = 35.5 u).
+<details><summary>Show answer</summary><div class="ans">74.5 u.</div></details></li>
+<li>Find the formula unit mass of Mg(OH)<sub>2</sub> (Mg = 24 u).
+<details><summary>Show answer</summary><div class="ans">24 + 2(16 + 1) = 58 u.</div></details></li>
+<li>Why does salt solution conduct electricity but sugar solution does not?
+<details><summary>Show answer</summary><div class="ans">Salt is ionic and releases free-moving ions in water; sugar is covalent and gives no ions.</div></details></li>
+<li><span class="star">★</span> Metal M has 2 electrons in its M shell and reacts with oxygen. Predict the formula, bond type and conductivity of its solution.
+<details><summary>Show answer</summary><div class="ans">M is magnesium (2, 8, 2) → MO (MgO); ionic bond; its aqueous solution conducts electricity.</div></details></li>
+</ol>
+<div class="done-row"><button class="done-btn" type="button" aria-pressed="false">Mark section complete</button><span>Got all 5 right?</span></div>
+</div>
+</section>
+
+<section class="unit" id="traps" data-title="Common mistakes">
+<h2><span class="num">✓</span>Common mistakes to avoid</h2>
+<ul class="traps">
+  <li><strong>An open flask can "lose" mass</strong> when a gas escapes — the law still holds; use a closed system.</li>
+  <li><strong>Constant proportions is a ratio by mass</strong> (H : O = 1 : 8 in water), while Dalton's whole-number ratio is by number of atoms (2 : 1).</li>
+  <li><strong>The law of constant proportions applies to compounds, not mixtures.</strong></li>
+  <li><strong>Covalent = sharing;</strong> an atom that <strong>loses</strong> electrons becomes a positive cation (Na → Na<sup>+</sup>).</li>
+  <li><strong>O<sub>2</sub> has a double bond,</strong> N<sub>2</sub> a triple bond; H<sub>2</sub> and Cl<sub>2</sub> single bonds.</li>
+  <li class="qout"><span class="qtag">Not in exam · </span><strong>Reduce subscripts:</strong> Mg<sub>2</sub>O<sub>2</sub> → MgO; Ca<sub>2</sub>(CO<sub>3</sub>)<sub>2</sub> → CaCO<sub>3</sub>.</li>
+  <li class="qout"><span class="qtag">Not in exam · </span><strong>Use brackets for more than one polyatomic ion:</strong> Al(OH)<sub>3</sub>, not AlOH<sub>3</sub>.</li>
+  <li class="qout"><span class="qtag">Not in exam · </span><strong>Ionic solids don't conduct;</strong> they conduct only when dissolved or molten.</li>
+  <li class="qout"><span class="qtag">Not in exam · </span><strong>"Molecular mass" is for covalent compounds;</strong> use "formula unit mass" for ionic ones.</li>
+  <li><strong>Monoxide, not monooxide; tetroxide, not tetraoxide.</strong></li>
+</ul>
+</section>
+
+</main>
+</div>
+<script>
+(function () {
+  var KEY = "sci9-atomic-foundations-done";
+  var sections = Array.prototype.slice.call(document.querySelectorAll("section.unit[data-title]")).filter(function (s) { return s.querySelector(".done-btn"); });
+  var toc = document.getElementById("toc");
+  var done = {};
+  try { done = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { done = {}; }
+  var links = {};
+  document.querySelectorAll("section.unit[data-title]").forEach(function (s, i) {
+    var li = document.createElement("li");
+    var a = document.createElement("a");
+    a.href = "#" + s.id;
+    var t = document.createElement("span"); t.className = "tick"; t.setAttribute("aria-hidden", "true");
+    var label = document.createElement("span"); label.textContent = s.getAttribute("data-title");
+    a.appendChild(t); a.appendChild(label);
+    li.appendChild(a); toc.appendChild(li);
+    links[s.id] = t;
+  });
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} }
+  function render() {
+    var n = 0;
+    sections.forEach(function (s) {
+      var on = !!done[s.id];
+      if (on) n++;
+      s.classList.toggle("done", on);
+      var b = s.querySelector(".done-btn");
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.textContent = on ? "Section complete ✓ (click to undo)" : "Mark section complete";
+      if (links[s.id]) links[s.id].textContent = on ? "✓" : "";
+    });
+    document.getElementById("bar").style.width = (n / sections.length * 100) + "%";
+    document.getElementById("count").textContent = n + " of " + sections.length + " sections complete";
+  }
+  sections.forEach(function (s, i) {
+    s.querySelector(".done-btn").addEventListener("click", function () {
+      done[s.id] = !done[s.id];
+      save(); render();
+      if (done[s.id] && sections[i + 1]) {
+        sections[i + 1].scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      }
+    });
+  });
+  render();
+})();
+</script>
+</body>
+</html>

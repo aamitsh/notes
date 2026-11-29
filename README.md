@@ -1,6 +1,6 @@
 # 📚 Class 9 Revision Notes
 
-CBSE Class 9 **Physics, Chemistry and Maths** notes and tests, following the new NCERT books (2026-27):
+CBSE Class 9 **Physics, Chemistry, Biology, Maths and Social Science** notes and tests, following the new NCERT books (2026-27):
 *Exploration* (Science) and *Ganita Manjari* (Maths).
 
 A simple website with chapter-wise **notes** (HTML pages) and **practice test papers** (PDFs).
@@ -8,8 +8,8 @@ The home page builds itself from the folders. **You never edit a menu by hand.**
 
 ## How the folders work
 
-Every PCM chapter already has a folder. Folder numbers are the **NCERT chapter numbers**. Physics and Chemistry
-both come from the *Exploration* Science book, so Physics is Ch 4, 6, 7, 10 and Chemistry is Ch 5, 8, 9.
+Folder numbers are the **NCERT chapter numbers**. Physics, Chemistry and Biology all come from the
+*Exploration* Science book, so Physics is Ch 4, 6, 7, 10, Chemistry is Ch 5, 8, 9 and Biology is Ch 11.
 
 ```
 physics/                                    ← subject
@@ -22,6 +22,7 @@ physics/                                    ← subject
     Work_Energy_Test_Set1.pdf
   10-sound-waves/
 chemistry/   05-exploring-mixtures-…/  08-journey-inside-the-atom/  09-atomic-foundations-of-matter/
+biology/     11-reproduction-how-life-continues/
 maths/       01-orienting-yourself/ … 14-math-of-space/
 ```
 
@@ -57,11 +58,11 @@ If the title doesn't match an existing chapter, `npm run new` creates the next n
 
 ## Add a new subject
 
-Create a folder (e.g. `biology/`) with chapter folders inside. Each folder holds a `title.txt` and/or files.
+Create a folder (e.g. `english/`) with chapter folders inside. Each folder holds a `title.txt` and/or files.
 Set its display name, icon and position in `site.config.json`:
 
 ```json
-"biology": { "name": "Biology", "icon": "🧬", "order": 4 }
+"english": { "name": "English", "icon": "📖", "order": 6 }
 ```
 
 `site.config.json` also holds the site title, tagline, and how many days a chapter shows the **New** badge.

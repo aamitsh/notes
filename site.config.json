@@ -1,6 +1,6 @@
 {
   "title": "Class 9 Revision Notes",
-  "tagline": "CBSE Class 9 Physics, Chemistry, Maths and Social Science: chapter notes and practice test papers, following the new NCERT books (2026-27).",
+  "tagline": "CBSE Class 9 Physics, Chemistry, Biology, Maths and Social Science: chapter notes and practice test papers, following the new NCERT books (2026-27).",
   "newForDays": 14,
   "subjects": {
     "physics": {
@@ -13,15 +13,20 @@
       "icon": "🧪",
       "order": 2
     },
+    "biology": {
+      "name": "Biology",
+      "icon": "🌱",
+      "order": 3
+    },
     "maths": {
       "name": "Maths",
       "icon": "📐",
-      "order": 3
+      "order": 4
     },
     "social-science": {
       "name": "Social Science",
       "icon": "🌍",
-      "order": 4
+      "order": 5
     }
   }
 }

@@ -2,7 +2,7 @@
 // Add notes/tests by dropping files into chapter folders, then run: npm run build
 window.CATALOG = {
   "title": "Class 9 Revision Notes",
-  "tagline": "CBSE Class 9 Physics, Chemistry, Maths and Social Science: chapter notes and practice test papers, following the new NCERT books (2026-27).",
+  "tagline": "CBSE Class 9 Physics, Chemistry, Biology, Maths and Social Science: chapter notes and practice test papers, following the new NCERT books (2026-27).",
   "newForDays": 14,
   "subjects": [
     {
@@ -84,9 +84,51 @@ window.CATALOG = {
         {
           "num": 9,
           "title": "Atomic Foundations of Matter",
-          "notes": [],
-          "tests": [],
-          "updated": null
+          "notes": [
+            {
+              "href": "chemistry/09-atomic-foundations-of-matter/Atomic_Foundations_Revision_Notes.html",
+              "label": "Notes"
+            }
+          ],
+          "tests": [
+            {
+              "href": "chemistry/09-atomic-foundations-of-matter/Atomic_Foundations_Test_SetA.pdf",
+              "label": "Set A"
+            },
+            {
+              "href": "chemistry/09-atomic-foundations-of-matter/Atomic_Foundations_Test_SetB.pdf",
+              "label": "Set B"
+            }
+          ],
+          "updated": "2026-11-29"
+        }
+      ]
+    },
+    {
+      "id": "biology",
+      "name": "Biology",
+      "icon": "🌱",
+      "chapters": [
+        {
+          "num": 11,
+          "title": "Reproduction: How Life Continues",
+          "notes": [
+            {
+              "href": "biology/11-reproduction-how-life-continues/Reproduction_Revision_Notes.html",
+              "label": "Notes"
+            }
+          ],
+          "tests": [
+            {
+              "href": "biology/11-reproduction-how-life-continues/Reproduction_Test_SetA.pdf",
+              "label": "Set A"
+            },
+            {
+              "href": "biology/11-reproduction-how-life-continues/Reproduction_Test_SetB.pdf",
+              "label": "Set B"
+            }
+          ],
+          "updated": "2026-11-29"
         }
       ]
     },
