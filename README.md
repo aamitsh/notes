@@ -1,8 +1,7 @@
 # 📚 Class 9 Revision Notes
 
 CBSE Class 9 **Physics, Chemistry, Biology, Maths and Social Science** notes and tests, following the new NCERT books (2026-27):
-*Exploration* (Science) and *Ganita Manjari* (Maths). The **AI** subject follows the NCERT Class 11
-*Computer Science* book (Python).
+*Exploration* (Science) and *Ganita Manjari* (Maths).
 
 A simple website with chapter-wise **notes** (HTML pages) and **practice test papers** (PDFs).
 The home page builds itself from the folders. **You never edit a menu by hand.**
@@ -11,7 +10,6 @@ The home page builds itself from the folders. **You never edit a menu by hand.**
 
 Folder numbers are the **NCERT chapter numbers**. Physics, Chemistry and Biology all come from the
 *Exploration* Science book, so Physics is Ch 4, 6, 7, 10, Chemistry is Ch 5, 8, 9 and Biology is Ch 11.
-AI chapters use the NCERT Class 11 Computer Science chapter numbers (e.g. Ch 6 Flow of Control).
 
 ```
 physics/                                    ← subject
@@ -25,7 +23,6 @@ physics/                                    ← subject
   10-sound-waves/
 chemistry/   05-exploring-mixtures-…/  08-journey-inside-the-atom/  09-atomic-foundations-of-matter/
 biology/     11-reproduction-how-life-continues/
-ai/          06-flow-of-control/
 maths/       01-orienting-yourself/ … 14-math-of-space/
 ```
 

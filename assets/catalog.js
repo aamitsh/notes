@@ -2,7 +2,7 @@
 // Add notes/tests by dropping files into chapter folders, then run: npm run build
 window.CATALOG = {
   "title": "Class 9 Revision Notes",
-  "tagline": "CBSE Class 9 Physics, Chemistry, Biology, Maths and Social Science, plus Class 11 AI / Computer Science: chapter notes and practice test papers, following the new NCERT books (2026-27).",
+  "tagline": "CBSE Class 9 Physics, Chemistry, Biology, Maths and Social Science: chapter notes and practice test papers, following the new NCERT books (2026-27).",
   "newForDays": 14,
   "subjects": [
     {
@@ -412,42 +412,6 @@ window.CATALOG = {
             }
           ],
           "updated": "2026-11-23"
-        }
-      ]
-    },
-    {
-      "id": "ai",
-      "name": "AI",
-      "icon": "🤖",
-      "chapters": [
-        {
-          "num": 6,
-          "title": "Flow of Control",
-          "notes": [
-            {
-              "href": "ai/06-flow-of-control/Flow_of_Control_Revision_Notes.html",
-              "label": "Notes"
-            }
-          ],
-          "tests": [
-            {
-              "href": "ai/06-flow-of-control/CBSE_Flow_of_Control_Test_Set1.pdf",
-              "label": "CBSE Set 1"
-            },
-            {
-              "href": "ai/06-flow-of-control/CBSE_Flow_of_Control_Test_Set2.pdf",
-              "label": "CBSE Set 2"
-            },
-            {
-              "href": "ai/06-flow-of-control/Flow_of_Control_Test_Set1.pdf",
-              "label": "Set 1"
-            },
-            {
-              "href": "ai/06-flow-of-control/Flow_of_Control_Test_Set2.pdf",
-              "label": "Set 2"
-            }
-          ],
-          "updated": "2026-12-02"
         }
       ]
     }
