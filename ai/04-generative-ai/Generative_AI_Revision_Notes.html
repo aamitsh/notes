@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Generative AI Revision Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,650&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Layout: sticky left contents rail with progress, single reading column of section cards */
+  --ink: #16202e;
+  --muted: #566274;
+  --paper: #f4f6f8;
+  --card: #ffffff;
+  --line: #d9dfe6;
+  --accent: #1d5fa8;
+  --accent-soft: #e5eef8;
+  --formula: #fff7e6;
+  --formula-line: #e9c46a;
+  --good: #217a4b;
+  --good-soft: #e3f3ea;
+  --display: "Literata", Georgia, "Times New Roman", serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ink: #e6ebf1; --muted: #9aa7b8; --paper: #0f141b; --card: #171e28; --line: #2a3443;
+    --accent: #7db3ee; --accent-soft: #1b2b40; --formula: #2a2414; --formula-line: #8a6d24;
+    --good: #6fd29b; --good-soft: #17301f; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --ink: #e6ebf1; --muted: #9aa7b8; --paper: #0f141b; --card: #171e28; --line: #2a3443;
+  --accent: #7db3ee; --accent-soft: #1b2b40; --formula: #2a2414; --formula-line: #8a6d24;
+  --good: #6fd29b; --good-soft: #17301f; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--paper); color: var(--ink); font: 16px/1.65 var(--body); }
+a { color: var(--accent); }
+.wrap { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 32px; max-width: 1120px; margin: 0 auto; padding: 28px 20px 60px; }
+aside { position: sticky; top: 20px; align-self: start; display: grid; gap: 14px; }
+aside h2 { font: 600 13px/1.3 var(--body); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0; }
+.progress { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: grid; gap: 8px; }
+.bar { height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+.bar span { display: block; height: 100%; width: 0; background: var(--good); transition: width .3s; }
+.progress p { margin: 0; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+nav ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+nav a { display: flex; gap: 8px; align-items: baseline; padding: 6px 8px; border-radius: 6px; text-decoration: none; color: var(--ink); font-size: 14px; line-height: 1.35; }
+nav a:hover, nav a:focus-visible { background: var(--accent-soft); outline: none; }
+nav a .tick { width: 14px; flex: none; color: var(--good); font-weight: 600; }
+main { display: grid; gap: 28px; min-width: 0; }
+header.top h1 { font: 650 clamp(28px, 4vw, 40px)/1.15 var(--display); margin: 0 0 8px; text-wrap: balance; }
+header.top p { margin: 0 0 6px; color: var(--muted); max-width: 68ch; }
+.howto { background: var(--accent-soft); border-radius: 10px; padding: 14px 18px; max-width: 70ch; }
+.howto ul { margin: 6px 0 0; padding-left: 20px; }
+section.unit { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 26px 28px; scroll-margin-top: 16px; }
+section.unit.done { border-color: var(--good); }
+section.unit > h2 { font: 650 24px/1.25 var(--display); margin: 0 0 12px; text-wrap: balance; display: flex; gap: 12px; align-items: baseline; }
+section.unit > h2 .num { font: 500 15px var(--mono); color: var(--accent); }
+h3 { font: 600 17px/1.3 var(--body); margin: 22px 0 8px; }
+p, li { max-width: 72ch; }
+ul, ol { padding-left: 22px; }
+li { margin: 4px 0; }
+.formula { background: var(--formula); border-left: 4px solid var(--formula-line); padding: 10px 16px; margin: 14px 0; font: 500 18px/1.5 var(--mono); border-radius: 0 8px 8px 0; overflow-x: auto; }
+.formula small { display: block; font: 400 13px var(--body); color: var(--muted); }
+.example { border: 1px dashed var(--line); border-radius: 8px; padding: 10px 16px; margin: 14px 0; }
+.example strong:first-child { color: var(--accent); }
+.tablewrap { overflow-x: auto; margin: 12px 0; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th, td { border-bottom: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+th { font-weight: 600; background: var(--accent-soft); }
+figure { margin: 16px 0; }
+figure svg { width: 100%; max-width: 560px; height: auto; display: block; }
+figcaption { font-size: 13px; color: var(--muted); }
+svg .stroke { stroke: var(--ink); }
+svg .fillink { fill: var(--ink); }
+svg .acc { stroke: var(--accent); fill: none; }
+svg .accfill { fill: var(--accent); }
+svg text { fill: var(--ink); font: 13px var(--body); }
+.check { margin-top: 22px; border-top: 2px solid var(--accent); padding-top: 14px; }
+.check h3 { margin-top: 0; color: var(--accent); }
+.check > ol { display: grid; gap: 12px; padding-left: 24px; }
+.check li { max-width: 74ch; }
+.star { color: #c48a12; font-weight: 600; }
+details { margin-top: 6px; }
+summary { cursor: pointer; color: var(--accent); font-size: 14px; font-weight: 500; width: fit-content; }
+summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+details .ans { background: var(--good-soft); border-radius: 8px; padding: 8px 12px; margin-top: 6px; font-size: 15px; }
+.done-row { margin-top: 18px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.done-btn { font: 500 15px var(--body); padding: 9px 16px; border-radius: 8px; border: 1px solid var(--good); background: transparent; color: var(--good); cursor: pointer; }
+.done-btn:hover { background: var(--good-soft); }
+.done-btn:focus-visible { outline: 2px solid var(--good); outline-offset: 2px; }
+.done-btn[aria-pressed="true"] { background: var(--good); color: var(--card); }
+.done-row span { font-size: 14px; color: var(--muted); }
+.traps li { margin: 8px 0; }
+@media (max-width: 860px) {
+  .wrap { grid-template-columns: 1fr; }
+  aside { position: static; }
+  section.unit { padding: 20px 18px; }
+}
+@media (prefers-reduced-motion: reduce) { .bar span { transition: none; } }
+
+sup { font-size: .72em; line-height: 0; }
+.formula sup { font-size: .7em; }
+
+.formula.text { font: 500 16px/1.6 var(--body); }
+.formula.text strong { font-weight: 600; }
+.timeline { list-style: none; padding: 0; margin: 14px 0; border-left: 3px solid var(--accent); }
+.timeline li { position: relative; padding: 4px 0 4px 18px; margin: 0; max-width: 72ch; }
+.timeline li::before { content: ""; position: absolute; left: -8px; top: 12px; width: 13px; height: 13px; border-radius: 50%; background: var(--card); border: 3px solid var(--accent); }
+.timeline b { font-family: var(--mono); font-weight: 500; color: var(--accent); margin-right: 6px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<aside>
+  <div class="progress">
+    <h2>Your progress</h2>
+    <div class="bar"><span id="bar"></span></div>
+    <p id="count">0 sections complete</p>
+  </div>
+  <nav aria-label="Sections">
+    <h2>Sections</h2>
+    <ol id="toc"></ol>
+  </nav>
+</aside>
+<main>
+<header class="top">
+  <h1>Introduction to Generative AI</h1>
+  <p>Class 9 Artificial Intelligence (417), Unit 4. Based on the CBSE AI Facilitator Handbook (pages 123–134): what generative AI is, how it differs from conventional AI, its types, examples, benefits and limitations, popular tools, and ethics and responsible use.</p>
+  <div class="howto">
+    <strong>How to use these notes</strong>
+    <ul>
+      <li>Read a section, then answer its quick-check questions on paper before opening the answers.</li>
+      <li>Questions marked <span class="star">★</span> are higher-order (HOTS) questions of the kind set in CBSE case-based and long-answer sections.</li>
+      <li>Press <em>Mark section complete</em> only when you got every question right. Then move on.</li>
+    </ul>
+  </div>
+</header>
+
+<section class="unit" id="what" data-title="What generative AI is">
+<h2><span class="num">01</span>What generative AI is</h2>
+<div class="formula text"><strong>Generative AI</strong> = algorithms that <strong>create new content</strong> — text, images, audio, video, code, simulations — that resembles human-made content<small>It learns patterns from large amounts of existing data and then produces something new.</small></div>
+<ul>
+  <li>Used in <strong>natural language processing</strong> (chatbots, writing), <strong>computer vision</strong> (images), <strong>speech synthesis</strong> (voices), and the <strong>metaverse</strong> (virtual worlds).</li>
+  <li><strong>Discriminative modelling</strong> uses <strong>supervised learning</strong>: the model learns from <strong>labelled</strong> data to sort inputs into categories (e.g. "cat" or "dog").</li>
+  <li><strong>Generative modelling</strong> uses <strong>unsupervised or self-supervised learning</strong>: the model finds patterns and structure in <strong>unlabelled</strong> data without human labelling, then generates new data.</li>
+</ul>
+<div class="tablewrap"><table>
+<thead><tr><th>Point</th><th>Generative AI</th><th>Conventional AI</th></tr></thead>
+<tbody>
+<tr><td>Goal</td><td><strong>Creates</strong> new content</td><td><strong>Analyses, processes and classifies</strong> existing data</td></tr>
+<tr><td>Training</td><td>Very large datasets; complex neural networks</td><td>Simpler algorithms and training methods</td></tr>
+<tr><td>Output</td><td>New, often unexpected</td><td>More predictable</td></tr>
+<tr><td>Applications</td><td>Art, music, literature, gaming, design</td><td>Banking, healthcare, image recognition, language processing</td></tr>
+</tbody></table></div>
+
+<div class="check">
+<h3>Quick check</h3>
+<ol>
+<li>Define generative AI and give two examples of what it can create.
+<details><summary>Show answer</summary><div class="ans">AI that creates new content resembling human-made content, learned from existing data — e.g. text (an essay) and images (a picture from a prompt).</div></details></li>
+<li>Which kind of learning does generative modelling mainly use?
+<details><summary>Show answer</summary><div class="ans">Unsupervised or self-supervised learning on unlabelled data.</div></details></li>
+<li>A spam filter labels emails as "spam" or "not spam". Generative or conventional AI?
+<details><summary>Show answer</summary><div class="ans">Conventional (discriminative) AI — it classifies existing data.</div></details></li>
+<li><span class="star">★</span> Give two differences between generative and conventional AI.
+<details><summary>Show answer</summary><div class="ans">Any two: goal (create vs classify), output (new/unexpected vs predictable), training (large datasets, complex networks vs simpler), applications (art, music vs banking, healthcare).</div></details></li>
+</ol>
+<div class="done-row"><button class="done-btn" type="button" aria-pressed="false">Mark section complete</button><span>Got all 4 right?</span></div>
+</div>
+</section>
+
+<section class="unit" id="types" data-title="Types and examples">
+<h2><span class="num">02</span>Types and examples</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Short form</th><th>Full form</th><th>Typical use</th></tr></thead>
+<tbody>
+<tr><td><strong>GAN</strong></td><td>Generative Adversarial Network</td><td>Realistic images (e.g. faces, art); used in Artbreeder, GAN Paint, Runway ML</td></tr>
+<tr><td><strong>VAE</strong></td><td>Variational Autoencoder</td><td>Generating variations of images and data; used in Runway ML</td></tr>
+<tr><td><strong>RNN</strong></td><td>Recurrent Neural Network</td><td>Sequences such as text and music</td></tr>
+</tbody></table></div>
+<h3>Examples</h3>
+<ul>
+  <li><strong>Art — The Next Rembrandt:</strong> data analysis of Rembrandt's paintings plus 3D printing produced a new painting in his style.</li>
+  <li><strong>Music — AIVA:</strong> composes original music in many genres; generative music can also remix existing pieces.</li>
+  <li><strong>Language:</strong> chatbots that hold conversations, and natural language generation systems that write text.</li>
+  <li><strong>Tools by output:</strong> text — ChatGPT, Gemini, Copilot; images — Artbreeder, GAN Paint, Runway ML; music — AIVA.</li>
+</ul>
+<h3>Benefits</h3>
+<div class="formula text">Creativity · Efficiency · Personalisation · Exploration · Accessibility · Scalability</div>
+<p>Generative AI helps in content creation, architecture (designs), coding (writing and explaining code), music, art and fashion design.</p>
+<h3>Limitations</h3>
+<ul>
+  <li>Output can be <strong>wrong or made up</strong> and still sound confident — it must be checked.</li>
+  <li>It can repeat <strong>bias</strong> present in its training data.</li>
+  <li>It depends on the quality and range of its <strong>training data</strong>.</li>
+</ul>
+
+<div class="check">
+<h3>Quick check</h3>
+<ol>
+<li>Give the full forms of GAN, VAE and RNN.
+<details><summary>Show answer</summary><div class="ans">Generative Adversarial Network, Variational Autoencoder, Recurrent Neural Network.</div></details></li>
+<li>What was The Next Rembrandt?
+<details><summary>Show answer</summary><div class="ans">A project that used data analysis and 3D printing to create a new painting in Rembrandt's style.</div></details></li>
+<li>Name one generative AI tool each for text, images and music.
+<details><summary>Show answer</summary><div class="ans">Text: ChatGPT / Gemini; images: Artbreeder / Runway ML; music: AIVA.</div></details></li>
+<li><span class="star">★</span> List any four benefits of generative AI.
+<details><summary>Show answer</summary><div class="ans">Any four: creativity, efficiency, personalisation, exploration, accessibility, scalability.</div></details></li>
+</ol>
+<div class="done-row"><button class="done-btn" type="button" aria-pressed="false">Mark section complete</button><span>Got all 4 right?</span></div>
+</div>
+</section>
+
+<section class="unit" id="tools" data-title="Tools and activities">
+<h2><span class="num">03</span>Tools and activities</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Tool</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><strong>GAN Paint</strong></td><td>Lets you "paint" objects (door, brick, tree…) onto a picture; each button switches on about 20 neurons of a network trained to draw. Shows the network has learned concepts like trees, doorways and roofs</td></tr>
+<tr><td><strong>Artbreeder</strong></td><td>Web tool that combines GAN models to create new images; e.g. "New Image" under Prompter with a text prompt</td></tr>
+<tr><td><strong>Runway ML</strong></td><td>Platform to create, train and deploy generative models (GANs, VAEs, image classifiers); "AI Magic Tools" for images and video</td></tr>
+<tr><td><strong>ChatGPT</strong></td><td>Chatbot that answers questions and writes text from prompts</td></tr>
+<tr><td><strong>Gemini</strong> (earlier called Bard)</td><td>Google's chatbot for the same kind of tasks</td></tr>
+</tbody></table></div>
+<ul>
+  <li><strong>Real vs AI-generated images activity:</strong> look for clues such as odd hands or text, too-perfect skin, strange backgrounds, inconsistent lighting.</li>
+  <li><strong>Comparing chatbots</strong> (ChatGPT, Gemini, Copilot) on: human-like responses, training data and technology, authenticity, internet access, user-friendliness, text processing, cost.</li>
+  <li>A good <strong>prompt</strong> is clear and specific: say the task, topic, length and audience (e.g. "Summarise the history of the internet in 5 points for Class 9").</li>
+</ul>
+
+<div class="check">
+<h3>Quick check</h3>
+<ol>
+<li>Which tool lets you add a door or trees to a picture by painting?
+<details><summary>Show answer</summary><div class="ans">GAN Paint.</div></details></li>
+<li>What can you do with Runway ML?
+<details><summary>Show answer</summary><div class="ans">Create, train and deploy generative models such as GANs and VAEs, and use its AI Magic Tools to generate images and video.</div></details></li>
+<li>Name three parameters to compare chatbots.
+<details><summary>Show answer</summary><div class="ans">Any three: human-like responses, training data/technology, authenticity, internet access, user-friendliness, text processing, cost.</div></details></li>
+<li><span class="star">★</span> What does the GAN Paint activity show about how the network learns?
+<details><summary>Show answer</summary><div class="ans">That groups of neurons inside the network have learned real-world concepts (trees, doors, roofs), so switching them on draws those objects realistically in context.</div></details></li>
+</ol>
+<div class="done-row"><button class="done-btn" type="button" aria-pressed="false">Mark section complete</button><span>Got all 4 right?</span></div>
+</div>
+</section>
+
+<section class="unit" id="ethics" data-title="Ethics and responsible use">
+<h2><span class="num">04</span>Ethics and responsible use</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Concern</th><th>What can go wrong</th></tr></thead>
+<tbody>
+<tr><td><strong>Misinformation</strong></td><td>Fake news and <strong>deepfakes</strong> spread false information, manipulate public opinion and damage trust in institutions and democracy</td></tr>
+<tr><td><strong>Bias</strong></td><td>Models repeat and amplify bias in training data — serious in hiring, loan approvals and criminal justice</td></tr>
+<tr><td><strong>Privacy</strong></td><td>Models could generate sensitive personal data (card numbers, ID numbers, medical records) for misuse</td></tr>
+<tr><td><strong>Job displacement</strong></td><td>Automation may replace people who did these tasks</td></tr>
+</tbody></table></div>
+<h3>Responsible use</h3>
+<ol>
+  <li>Train on <strong>diverse, representative data</strong>.</li>
+  <li><strong>Check outputs</strong> for bias and misinformation.</li>
+  <li>Protect <strong>privacy and consent</strong>.</li>
+  <li>Set clear rules on <strong>ownership and attribution</strong> (who made it, credit the AI).</li>
+  <li>Hold <strong>public discussion</strong> of social and ethical effects.</li>
+</ol>
+<div class="example"><strong>Case — Sakshi's essay.</strong> Sakshi wants to use a text generator for an essay on climate change. Good guidelines: use it for ideas and an outline, write the essay in her own words, verify facts and statistics from trusted sources, mention that she used AI, and never submit the AI's text as her own work.</div>
+
+<div class="check">
+<h3>Quick check</h3>
+<ol>
+<li>What is a deepfake, and why is it dangerous?
+<details><summary>Show answer</summary><div class="ans">A realistic fake video, image or audio made with AI; it can spread misinformation and damage people's reputation or public trust.</div></details></li>
+<li>Why can a generative AI model be biased?
+<details><summary>Show answer</summary><div class="ans">It learns from training data; if the data contains bias, the model repeats and can amplify it.</div></details></li>
+<li>Give three ways to use generative AI responsibly.
+<details><summary>Show answer</summary><div class="ans">Any three: diverse training data; check outputs for bias and errors; protect privacy and consent; clear ownership and attribution; public discussion.</div></details></li>
+<li><span class="star">★</span> How can society balance the benefits and risks of generative AI?
+<details><summary>Show answer</summary><div class="ans">Use it for creativity and efficiency while setting guidelines and laws (labelling AI content, protecting data, checking bias), teaching people to verify information, and supporting workers whose jobs change.</div></details></li>
+</ol>
+<div class="done-row"><button class="done-btn" type="button" aria-pressed="false">Mark section complete</button><span>Got all 4 right?</span></div>
+</div>
+</section>
+
+<section class="unit" id="traps" data-title="Common mistakes">
+<h2><span class="num">✓</span>Common mistakes to avoid</h2>
+<ul class="traps">
+  <li><strong>Generative AI creates;</strong> conventional AI classifies or predicts from existing data.</li>
+  <li><strong>Generative = unsupervised / self-supervised;</strong> discriminative = supervised (labelled data).</li>
+  <li><strong>GAN = Generative Adversarial Network</strong> (not "General"); VAE = Variational Autoencoder; RNN = Recurrent Neural Network.</li>
+  <li><strong>AIVA is for music,</strong> Artbreeder/GAN Paint for images, ChatGPT/Gemini for text.</li>
+  <li><strong>AI output is not automatically true</strong> — always verify facts.</li>
+  <li><strong>Using AI text as your own work is misuse;</strong> acknowledge AI help.</li>
+  <li><strong>Learn the four risks:</strong> misinformation, bias, privacy, job displacement.</li>
+</ul>
+</section>
+
+</main>
+</div>
+<script>
+(function () {
+  var KEY = "ai9-generative-ai-done";
+  var sections = Array.prototype.slice.call(document.querySelectorAll("section.unit[data-title]")).filter(function (s) { return s.querySelector(".done-btn"); });
+  var toc = document.getElementById("toc");
+  var done = {};
+  try { done = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { done = {}; }
+  var links = {};
+  document.querySelectorAll("section.unit[data-title]").forEach(function (s, i) {
+    var li = document.createElement("li");
+    var a = document.createElement("a");
+    a.href = "#" + s.id;
+    var t = document.createElement("span"); t.className = "tick"; t.setAttribute("aria-hidden", "true");
+    var label = document.createElement("span"); label.textContent = s.getAttribute("data-title");
+    a.appendChild(t); a.appendChild(label);
+    li.appendChild(a); toc.appendChild(li);
+    links[s.id] = t;
+  });
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} }
+  function render() {
+    var n = 0;
+    sections.forEach(function (s) {
+      var on = !!done[s.id];
+      if (on) n++;
+      s.classList.toggle("done", on);
+      var b = s.querySelector(".done-btn");
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.textContent = on ? "Section complete ✓ (click to undo)" : "Mark section complete";
+      if (links[s.id]) links[s.id].textContent = on ? "✓" : "";
+    });
+    document.getElementById("bar").style.width = (n / sections.length * 100) + "%";
+    document.getElementById("count").textContent = n + " of " + sections.length + " sections complete";
+  }
+  sections.forEach(function (s, i) {
+    s.querySelector(".done-btn").addEventListener("click", function () {
+      done[s.id] = !done[s.id];
+      save(); render();
+      if (done[s.id] && sections[i + 1]) {
+        sections[i + 1].scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      }
+    });
+  });
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python List Revision Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,650&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Layout: sticky left contents rail with progress, single reading column of section cards */
+  --ink: #16202e;
+  --muted: #566274;
+  --paper: #f4f6f8;
+  --card: #ffffff;
+  --line: #d9dfe6;
+  --accent: #1d5fa8;
+  --accent-soft: #e5eef8;
+  --formula: #fff7e6;
+  --formula-line: #e9c46a;
+  --good: #217a4b;
+  --good-soft: #e3f3ea;
+  --display: "Literata", Georgia, "Times New Roman", serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ink: #e6ebf1; --muted: #9aa7b8; --paper: #0f141b; --card: #171e28; --line: #2a3443;
+    --accent: #7db3ee; --accent-soft: #1b2b40; --formula: #2a2414; --formula-line: #8a6d24;
+    --good: #6fd29b; --good-soft: #17301f; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --ink: #e6ebf1; --muted: #9aa7b8; --paper: #0f141b; --card: #171e28; --line: #2a3443;
+  --accent: #7db3ee; --accent-soft: #1b2b40; --formula: #2a2414; --formula-line: #8a6d24;
+  --good: #6fd29b; --good-soft: #17301f; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--paper); color: var(--ink); font: 16px/1.65 var(--body); }
+a { color: var(--accent); }
+.wrap { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 32px; max-width: 1120px; margin: 0 auto; padding: 28px 20px 60px; }
+aside { position: sticky; top: 20px; align-self: start; display: grid; gap: 14px; }
+aside h2 { font: 600 13px/1.3 var(--body); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0; }
+.progress { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: grid; gap: 8px; }
+.bar { height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+.bar span { display: block; height: 100%; width: 0; background: var(--good); transition: width .3s; }
+.progress p { margin: 0; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+nav ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+nav a { display: flex; gap: 8px; align-items: baseline; padding: 6px 8px; border-radius: 6px; text-decoration: none; color: var(--ink); font-size: 14px; line-height: 1.35; }
+nav a:hover, nav a:focus-visible { background: var(--accent-soft); outline: none; }
+nav a .tick { width: 14px; flex: none; color: var(--good); font-weight: 600; }
+main { display: grid; gap: 28px; min-width: 0; }
+header.top h1 { font: 650 clamp(28px, 4vw, 40px)/1.15 var(--display); margin: 0 0 8px; text-wrap: balance; }
+header.top p { margin: 0 0 6px; color: var(--muted); max-width: 68ch; }
+.howto { background: var(--accent-soft); border-radius: 10px; padding: 14px 18px; max-width: 70ch; }
+.howto ul { margin: 6px 0 0; padding-left: 20px; }
+section.unit { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 26px 28px; scroll-margin-top: 16px; }
+section.unit.done { border-color: var(--good); }
+section.unit > h2 { font: 650 24px/1.25 var(--display); margin: 0 0 12px; text-wrap: balance; display: flex; gap: 12px; align-items: baseline; }
+section.unit > h2 .num { font: 500 15px var(--mono); color: var(--accent); }
+h3 { font: 600 17px/1.3 var(--body); margin: 22px 0 8px; }
+p, li { max-width: 72ch; }
+ul, ol { padding-left: 22px; }
+li { margin: 4px 0; }
+.formula { background: var(--formula); border-left: 4px solid var(--formula-line); padding: 10px 16px; margin: 14px 0; font: 500 18px/1.5 var(--mono); border-radius: 0 8px 8px 0; overflow-x: auto; }
+.formula small { display: block; font: 400 13px var(--body); color: var(--muted); }
+.example { border: 1px dashed var(--line); border-radius: 8px; padding: 10px 16px; margin: 14px 0; }
+.example strong:first-child { color: var(--accent); }
+.tablewrap { overflow-x: auto; margin: 12px 0; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th, td { border-bottom: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+th { font-weight: 600; background: var(--accent-soft); }
+figure { margin: 16px 0; }
+figure svg { width: 100%; max-width: 560px; height: auto; display: block; }
+figcaption { font-size: 13px; color: var(--muted); }
+svg .stroke { stroke: var(--ink); }
+svg .fillink { fill: var(--ink); }
+svg .acc { stroke: var(--accent); fill: none; }
+svg .accfill { fill: var(--accent); }
+svg text { fill: var(--ink); font: 13px var(--body); }
+.check { margin-top: 22px; border-top: 2px solid var(--accent); padding-top: 14px; }
+.check h3 { margin-top: 0; color: var(--accent); }
+.check > ol { display: grid; gap: 12px; padding-left: 24px; }
+.check li { max-width: 74ch; }
+.star { color: #c48a12; font-weight: 600; }
+details { margin-top: 6px; }
+summary { cursor: pointer; color: var(--accent); font-size: 14px; font-weight: 500; width: fit-content; }
+summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+details .ans { background: var(--good-soft); border-radius: 8px; padding: 8px 12px; margin-top: 6px; font-size: 15px; }
+.done-row { margin-top: 18px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.done-btn { font: 500 15px var(--body); padding: 9px 16px; border-radius: 8px; border: 1px solid var(--good); background: transparent; color: var(--good); cursor: pointer; }
+.done-btn:hover { background: var(--good-soft); }
+.done-btn:focus-visible { outline: 2px solid var(--good); outline-offset: 2px; }
+.done-btn[aria-pressed="true"] { background: var(--good); color: var(--card); }
+.done-row span { font-size: 14px; color: var(--muted); }
+.traps li { margin: 8px 0; }
+@media (max-width: 860px) {
+  .wrap { grid-template-columns: 1fr; }
+  aside { position: static; }
+  section.unit { padding: 20px 18px; }
+}
+@media (prefers-reduced-motion: reduce) { .bar span { transition: none; } }
+
+sup { font-size: .72em; line-height: 0; }
+.formula sup { font-size: .7em; }
+
+.formula.text { font: 500 16px/1.6 var(--body); }
+.formula.text strong { font-weight: 600; }
+.timeline { list-style: none; padding: 0; margin: 14px 0; border-left: 3px solid var(--accent); }
+.timeline li { position: relative; padding: 4px 0 4px 18px; margin: 0; max-width: 72ch; }
+.timeline li::before { content: ""; position: absolute; left: -8px; top: 12px; width: 13px; height: 13px; border-radius: 50%; background: var(--card); border: 3px solid var(--accent); }
+.timeline b { font-family: var(--mono); font-weight: 500; color: var(--accent); margin-right: 6px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<aside>
+  <div class="progress">
+    <h2>Your progress</h2>
+    <div class="bar"><span id="bar"></span></div>
+    <p id="count">0 sections complete</p>
+  </div>
+  <nav aria-label="Sections">
+    <h2>Sections</h2>
+    <ol id="toc"></ol>
+  </nav>
+</aside>
+<main>
+<header class="top">
+  <h1>Python List (and Tuples)</h1>
+  <p>Class 9 Artificial Intelligence (417), Unit 5: Introduction to Python. Based on Chapter 4 of the CBSE Python Content Manual: creating lists, indexing, negative indexing, nested lists, adding and removing elements, slicing, list methods and tuples.</p>
+  <div class="howto">
+    <strong>How to use these notes</strong>
+    <ul>
+      <li>Read a section, then answer its quick-check questions on paper before opening the answers.</li>
+      <li>Questions marked <span class="star">★</span> are higher-order (HOTS) questions of the kind set in CBSE case-based and long-answer sections.</li>
+      <li>Press <em>Mark section complete</em> only when you got every question right. Then move on.</li>
+    </ul>
+  </div>
+</header>
+<style>
+pre.code{background:#0f1b2b;color:#e6edf5;border-radius:8px;padding:10px 14px;font:14px/1.5 var(--mono);overflow-x:auto;margin:12px 0;max-width:72ch}
+pre.code .c{color:#8fb3d9}
+code{font-family:var(--mono);font-size:.92em;background:var(--accent-soft);padding:0 4px;border-radius:4px}
+</style>
+
+<section class="unit" id="create" data-title="What a list is">
+<h2><span class="num">01</span>What a list is</h2>
+<p>A <strong>list</strong> is an <strong>ordered</strong> collection of items written inside <strong>square brackets</strong> <code>[ ]</code>, separated by commas. A list can hold items of <strong>different data types</strong>, and it is <strong>mutable</strong> — items can be changed, added or removed after it is created.</p>
+<pre class="code">empty = []                    <span class="c"># an empty list</span>
+age = [15, 12, 18]            <span class="c"># list of integers</span>
+student = ["Ansh", 5.7, 60]   <span class="c"># mixed data types</span>
+n_list = ["Happy", [2, 0, 1, 5]]   <span class="c"># nested list (a list inside a list)</span></pre>
+<div class="formula text">List = ordered · indexed · mutable · can mix data types · written in <strong>[ ]</strong></div>
+
+<div class="check">
+<h3>Quick check</h3>
+<ol>
+<li>Which brackets are used to create a list?
+<details><summary>Show answer</summary><div class="ans">Square brackets <code>[ ]</code>.</div></details></li>
+<li>Can a list contain a string, a float and an integer together?
+<details><summary>Show answer</summary><div class="ans">Yes. For example <code>["Ansh", 5.7, 60]</code>.</div></details></li>
+<li>What is a nested list? Give an example.
+<details><summary>Show answer</summary><div class="ans">A list that contains another list as an item, e.g. <code>["Happy", [2, 0, 1, 5]]</code>.</div></details></li>
+<li><span class="star">★</span> What does "mutable" mean for a list?
+<details><summary>Show answer</summary><div class="ans">Its items can be changed, added or removed after the list is created.</div></details></li>
+</ol>
+<div class="done-row"><button class="done-btn" type="button" aria-pressed="false">Mark section complete</button><span>Got all 4 right?</span></div>
+</div>
+</section>
+
+<section class="unit" id="index" data-title="Indexing">
+<h2><span class="num">02</span>Indexing and negative indexing</h2>
+<p>Each item has a position called its <strong>index</strong>. Indexing starts at <strong>0</strong>. Negative indexes count from the <strong>end</strong>: <code>-1</code> is the last item.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Item</th><th>'p'</th><th>'y'</th><th>'t'</th><th>'h'</th><th>'o'</th><th>'n'</th></tr></thead>
+<tbody>
+<tr><td>Positive index</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr>
+<tr><td>Negative index</td><td>-6</td><td>-5</td><td>-4</td><td>-3</td><td>-2</td><td>-1</td></tr>
+</tbody></table></div>
+<pre class="code">language = ['p', 'y', 't', 'h', 'o', 'n']
+print(language[0])     <span class="c"># p</span>
+print(language[4])     <span class="c"># o</span>
+print(language[-1])    <span class="c"># n</span>
+print(language[-6])    <span class="c"># p</span>
+
+n_list = ["Happy", [2, 0, 1, 5]]
+print(n_list[0][1])    <span class="c"># a   (2nd character of "Happy")</span>
+print(n_list[1][3])    <span class="c"># 5   (4th item of the inner list)</span></pre>
+<ul>
+  <li>The index must be an <strong>integer</strong>: <code>language[4.0]</code> gives a <strong>TypeError</strong>.</li>
+  <li>An index outside the list (e.g. <code>language[6]</code>) gives an <strong>IndexError</strong>.</li>
+  <li>For nested lists, use <strong>two indexes</strong>: first the outer item, then the inner one.</li>
+</ul>
+<div class="formula text">Last index = <strong>len(list) − 1</strong> · First negative index = <strong>−len(list)</strong></div>
+
+<div class="check">
+<h3>Quick check</h3>
+<ol>
+<li><code>marks = [45, 67, 89, 72]</code>. What is <code>marks[2]</code> and <code>marks[-1]</code>?
+<details><summary>Show answer</summary><div class="ans">89 and 72.</div></details></li>
+<li>What happens with <code>marks[4]</code>?
+<details><summary>Show answer</summary><div class="ans">IndexError — the valid indexes are 0 to 3.</div></details></li>
+<li>For <code>x = ["AI", [10, 20, 30]]</code>, what is <code>x[1][2]</code> and <code>x[0][1]</code>?
+<details><summary>Show answer</summary><div class="ans">30 and 'I'.</div></details></li>
+<li><span class="star">★</span> In a list of 8 items, which negative index refers to the same item as index 2?
+<details><summary>Show answer</summary><div class="ans">−6 (2 − 8 = −6).</div></details></li>
+</ol>
+<div class="done-row"><button class="done-btn" type="button" aria-pressed="false">Mark section complete</button><span>Got all 4 right?</span></div>
+</div>
+</section>
+
+<section class="unit" id="add" data-title="Adding and removing">
+<h2><span class="num">03</span>Adding and removing elements</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Method</th><th>What it does</th><th>Example on <code>L = [1, 2, 3, 4]</code></th></tr></thead>
+<tbody>
+<tr><td><code>append(x)</code></td><td>Adds <strong>one</strong> item at the end</td><td><code>L.append(5)</code> → [1, 2, 3, 4, 5]</td></tr>
+<tr><td><code>insert(pos, x)</code></td><td>Adds <strong>one</strong> item at a given position (two arguments)</td><td><code>L.insert(0, 'Kabir')</code> → ['Kabir', 1, 2, 3, 4]</td></tr>
+<tr><td><code>extend(seq)</code></td><td>Adds <strong>several</strong> items at the end</td><td><code>L.extend([8, 9])</code> → [1, 2, 3, 4, 8, 9]</td></tr>
+<tr><td><code>remove(x)</code></td><td>Deletes the <strong>first occurrence</strong> of value x (error if x is not there)</td><td><code>L.remove(3)</code> → [1, 2, 4]</td></tr>
+<tr><td><code>pop()</code> / <code>pop(i)</code></td><td>Removes and <strong>returns</strong> the last item / the item at index i</td><td><code>L.pop()</code> returns 4 → [1, 2, 3]</td></tr>
+</tbody></table></div>
+<div class="example"><strong>append vs extend.</strong> <code>[1, 2, 4].append(['Good', 'Morning'])</code> gives <code>[1, 2, 4, ['Good', 'Morning']]</code> — the whole list is added as <strong>one</strong> item (length 4). <code>extend(['Good', 'Morning'])</code> gives <code>[1, 2, 4, 'Good', 'Morning']</code> — each item is added separately (length 5).</div>
+<pre class="code">L = [1, 2, 3, 4]
+L.insert(3, 12)        <span class="c"># [1, 2, 3, 12, 4]</span>
+L.insert(0, 'Kabir')   <span class="c"># ['Kabir', 1, 2, 3, 12, 4]</span>
+
+nums = [1, 2, 3, 4, 5, 6, 7]
+nums.remove(5)         <span class="c"># [1, 2, 3, 4, 6, 7]</span>
+x = nums.pop()         <span class="c"># x = 7, nums = [1, 2, 3, 4, 6]</span>
+y = nums.pop(1)        <span class="c"># y = 2, nums = [1, 3, 4, 6]</span></pre>
+<h3>Other useful list methods and functions</h3>
+<div class="tablewrap"><table>
+<thead><tr><th>Method / function</th><th>Use</th><th>On <code>a = [4, 1, 3, 1]</code></th></tr></thead>
+<tbody>
+<tr><td><code>len(a)</code></td><td>Number of items</td><td>4</td></tr>
+<tr><td><code>a.count(x)</code></td><td>How many times x appears</td><td><code>a.count(1)</code> → 2</td></tr>
+<tr><td><code>a.index(x)</code></td><td>Index of the first x</td><td><code>a.index(3)</code> → 2</td></tr>
+<tr><td><code>a.sort()</code></td><td>Sorts in ascending order (changes the list)</td><td>[1, 1, 3, 4]</td></tr>
+<tr><td><code>a.reverse()</code></td><td>Reverses the order (changes the list)</td><td>[1, 3, 1, 4]</td></tr>
+<tr><td><code>max(a)</code>, <code>min(a)</code>, <code>sum(a)</code></td><td>Largest, smallest, total</td><td>4, 1, 9</td></tr>
+</tbody></table></div>
+
+<div class="check">
+<h3>Quick check</h3>
+<ol>
+<li>How many arguments does <code>insert()</code> take, and what are they?
+<details><summary>Show answer</summary><div class="ans">Two: the position (index) and the value to insert.</div></details></li>
+<li><code>a = [10, 20]</code>. What is <code>len(a)</code> after <code>a.append([30, 40])</code>? After <code>a.extend([30, 40])</code> instead?
+<details><summary>Show answer</summary><div class="ans">3 after append (the list is one item); 4 after extend.</div></details></li>
+<li>What is the difference between <code>remove()</code> and <code>pop()</code>?
+<details><summary>Show answer</summary><div class="ans"><code>remove()</code> deletes by <strong>value</strong> (the first match); <code>pop()</code> deletes by <strong>index</strong> (the last item by default) and returns the removed item.</div></details></li>
+<li><code>c = ['red', 'blue', 'red']</code>. What does <code>c.remove('red')</code> leave?
+<details><summary>Show answer</summary><div class="ans">['blue', 'red'] — only the first 'red' is removed.</div></details></li>
+<li><span class="star">★</span> <code>s = [5, 8, 2]; s.sort(); s.append(1); print(s[-1], s[0])</code> — what is printed?
+<details><summary>Show answer</summary><div class="ans">After sort: [2, 5, 8]; after append: [2, 5, 8, 1]. Prints <code>1 2</code>.</div></details></li>
+</ol>
+<div class="done-row"><button class="done-btn" type="button" aria-pressed="false">Mark section complete</button><span>Got all 5 right?</span></div>
+</div>
+</section>
+
+<section class="unit" id="slice" data-title="Slicing">
+<h2><span class="num">04</span>Slicing a list</h2>
+<div class="formula">list[start : end : step]<small>Items from <strong>start</strong> up to but <strong>not including end</strong>. Leave start out = from the beginning; leave end out = to the end; step −1 = reverse.</small></div>
+<pre class="code">w = ['G','O','O','D','M','O','R','N','I','N','G']
+<span class="c">#     0   1   2   3   4   5   6   7   8   9  10</span>
+w[3:8]     <span class="c"># ['D','M','O','R','N']</span>
+w[5:]      <span class="c"># ['O','R','N','I','N','G']</span>
+w[:4]      <span class="c"># ['G','O','O','D']</span>
+w[:]       <span class="c"># the whole list (a copy)</span>
+w[:-6]     <span class="c"># ['G','O','O','D','M']</span>
+w[-6:-1]   <span class="c"># ['O','R','N','I','N']</span>
+w[::2]     <span class="c"># ['G','O','M','R','I','G']</span>
+w[::-1]    <span class="c"># the list reversed</span></pre>
+<ul>
+  <li>A slice always gives a <strong>new list</strong>; the original is unchanged.</li>
+  <li>Number of items in <code>a[i:j]</code> = <strong>j − i</strong> (when both are inside the list).</li>
+  <li>Slicing never gives an IndexError: <code>w[5:50]</code> simply stops at the end.</li>
+</ul>
+
+<div class="check">
+<h3>Quick check</h3>
+<ol>
+<li><code>n = [10, 20, 30, 40, 50, 60]</code>. Find <code>n[1:4]</code>.
+<details><summary>Show answer</summary><div class="ans">[20, 30, 40].</div></details></li>
+<li>Find <code>n[-3:]</code> and <code>n[:2]</code>.
+<details><summary>Show answer</summary><div class="ans">[40, 50, 60] and [10, 20].</div></details></li>
+<li>Find <code>n[::-1]</code> and <code>n[::3]</code>.
+<details><summary>Show answer</summary><div class="ans">[60, 50, 40, 30, 20, 10] and [10, 40].</div></details></li>
+<li><span class="star">★</span> Write a slice that gives the middle two items of <code>n</code>.
+<details><summary>Show answer</summary><div class="ans"><code>n[2:4]</code> → [30, 40].</div></details></li>
+</ol>
+<div class="done-row"><button class="done-btn" type="button" aria-pressed="false">Mark section complete</button><span>Got all 4 right?</span></div>
+</div>
+</section>
+
+<section class="unit" id="tuple" data-title="Tuples">
+<h2><span class="num">05</span>Tuples</h2>
+<p>A <strong>tuple</strong> is an <strong>ordered</strong> collection written in <strong>round brackets</strong> <code>( )</code>. Unlike a list, it is <strong>immutable</strong> — its items cannot be changed, added or removed.</p>
+<pre class="code">t0 = ()                                  <span class="c"># empty tuple</span>
+t1 = ('Artificial', 'Intelligence')
+t2 = (5, 'Artificial', 7, 'Intelligence') <span class="c"># mixed types</span>
+t3 = 1, 2, 3                             <span class="c"># commas alone also make a tuple</span>
+fruits = ("apple", "banana", "cherry")
+print(fruits[1])                         <span class="c"># banana</span>
+del fruits                               <span class="c"># deletes the WHOLE tuple</span></pre>
+<div class="tablewrap"><table>
+<thead><tr><th>Point</th><th>List</th><th>Tuple</th></tr></thead>
+<tbody>
+<tr><td>Brackets</td><td>Square <code>[ ]</code></td><td>Round <code>( )</code></td></tr>
+<tr><td>Change items?</td><td>Yes (mutable)</td><td>No (immutable)</td></tr>
+<tr><td>Add / remove items</td><td>append, insert, extend, remove, pop</td><td>Not possible</td></tr>
+<tr><td>Delete</td><td>Single items or whole list</td><td>Only the whole tuple with <code>del</code></td></tr>
+<tr><td>Indexing and slicing</td><td>Yes</td><td>Yes</td></tr>
+</tbody></table></div>
+<ul>
+  <li>Out-of-range index → <strong>IndexError</strong>; non-integer index → <strong>TypeError</strong>.</li>
+  <li><code>fruits[0] = "mango"</code> gives a <strong>TypeError</strong> (tuples don't support item assignment).</li>
+</ul>
+
+<div class="check">
+<h3>Quick check</h3>
+<ol>
+<li>Give two differences between a list and a tuple.
+<details><summary>Show answer</summary><div class="ans">List uses [ ], tuple uses ( ); a list is mutable, a tuple is immutable (any two from the table).</div></details></li>
+<li>How can you delete an element from a tuple?
+<details><summary>Show answer</summary><div class="ans">You can't — tuples are immutable. You can only delete the whole tuple with <code>del</code>.</div></details></li>
+<li><code>t = (3, 6, 9, 12)</code>. What is <code>t[-2]</code> and <code>t[1:3]</code>?
+<details><summary>Show answer</summary><div class="ans">9 and (6, 9).</div></details></li>
+<li><span class="star">★</span> When would you choose a tuple instead of a list?
+<details><summary>Show answer</summary><div class="ans">For data that must not change, e.g. the days of the week or fixed coordinates — immutability protects it from accidental changes.</div></details></li>
+</ol>
+<div class="done-row"><button class="done-btn" type="button" aria-pressed="false">Mark section complete</button><span>Got all 4 right?</span></div>
+</div>
+</section>
+
+<section class="unit" id="traps" data-title="Common mistakes">
+<h2><span class="num">✓</span>Common mistakes to avoid</h2>
+<ul class="traps">
+  <li><strong>Indexing starts at 0,</strong> so the last index is len − 1.</li>
+  <li><strong>The end index of a slice is not included:</strong> <code>a[1:4]</code> gives 3 items.</li>
+  <li><strong>append adds one item</strong> (even a whole list); <strong>extend adds each item</strong> separately.</li>
+  <li><strong>insert needs two arguments:</strong> position first, then value.</li>
+  <li><strong>remove deletes by value</strong> (first match only); <strong>pop deletes by index</strong> and returns the item.</li>
+  <li><strong>remove() of a missing value is an error</strong> (ValueError).</li>
+  <li><strong>sort() and reverse() change the list itself;</strong> they don't return a new list.</li>
+  <li><strong>Tuples are immutable:</strong> no append, remove or item assignment — only <code>del</code> of the whole tuple.</li>
+</ul>
+</section>
+
+</main>
+</div>
+<script>
+(function () {
+  var KEY = "ai9-python-list-done";
+  var sections = Array.prototype.slice.call(document.querySelectorAll("section.unit[data-title]")).filter(function (s) { return s.querySelector(".done-btn"); });
+  var toc = document.getElementById("toc");
+  var done = {};
+  try { done = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { done = {}; }
+  var links = {};
+  document.querySelectorAll("section.unit[data-title]").forEach(function (s, i) {
+    var li = document.createElement("li");
+    var a = document.createElement("a");
+    a.href = "#" + s.id;
+    var t = document.createElement("span"); t.className = "tick"; t.setAttribute("aria-hidden", "true");
+    var label = document.createElement("span"); label.textContent = s.getAttribute("data-title");
+    a.appendChild(t); a.appendChild(label);
+    li.appendChild(a); toc.appendChild(li);
+    links[s.id] = t;
+  });
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} }
+  function render() {
+    var n = 0;
+    sections.forEach(function (s) {
+      var on = !!done[s.id];
+      if (on) n++;
+      s.classList.toggle("done", on);
+      var b = s.querySelector(".done-btn");
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.textContent = on ? "Section complete ✓ (click to undo)" : "Mark section complete";
+      if (links[s.id]) links[s.id].textContent = on ? "✓" : "";
+    });
+    document.getElementById("bar").style.width = (n / sections.length * 100) + "%";
+    document.getElementById("count").textContent = n + " of " + sections.length + " sections complete";
+  }
+  sections.forEach(function (s, i) {
+    s.querySelector(".done-btn").addEventListener("click", function () {
+      done[s.id] = !done[s.id];
+      save(); render();
+      if (done[s.id] && sections[i + 1]) {
+        sections[i + 1].scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      }
+    });
+  });
+  render();
+})();
+</script>
+</body>
+</html>

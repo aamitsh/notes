@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flow of Control Revision Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,650&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Layout: sticky left contents rail with progress, single reading column of section cards */
+  --ink: #16202e;
+  --muted: #566274;
+  --paper: #f4f6f8;
+  --card: #ffffff;
+  --line: #d9dfe6;
+  --accent: #1d5fa8;
+  --accent-soft: #e5eef8;
+  --formula: #fff7e6;
+  --formula-line: #e9c46a;
+  --good: #217a4b;
+  --good-soft: #e3f3ea;
+  --display: "Literata", Georgia, "Times New Roman", serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ink: #e6ebf1; --muted: #9aa7b8; --paper: #0f141b; --card: #171e28; --line: #2a3443;
+    --accent: #7db3ee; --accent-soft: #1b2b40; --formula: #2a2414; --formula-line: #8a6d24;
+    --good: #6fd29b; --good-soft: #17301f; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --ink: #e6ebf1; --muted: #9aa7b8; --paper: #0f141b; --card: #171e28; --line: #2a3443;
+  --accent: #7db3ee; --accent-soft: #1b2b40; --formula: #2a2414; --formula-line: #8a6d24;
+  --good: #6fd29b; --good-soft: #17301f; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--paper); color: var(--ink); font: 16px/1.65 var(--body); }
+a { color: var(--accent); }
+.wrap { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 32px; max-width: 1120px; margin: 0 auto; padding: 28px 20px 60px; }
+aside { position: sticky; top: 20px; align-self: start; display: grid; gap: 14px; }
+aside h2 { font: 600 13px/1.3 var(--body); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0; }
+.progress { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: grid; gap: 8px; }
+.bar { height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+.bar span { display: block; height: 100%; width: 0; background: var(--good); transition: width .3s; }
+.progress p { margin: 0; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+nav ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+nav a { display: flex; gap: 8px; align-items: baseline; padding: 6px 8px; border-radius: 6px; text-decoration: none; color: var(--ink); font-size: 14px; line-height: 1.35; }
+nav a:hover, nav a:focus-visible { background: var(--accent-soft); outline: none; }
+nav a .tick { width: 14px; flex: none; color: var(--good); font-weight: 600; }
+main { display: grid; gap: 28px; min-width: 0; }
+header.top h1 { font: 650 clamp(28px, 4vw, 40px)/1.15 var(--display); margin: 0 0 8px; text-wrap: balance; }
+header.top p { margin: 0 0 6px; color: var(--muted); max-width: 68ch; }
+.howto { background: var(--accent-soft); border-radius: 10px; padding: 14px 18px; max-width: 70ch; }
+.howto ul { margin: 6px 0 0; padding-left: 20px; }
+section.unit { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 26px 28px; scroll-margin-top: 16px; }
+section.unit.done { border-color: var(--good); }
+section.unit > h2 { font: 650 24px/1.25 var(--display); margin: 0 0 12px; text-wrap: balance; display: flex; gap: 12px; align-items: baseline; }
+section.unit > h2 .num { font: 500 15px var(--mono); color: var(--accent); }
+h3 { font: 600 17px/1.3 var(--body); margin: 22px 0 8px; }
+p, li { max-width: 72ch; }
+ul, ol { padding-left: 22px; }
+li { margin: 4px 0; }
+.formula { background: var(--formula); border-left: 4px solid var(--formula-line); padding: 10px 16px; margin: 14px 0; font: 500 18px/1.5 var(--mono); border-radius: 0 8px 8px 0; overflow-x: auto; }
+.formula small { display: block; font: 400 13px var(--body); color: var(--muted); }
+.example { border: 1px dashed var(--line); border-radius: 8px; padding: 10px 16px; margin: 14px 0; }
+.example strong:first-child { color: var(--accent); }
+.tablewrap { overflow-x: auto; margin: 12px 0; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th, td { border-bottom: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+th { font-weight: 600; background: var(--accent-soft); }
+figure { margin: 16px 0; }
+figure svg { width: 100%; max-width: 560px; height: auto; display: block; }
+figcaption { font-size: 13px; color: var(--muted); }
+svg .stroke { stroke: var(--ink); }
+svg .fillink { fill: var(--ink); }
+svg .acc { stroke: var(--accent); fill: none; }
+svg .accfill { fill: var(--accent); }
+svg text { fill: var(--ink); font: 13px var(--body); }
+.check { margin-top: 22px; border-top: 2px solid var(--accent); padding-top: 14px; }
+.check h3 { margin-top: 0; color: var(--accent); }
+.check > ol { display: grid; gap: 12px; padding-left: 24px; }
+.check li { max-width: 74ch; }
+.star { color: #c48a12; font-weight: 600; }
+details { margin-top: 6px; }
+summary { cursor: pointer; color: var(--accent); font-size: 14px; font-weight: 500; width: fit-content; }
+summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+details .ans { background: var(--good-soft); border-radius: 8px; padding: 8px 12px; margin-top: 6px; font-size: 15px; }
+.done-row { margin-top: 18px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.done-btn { font: 500 15px var(--body); padding: 9px 16px; border-radius: 8px; border: 1px solid var(--good); background: transparent; color: var(--good); cursor: pointer; }
+.done-btn:hover { background: var(--good-soft); }
+.done-btn:focus-visible { outline: 2px solid var(--good); outline-offset: 2px; }
+.done-btn[aria-pressed="true"] { background: var(--good); color: var(--card); }
+.done-row span { font-size: 14px; color: var(--muted); }
+.traps li { margin: 8px 0; }
+@media (max-width: 860px) {
+  .wrap { grid-template-columns: 1fr; }
+  aside { position: static; }
+  section.unit { padding: 20px 18px; }
+}
+@media (prefers-reduced-motion: reduce) { .bar span { transition: none; } }
+
+sup { font-size: .72em; line-height: 0; }
+.formula sup { font-size: .7em; }
+
+.formula.text { font: 500 16px/1.6 var(--body); }
+.formula.text strong { font-weight: 600; }
+.timeline { list-style: none; padding: 0; margin: 14px 0; border-left: 3px solid var(--accent); }
+.timeline li { position: relative; padding: 4px 0 4px 18px; margin: 0; max-width: 72ch; }
+.timeline li::before { content: ""; position: absolute; left: -8px; top: 12px; width: 13px; height: 13px; border-radius: 50%; background: var(--card); border: 3px solid var(--accent); }
+.timeline b { font-family: var(--mono); font-weight: 500; color: var(--accent); margin-right: 6px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<aside>
+  <div class="progress">
+    <h2>Your progress</h2>
+    <div class="bar"><span id="bar"></span></div>
+    <p id="count">0 sections complete</p>
+  </div>
+  <nav aria-label="Sections">
+    <h2>Sections</h2>
+    <ol id="toc"></ol>
+  </nav>
+</aside>
+<main>
+<header class="top">
+  <h1>Flow of Control and Conditions</h1>
+  <p>Class 9 Artificial Intelligence (417), Unit 5: Introduction to Python. Based on Chapter 5 of the CBSE Python Content Manual: if, if…else, if…elif…else, nested if, the for loop and the while loop.</p>
+  <div class="howto">
+    <strong>How to use these notes</strong>
+    <ul>
+      <li>Read a section, then answer its quick-check questions on paper before opening the answers.</li>
+      <li>Questions marked <span class="star">★</span> are higher-order (HOTS) questions of the kind set in CBSE case-based and long-answer sections.</li>
+      <li>Press <em>Mark section complete</em> only when you got every question right. Then move on.</li>
+    </ul>
+  </div>
+</header>
+<style>
+pre.code{background:#0f1b2b;color:#e6edf5;border-radius:8px;padding:10px 14px;font:14px/1.5 var(--mono);overflow-x:auto;margin:12px 0;max-width:72ch}
+pre.code .c{color:#8fb3d9}
+code{font-family:var(--mono);font-size:.92em;background:var(--accent-soft);padding:0 4px;border-radius:4px}
+</style>
+
+<section class="unit" id="intro" data-title="What flow of control means">
+<h2><span class="num">01</span>What flow of control means</h2>
+<p>Normally Python runs statements <strong>one after another, top to bottom</strong> (sequential flow). <strong>Control-flow statements</strong> change this order: they let a program <strong>make decisions</strong> or <strong>repeat</strong> statements.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Type</th><th>Statements</th><th>Purpose</th></tr></thead>
+<tbody>
+<tr><td>Decision making (selection)</td><td><code>if</code>, <code>if…else</code>, <code>if…elif…else</code>, nested <code>if</code></td><td>Run a block only when a condition is true</td></tr>
+<tr><td>Looping (iteration)</td><td><code>for</code>, <code>while</code></td><td>Repeat a block several times</td></tr>
+</tbody></table></div>
+<ul>
+  <li>A <strong>condition</strong> (test expression) gives <code>True</code> or <code>False</code>, usually using relational operators: <code>&gt; &lt; &gt;= &lt;= == !=</code>, and logical operators <code>and</code>, <code>or</code>, <code>not</code>.</li>
+  <li>Python treats <strong>non-zero values as True</strong> and <strong>0 and None as False</strong>.</li>
+  <li><strong>Indentation</strong> (usually 4 spaces) marks the block that belongs to an <code>if</code> or a loop. The first un-indented line ends the block. A colon <code>:</code> ends the header line.</li>
+</ul>
+
+<div class="check">
+<h3>Quick check</h3>
+<ol>
+<li>What is the default flow of a Python program?
+<details><summary>Show answer</summary><div class="ans">Sequential — top to bottom, one statement after another.</div></details></li>
+<li>Name the three control-flow statements in the chapter.
+<details><summary>Show answer</summary><div class="ans"><code>if</code>, <code>for</code> and <code>while</code>.</div></details></li>
+<li>Is <code>if 0:</code> true or false? What about <code>if -5:</code>?
+<details><summary>Show answer</summary><div class="ans"><code>0</code> is False; <code>-5</code> is non-zero, so True.</div></details></li>
+<li><span class="star">★</span> How does Python know which statements are inside an <code>if</code> block?
+<details><summary>Show answer</summary><div class="ans">By indentation: the indented lines after the colon form the block; the first un-indented line is outside it.</div></details></li>
+</ol>
+<div class="done-row"><button class="done-btn" type="button" aria-pressed="false">Mark section complete</button><span>Got all 4 right?</span></div>
+</div>
+</section>
+
+<section class="unit" id="if" data-title="if and if…else">
+<h2><span class="num">02</span>if and if…else</h2>
+<div class="formula">if condition:<br>&nbsp;&nbsp;&nbsp;&nbsp;statements<small>The block runs only when the condition is True; otherwise it is skipped.</small></div>
+<pre class="code">num = 3
+if num &gt; 0:
+    print(num, "is a positive number.")
+print("This is always printed.")
+<span class="c"># Output:  3 is a positive number.
+#          This is always printed.
+# With num = -1, only the last line is printed.</span></pre>
+<div class="formula">if condition:<br>&nbsp;&nbsp;&nbsp;&nbsp;block 1<br>else:<br>&nbsp;&nbsp;&nbsp;&nbsp;block 2<small>Exactly one of the two blocks runs.</small></div>
+<pre class="code">age = int(input("Enter your age: "))
+if age &gt;= 18:
+    print("Eligible to vote")
+else:
+    print("Not eligible to vote")</pre>
+<div class="example"><strong>Remember int().</strong> <code>input()</code> always returns a string. Without <code>int()</code>, <code>age &gt;= 18</code> compares text with a number and gives a <strong>TypeError</strong>.</div>
+<p><strong>Flowchart:</strong> a <strong>diamond</strong> (decision box) holds the condition, with a <em>True</em> arrow to block 1 and a <em>False</em> arrow to block 2; both paths join before the next statement. Ovals = start/stop, parallelograms = input/output, rectangles = processing.</p>
+
+<div class="check">
+<h3>Quick check</h3>
+<ol>
+<li>What is printed? <code>x = 10</code> / <code>if x % 2 == 0: print("Even")</code> / <code>else: print("Odd")</code>
+<details><summary>Show answer</summary><div class="ans">Even.</div></details></li>
+<li>Which flowchart symbol is used for a condition?
+<details><summary>Show answer</summary><div class="ans">The diamond (decision box).</div></details></li>
+<li>Why is <code>int()</code> needed in <code>age = int(input())</code>?
+<details><summary>Show answer</summary><div class="ans"><code>input()</code> returns a string; <code>int()</code> converts it to a number so it can be compared with 18.</div></details></li>
+<li><span class="star">★</span> Write an if…else that prints "Pass" if <code>marks</code> is 33 or more, else "Fail".
+<details><summary>Show answer</summary><div class="ans"><code>if marks &gt;= 33:</code> → <code>print("Pass")</code>; <code>else:</code> → <code>print("Fail")</code> (each print indented).</div></details></li>
+</ol>
+<div class="done-row"><button class="done-btn" type="button" aria-pressed="false">Mark section complete</button><span>Got all 4 right?</span></div>
+</div>
+</section>
+
+<section class="unit" id="elif" data-title="elif and nested if">
+<h2><span class="num">03</span>if…elif…else and nested if</h2>
+<p><code>elif</code> ("else if") checks several conditions <strong>in order</strong>. Only the <strong>first true</strong> block runs; the rest are skipped. <code>else</code> runs if none is true. An <code>if</code> can have <strong>many elif</strong> but <strong>only one else</strong>.</p>
+<pre class="code">marks = 68
+if marks &gt; 75:
+    print("Grade A")
+elif marks &gt; 60:
+    print("Grade B")
+else:
+    print("Grade C")
+<span class="c"># Output: Grade B   (68 is not &gt; 75, but is &gt; 60)</span></pre>
+<div class="example"><strong>Order matters.</strong> If the conditions were checked as <code>marks &gt; 60</code> first, then 90 would also get "Grade B", because the first true block wins.</div>
+<p>A <strong>nested if</strong> is an <code>if</code> inside another <code>if</code> — used when a second decision depends on the first.</p>
+<pre class="code">num = float(input("Enter a number: "))
+if num &gt;= 0:
+    if num == 0:
+        print("Zero")
+    else:
+        print("Positive number")
+else:
+    print("Negative number")
+<span class="c"># 5 → Positive number · -1 → Negative number · 0 → Zero</span></pre>
+
+<div class="check">
+<h3>Quick check</h3>
+<ol>
+<li>In the grade program, what is printed for marks = 80, 61 and 60?
+<details><summary>Show answer</summary><div class="ans">Grade A, Grade B, Grade C.</div></details></li>
+<li>How many <code>else</code> parts can one if…elif chain have?
+<details><summary>Show answer</summary><div class="ans">At most one.</div></details></li>
+<li>What is a nested if?
+<details><summary>Show answer</summary><div class="ans">An if statement placed inside another if (or else) block.</div></details></li>
+<li><span class="star">★</span> <code>t = 30</code> / <code>if t &gt; 20: print("Warm")</code> / <code>elif t &gt; 25: print("Hot")</code>. What is printed and why?
+<details><summary>Show answer</summary><div class="ans">Only "Warm": the first true condition runs and the elif is skipped, even though it is also true.</div></details></li>
+</ol>
+<div class="done-row"><button class="done-btn" type="button" aria-pressed="false">Mark section complete</button><span>Got all 4 right?</span></div>
+</div>
+</section>
+
+<section class="unit" id="for" data-title="The for loop">
+<h2><span class="num">04</span>The for loop</h2>
+<div class="formula">for val in sequence:<br>&nbsp;&nbsp;&nbsp;&nbsp;body<small>The body runs once for <strong>each item</strong> in the sequence (list, string, tuple); <code>val</code> holds the current item.</small></div>
+<pre class="code">numbers = [6, 5, 3, 8, 4, 2, 5, 4, 11]
+total = 0
+for val in numbers:
+    total = total + val
+print("The sum is", total)
+<span class="c"># Output: The sum is 48</span></pre>
+<ul>
+  <li>Use a for loop when you know <strong>how many times</strong> to repeat, or want to go through <strong>every item</strong> of a sequence.</li>
+  <li>Looping over a string goes letter by letter: <code>for ch in "AI": print(ch)</code> prints A then I.</li>
+  <li><strong>Useful extra:</strong> <code>range(1, 6)</code> gives 1, 2, 3, 4, 5 (the end is not included), so <code>for i in range(1, 6):</code> repeats 5 times.</li>
+</ul>
+
+<div class="check">
+<h3>Quick check</h3>
+<ol>
+<li>What does this print? <code>for x in [2, 4, 6]: print(x * 10)</code>
+<details><summary>Show answer</summary><div class="ans">20, 40, 60 on separate lines.</div></details></li>
+<li>How many times does the body of <code>for ch in "PYTHON":</code> run?
+<details><summary>Show answer</summary><div class="ans">6 times — once per letter.</div></details></li>
+<li>Write a for loop that counts how many items in <code>m = [45, 80, 92, 30]</code> are above 50.
+<details><summary>Show answer</summary><div class="ans"><code>c = 0</code>; <code>for x in m:</code> → <code>if x &gt; 50: c = c + 1</code>; then <code>print(c)</code> → 2.</div></details></li>
+<li><span class="star">★</span> Trace: <code>p = 1</code> / <code>for n in [1, 2, 3, 4]: p = p * n</code> / <code>print(p)</code>.
+<details><summary>Show answer</summary><div class="ans">1 → 1 → 2 → 6 → 24. Prints 24.</div></details></li>
+</ol>
+<div class="done-row"><button class="done-btn" type="button" aria-pressed="false">Mark section complete</button><span>Got all 4 right?</span></div>
+</div>
+</section>
+
+<section class="unit" id="while" data-title="The while loop">
+<h2><span class="num">05</span>The while loop</h2>
+<div class="formula">while condition:<br>&nbsp;&nbsp;&nbsp;&nbsp;body<small>The body repeats <strong>as long as</strong> the condition is True. The condition is checked <strong>before</strong> every repetition.</small></div>
+<pre class="code">n = 10
+total = 0
+i = 1
+while i &lt;= n:
+    total = total + i
+    i = i + 1          <span class="c"># update the counter!</span>
+print("The sum is", total)
+<span class="c"># Output: The sum is 55</span></pre>
+<ul>
+  <li>Three parts: <strong>initialise</strong> the counter (<code>i = 1</code>), <strong>test</strong> it (<code>i &lt;= n</code>), <strong>update</strong> it (<code>i = i + 1</code>).</li>
+  <li>Forgetting the update gives an <strong>infinite loop</strong> — the condition never becomes False.</li>
+  <li>If the condition is False at the start, the body runs <strong>zero</strong> times.</li>
+</ul>
+<div class="tablewrap"><table>
+<thead><tr><th>for loop</th><th>while loop</th></tr></thead>
+<tbody>
+<tr><td>Repeats over the items of a sequence</td><td>Repeats while a condition is True</td></tr>
+<tr><td>Number of repetitions known in advance</td><td>Used when it isn't known in advance</td></tr>
+<tr><td>Loop variable updated automatically</td><td>Counter must be updated in the body</td></tr>
+</tbody></table></div>
+
+<div class="check">
+<h3>Quick check</h3>
+<ol>
+<li>What is printed? <code>i = 1</code> / <code>while i &lt; 10: print(i); i = i * 2</code>
+<details><summary>Show answer</summary><div class="ans">1, 2, 4, 8.</div></details></li>
+<li>What is an infinite loop and how is it caused?
+<details><summary>Show answer</summary><div class="ans">A loop that never stops, usually because the counter is never updated, so the condition stays True.</div></details></li>
+<li>Give two differences between for and while.
+<details><summary>Show answer</summary><div class="ans">Any two from the table above.</div></details></li>
+<li><span class="star">★</span> Write a while loop that prints the multiplication table of 7 from 7 × 1 to 7 × 10.
+<details><summary>Show answer</summary><div class="ans"><code>i = 1</code>; <code>while i &lt;= 10:</code> → <code>print(7, "x", i, "=", 7 * i)</code>; <code>i = i + 1</code>.</div></details></li>
+<li><span class="star">★</span> How many times does <code>k = 20</code> / <code>while k &gt; 5: k = k - 5</code> repeat? What is k at the end?
+<details><summary>Show answer</summary><div class="ans">3 times (20 → 15 → 10 → 5); k = 5.</div></details></li>
+</ol>
+<div class="done-row"><button class="done-btn" type="button" aria-pressed="false">Mark section complete</button><span>Got all 5 right?</span></div>
+</div>
+</section>
+
+<section class="unit" id="traps" data-title="Common mistakes">
+<h2><span class="num">✓</span>Common mistakes to avoid</h2>
+<ul class="traps">
+  <li><strong>Every if, elif, else, for and while line ends with a colon</strong> <code>:</code>.</li>
+  <li><strong>Indent the block consistently;</strong> wrong indentation gives an IndentationError or wrong output.</li>
+  <li><strong>Use == to compare</strong> and = to assign: <code>if x == 5:</code>, not <code>if x = 5:</code>.</li>
+  <li><strong>Convert input:</strong> <code>int(input())</code> before comparing with numbers.</li>
+  <li><strong>Only the first true block runs</strong> in an if…elif chain — order the conditions carefully.</li>
+  <li><strong>Only one else</strong> per if, and it has no condition.</li>
+  <li><strong>Update the counter in a while loop,</strong> or it will run forever.</li>
+  <li><strong>range(a, b) stops before b.</strong></li>
+</ul>
+</section>
+
+</main>
+</div>
+<script>
+(function () {
+  var KEY = "ai9-flow-of-control-done";
+  var sections = Array.prototype.slice.call(document.querySelectorAll("section.unit[data-title]")).filter(function (s) { return s.querySelector(".done-btn"); });
+  var toc = document.getElementById("toc");
+  var done = {};
+  try { done = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { done = {}; }
+  var links = {};
+  document.querySelectorAll("section.unit[data-title]").forEach(function (s, i) {
+    var li = document.createElement("li");
+    var a = document.createElement("a");
+    a.href = "#" + s.id;
+    var t = document.createElement("span"); t.className = "tick"; t.setAttribute("aria-hidden", "true");
+    var label = document.createElement("span"); label.textContent = s.getAttribute("data-title");
+    a.appendChild(t); a.appendChild(label);
+    li.appendChild(a); toc.appendChild(li);
+    links[s.id] = t;
+  });
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} }
+  function render() {
+    var n = 0;
+    sections.forEach(function (s) {
+      var on = !!done[s.id];
+      if (on) n++;
+      s.classList.toggle("done", on);
+      var b = s.querySelector(".done-btn");
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.textContent = on ? "Section complete ✓ (click to undo)" : "Mark section complete";
+      if (links[s.id]) links[s.id].textContent = on ? "✓" : "";
+    });
+    document.getElementById("bar").style.width = (n / sections.length * 100) + "%";
+    document.getElementById("count").textContent = n + " of " + sections.length + " sections complete";
+  }
+  sections.forEach(function (s, i) {
+    s.querySelector(".done-btn").addEventListener("click", function () {
+      done[s.id] = !done[s.id];
+      save(); render();
+      if (done[s.id] && sections[i + 1]) {
+        sections[i + 1].scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      }
+    });
+  });
+  render();
+})();
+</script>
+</body>
+</html>

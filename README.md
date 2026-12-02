@@ -1,6 +1,6 @@
 # 📚 Class 9 Revision Notes
 
-CBSE Class 9 **Physics, Chemistry, Biology, Maths and Social Science** notes and tests, following the new NCERT books (2026-27):
+CBSE Class 9 **Physics, Chemistry, Biology, Maths, Social Science and Artificial Intelligence** notes and tests, following the new NCERT books (2026-27):
 *Exploration* (Science) and *Ganita Manjari* (Maths).
 
 A simple website with chapter-wise **notes** (HTML pages) and **practice test papers** (PDFs).

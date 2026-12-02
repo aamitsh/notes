@@ -2,7 +2,7 @@
 // Add notes/tests by dropping files into chapter folders, then run: npm run build
 window.CATALOG = {
   "title": "Class 9 Revision Notes",
-  "tagline": "CBSE Class 9 Physics, Chemistry, Biology, Maths and Social Science: chapter notes and practice test papers, following the new NCERT books (2026-27).",
+  "tagline": "CBSE Class 9 Physics, Chemistry, Biology, Maths, Social Science and Artificial Intelligence: chapter notes and practice test papers, following the new NCERT books (2026-27).",
   "newForDays": 14,
   "subjects": [
     {
@@ -412,6 +412,76 @@ window.CATALOG = {
             }
           ],
           "updated": "2026-11-23"
+        }
+      ]
+    },
+    {
+      "id": "ai",
+      "name": "Artificial Intelligence",
+      "icon": "🤖",
+      "chapters": [
+        {
+          "num": 4,
+          "title": "Generative AI",
+          "notes": [
+            {
+              "href": "ai/04-generative-ai/Generative_AI_Revision_Notes.html",
+              "label": "Notes"
+            }
+          ],
+          "tests": [
+            {
+              "href": "ai/04-generative-ai/Generative_AI_Test_SetA.pdf",
+              "label": "Set A"
+            },
+            {
+              "href": "ai/04-generative-ai/Generative_AI_Test_SetB.pdf",
+              "label": "Set B"
+            }
+          ],
+          "updated": "2026-12-02"
+        },
+        {
+          "num": 5,
+          "title": "Python Lists",
+          "notes": [
+            {
+              "href": "ai/05.1-python-lists/Python_List_Revision_Notes.html",
+              "label": "Notes"
+            }
+          ],
+          "tests": [
+            {
+              "href": "ai/05.1-python-lists/Python_Lists_Test_SetA.pdf",
+              "label": "Set A"
+            },
+            {
+              "href": "ai/05.1-python-lists/Python_Lists_Test_SetB.pdf",
+              "label": "Set B"
+            }
+          ],
+          "updated": "2026-12-02"
+        },
+        {
+          "num": 5,
+          "title": "Flow of Control",
+          "notes": [
+            {
+              "href": "ai/05.2-flow-of-control/Flow_of_Control_Revision_Notes.html",
+              "label": "Notes"
+            }
+          ],
+          "tests": [
+            {
+              "href": "ai/05.2-flow-of-control/Flow_of_Control_Test_SetA.pdf",
+              "label": "Set A"
+            },
+            {
+              "href": "ai/05.2-flow-of-control/Flow_of_Control_Test_SetB.pdf",
+              "label": "Set B"
+            }
+          ],
+          "updated": "2026-12-02"
         }
       ]
     }
