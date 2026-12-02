@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flow of Control Revision Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,650&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Layout: sticky left contents rail with progress, single reading column of section cards */
+  --ink: #16202e;
+  --muted: #566274;
+  --paper: #f4f6f8;
+  --card: #ffffff;
+  --line: #d9dfe6;
+  --accent: #1d5fa8;
+  --accent-soft: #e5eef8;
+  --formula: #fff7e6;
+  --formula-line: #e9c46a;
+  --good: #217a4b;
+  --good-soft: #e3f3ea;
+  --display: "Literata", Georgia, "Times New Roman", serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ink: #e6ebf1; --muted: #9aa7b8; --paper: #0f141b; --card: #171e28; --line: #2a3443;
+    --accent: #7db3ee; --accent-soft: #1b2b40; --formula: #2a2414; --formula-line: #8a6d24;
+    --good: #6fd29b; --good-soft: #17301f; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --ink: #e6ebf1; --muted: #9aa7b8; --paper: #0f141b; --card: #171e28; --line: #2a3443;
+  --accent: #7db3ee; --accent-soft: #1b2b40; --formula: #2a2414; --formula-line: #8a6d24;
+  --good: #6fd29b; --good-soft: #17301f; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--paper); color: var(--ink); font: 16px/1.65 var(--body); }
+a { color: var(--accent); }
+.wrap { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 32px; max-width: 1120px; margin: 0 auto; padding: 28px 20px 60px; }
+aside { position: sticky; top: 20px; align-self: start; display: grid; gap: 14px; }
+aside h2 { font: 600 13px/1.3 var(--body); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0; }
+.progress { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: grid; gap: 8px; }
+.bar { height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+.bar span { display: block; height: 100%; width: 0; background: var(--good); transition: width .3s; }
+.progress p { margin: 0; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+nav ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+nav a { display: flex; gap: 8px; align-items: baseline; padding: 6px 8px; border-radius: 6px; text-decoration: none; color: var(--ink); font-size: 14px; line-height: 1.35; }
+nav a:hover, nav a:focus-visible { background: var(--accent-soft); outline: none; }
+nav a .tick { width: 14px; flex: none; color: var(--good); font-weight: 600; }
+main { display: grid; gap: 28px; min-width: 0; }
+header.top h1 { font: 650 clamp(28px, 4vw, 40px)/1.15 var(--display); margin: 0 0 8px; text-wrap: balance; }
+header.top p { margin: 0 0 6px; color: var(--muted); max-width: 68ch; }
+.howto { background: var(--accent-soft); border-radius: 10px; padding: 14px 18px; max-width: 70ch; }
+.howto ul { margin: 6px 0 0; padding-left: 20px; }
+section.unit { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 26px 28px; scroll-margin-top: 16px; }
+section.unit.done { border-color: var(--good); }
+section.unit > h2 { font: 650 24px/1.25 var(--display); margin: 0 0 12px; text-wrap: balance; display: flex; gap: 12px; align-items: baseline; }
+section.unit > h2 .num { font: 500 15px var(--mono); color: var(--accent); }
+h3 { font: 600 17px/1.3 var(--body); margin: 22px 0 8px; }
+p, li { max-width: 72ch; }
+ul, ol { padding-left: 22px; }
+li { margin: 4px 0; }
+.formula { background: var(--formula); border-left: 4px solid var(--formula-line); padding: 10px 16px; margin: 14px 0; font: 500 18px/1.5 var(--mono); border-radius: 0 8px 8px 0; overflow-x: auto; }
+.formula small { display: block; font: 400 13px var(--body); color: var(--muted); }
+.example { border: 1px dashed var(--line); border-radius: 8px; padding: 10px 16px; margin: 14px 0; }
+.example strong:first-child { color: var(--accent); }
+.tablewrap { overflow-x: auto; margin: 12px 0; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th, td { border-bottom: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+th { font-weight: 600; background: var(--accent-soft); }
+figure { margin: 16px 0; }
+figure svg { width: 100%; max-width: 560px; height: auto; display: block; }
+figcaption { font-size: 13px; color: var(--muted); }
+svg .stroke { stroke: var(--ink); }
+svg .fillink { fill: var(--ink); }
+svg .acc { stroke: var(--accent); fill: none; }
+svg .accfill { fill: var(--accent); }
+svg text { fill: var(--ink); font: 13px var(--body); }
+.check { margin-top: 22px; border-top: 2px solid var(--accent); padding-top: 14px; }
+.check h3 { margin-top: 0; color: var(--accent); }
+.check > ol { display: grid; gap: 12px; padding-left: 24px; }
+.check li { max-width: 74ch; }
+.star { color: #c48a12; font-weight: 600; }
+details { margin-top: 6px; }
+summary { cursor: pointer; color: var(--accent); font-size: 14px; font-weight: 500; width: fit-content; }
+summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+details .ans { background: var(--good-soft); border-radius: 8px; padding: 8px 12px; margin-top: 6px; font-size: 15px; }
+.done-row { margin-top: 18px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.done-btn { font: 500 15px var(--body); padding: 9px 16px; border-radius: 8px; border: 1px solid var(--good); background: transparent; color: var(--good); cursor: pointer; }
+.done-btn:hover { background: var(--good-soft); }
+.done-btn:focus-visible { outline: 2px solid var(--good); outline-offset: 2px; }
+.done-btn[aria-pressed="true"] { background: var(--good); color: var(--card); }
+.done-row span { font-size: 14px; color: var(--muted); }
+.traps li { margin: 8px 0; }
+@media (max-width: 860px) {
+  .wrap { grid-template-columns: 1fr; }
+  aside { position: static; }
+  section.unit { padding: 20px 18px; }
+}
+@media (prefers-reduced-motion: reduce) { .bar span { transition: none; } }
+
+sup { font-size: .72em; line-height: 0; }
+.formula sup { font-size: .7em; }
+
+.formula.text { font: 500 16px/1.6 var(--body); }
+.formula.text strong { font-weight: 600; }
+.timeline { list-style: none; padding: 0; margin: 14px 0; border-left: 3px solid var(--accent); }
+.timeline li { position: relative; padding: 4px 0 4px 18px; margin: 0; max-width: 72ch; }
+.timeline li::before { content: ""; position: absolute; left: -8px; top: 12px; width: 13px; height: 13px; border-radius: 50%; background: var(--card); border: 3px solid var(--accent); }
+.timeline b { font-family: var(--mono); font-weight: 500; color: var(--accent); margin-right: 6px; }
+
+code, kbd { font: 500 .92em var(--mono); background: var(--accent-soft); padding: 1px 5px; border-radius: 4px; }
+pre.code { background: var(--accent-soft); border-left: 4px solid var(--accent); border-radius: 0 8px 8px 0; padding: 12px 16px; margin: 12px 0; font: 500 14px/1.55 var(--mono); overflow-x: auto; white-space: pre; max-width: 100%; }
+pre.code.out { background: var(--card); border: 1px dashed var(--line); border-left: 4px solid var(--good); }
+.check pre.code { font-size: 13.5px; }
+.formula code, pre.code code { background: none; padding: 0; }
+.important, .mistake, .tip { border-radius: 8px; padding: 10px 16px; margin: 14px 0; max-width: 74ch; }
+.important { background: var(--formula); border-left: 4px solid var(--formula-line); }
+.mistake { background: #fdecec; border-left: 4px solid #c0392b; }
+.tip { background: var(--good-soft); border-left: 4px solid var(--good); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .mistake { background: #3a1d1d; border-left-color: #e06c5f; } }
+:root[data-theme="dark"] .mistake { background: #3a1d1d; border-left-color: #e06c5f; }
+section.unit > h2 code { background: none; padding: 0; font-size: .9em; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<aside>
+  <div class="progress">
+    <h2>Your progress</h2>
+    <div class="bar"><span id="bar"></span></div>
+    <p id="count">0 sections complete</p>
+  </div>
+  <nav aria-label="Sections">
+    <h2>Sections</h2>
+    <ol id="toc"></ol>
+  </nav>
+</aside>
+<main>
+<header class="top">
+  <h1>Flow of Control</h1>
+  <p>Class 11 Computer Science (NCERT), Chapter 6. Revision notes for the whole chapter: sequence, selection with <code>if</code>, <code>if..else</code> and <code>if..elif..else</code>, indentation, the <code>for</code> loop and <code>range()</code>, the <code>while</code> loop, <code>break</code> and <code>continue</code>, nested loops, and the standard programs CBSE asks for.</p>
+  <div class="howto">
+    <strong>How to use these notes</strong>
+    <ul>
+      <li>Read a section, then answer its quick-check questions on paper before opening the answers. For "find the output" questions, <em>dry-run</em> the code in a table first.</li>
+      <li>Questions marked <span class="star">★</span> are higher-order (HOTS) questions of the kind set in CBSE case-based and long-answer sections.</li>
+      <li>Every output on this page has been checked by running it in Python 3. Type the programs in IDLE yourself as well.</li>
+      <li>Press <em>Mark section complete</em> only when you got every question right. Then move on.</li>
+    </ul>
+  </div>
+</header>
+
+<section class="unit" id="intro" data-title="Flow of control">
+<h2><span class="num">01</span>What is flow of control?</h2>
+
+<p>The <strong>order in which the statements of a program are executed</strong> is called the <strong>flow of control</strong>. By default Python runs statements one after another, top to bottom. This is called <strong>sequence</strong> (like a bus that has only one road to school).</p>
+<pre class="code">#Program 6-1: difference of two numbers (sequence)
+num1 = int(input("Enter first number: "))
+num2 = int(input("Enter second number: "))
+diff = num1 - num2
+print("The difference of",num1,"and",num2,"is",diff)</pre>
+<p>With inputs 5 and 7 this prints <code>The difference of 5 and 7 is -2</code>. To get a positive difference we need a <em>decision</em>, and that needs a control structure.</p>
+
+<div class="tablewrap"><table>
+<thead><tr><th>Control structure</th><th>What it does</th><th>Python statements</th></tr></thead>
+<tbody>
+<tr><td><strong>Sequence</strong></td><td>Statements run one after another</td><td>(default behaviour)</td></tr>
+<tr><td><strong>Selection</strong> (decision making)</td><td>Chooses one path out of two or more, based on a condition</td><td><code>if</code>, <code>if..else</code>, <code>if..elif..else</code></td></tr>
+<tr><td><strong>Repetition</strong> (iteration, looping)</td><td>Runs a block again and again while a condition holds</td><td><code>for</code>, <code>while</code></td></tr>
+</tbody></table></div>
+<div class="important">Python supports <strong>two types of control structures: selection and repetition</strong> (sequence is the default flow). Python has <strong>no</strong> <code>switch</code> statement and <strong>no</strong> <code>do..while</code> loop.</div>
+
+<div class="check">
+<h3>Quick check</h3>
+<ol>
+<li>Define flow of control.
+<details><summary>Show answer</summary><div class="ans">The order of execution of the statements in a program.</div></details></li>
+<li>Name the two types of control structures supported by Python.
+<details><summary>Show answer</summary><div class="ans">Selection (<code>if</code> family) and repetition (<code>for</code> and <code>while</code> loops).</div></details></li>
+<li>Repetition is also called ______.
+<details><summary>Show answer</summary><div class="ans">Iteration (or looping).</div></details></li>
+</ol>
+<div class="done-row"><button class="done-btn" type="button" aria-pressed="false">Mark section complete</button><span>Got all 3 right?</span></div>
+</div>
+</section>
+
+<section class="unit" id="selection" data-title="Selection: if, else, elif">
+<h2><span class="num">02</span>Selection: <code>if</code>, <code>if..else</code>, <code>if..elif..else</code></h2>
+
+<p>A <strong>decision</strong> means selecting one of two or more possible options (choosing a pen, choosing a route on a map). In Python, decisions are made with the <code>if</code> statement. The <strong>condition</strong> is any expression that is <code>True</code> or <code>False</code>, usually built with relational operators (<code>&lt; &gt; &lt;= &gt;= == !=</code>) and logical operators (<code>and or not</code>).</p>
+
+<h3>1. Simple <code>if</code></h3>
+<div class="formula">if condition:<br>&nbsp;&nbsp;&nbsp;&nbsp;statement(s)<small>The indented block runs only when the condition is True. There is no limit on the number of statements in the block.</small></div>
+<pre class="code">age = int(input("Enter your age "))
+if age &gt;= 18:
+    print("Eligible to vote")</pre>
+
+<h3>2. <code>if..else</code>: two alternative paths</h3>
+<div class="formula">if condition:<br>&nbsp;&nbsp;&nbsp;&nbsp;statement(s)<br>else:<br>&nbsp;&nbsp;&nbsp;&nbsp;statement(s)<small>Exactly one of the two blocks runs.</small></div>
+<pre class="code">#Program 6-2: positive difference of two numbers
+num1 = int(input("Enter first number: "))
+num2 = int(input("Enter second number: "))
+if num1 &gt; num2:
+    diff = num1 - num2
+else:
+    diff = num2 - num1
+print("The difference of",num1,"and",num2,"is",diff)</pre>
+
+<figure>
+<svg viewBox="0 0 520 250" role="img" aria-label="Flowchart of if..else: a decision diamond num1 greater than num2; True branch computes num1 minus num2, False branch computes num2 minus num1; both join to print diff">
+  <rect class="stroke" x="200" y="6" width="120" height="30" rx="15" fill="none" stroke-width="1.5"/><text x="260" y="26" text-anchor="middle">Start</text>
+  <line class="stroke" x1="260" y1="36" x2="260" y2="56" stroke-width="1.5"/>
+  <polygon class="acc" points="260,56 340,92 260,128 180,92" stroke-width="2"/><text x="260" y="96" text-anchor="middle">num1 &gt; num2 ?</text>
+  <line class="stroke" x1="180" y1="92" x2="90" y2="92" stroke-width="1.5"/><line class="stroke" x1="90" y1="92" x2="90" y2="150" stroke-width="1.5"/><text x="130" y="85" text-anchor="middle">True</text>
+  <line class="stroke" x1="340" y1="92" x2="430" y2="92" stroke-width="1.5"/><line class="stroke" x1="430" y1="92" x2="430" y2="150" stroke-width="1.5"/><text x="390" y="85" text-anchor="middle">False</text>
+  <rect class="stroke" x="20" y="150" width="140" height="32" fill="none" stroke-width="1.5"/><text x="90" y="171" text-anchor="middle">diff = num1 − num2</text>
+  <rect class="stroke" x="360" y="150" width="140" height="32" fill="none" stroke-width="1.5"/><text x="430" y="171" text-anchor="middle">diff = num2 − num1</text>
+  <line class="stroke" x1="90" y1="182" x2="90" y2="205" stroke-width="1.5"/><line class="stroke" x1="430" y1="182" x2="430" y2="205" stroke-width="1.5"/>
+  <line class="stroke" x1="90" y1="205" x2="430" y2="205" stroke-width="1.5"/><line class="stroke" x1="260" y1="205" x2="260" y2="214" stroke-width="1.5"/>
+  <rect class="stroke" x="200" y="214" width="120" height="30" rx="15" fill="none" stroke-width="1.5"/><text x="260" y="234" text-anchor="middle">print diff</text>
+</svg>
+<figcaption>Decision making with <code>if..else</code> (NCERT Fig 6.2): a diamond is a decision box, with one True and one False exit.</figcaption>
+</figure>
+
+<h3>3. <code>if..elif..else</code>: chaining many conditions</h3>
+<div class="formula">if condition1:<br>&nbsp;&nbsp;&nbsp;&nbsp;block1<br>elif condition2:<br>&nbsp;&nbsp;&nbsp;&nbsp;block2<br>else:<br>&nbsp;&nbsp;&nbsp;&nbsp;block3<small>elif = "else if". Conditions are tested top to bottom; the FIRST true one runs and the whole statement ends. The final else is optional.</small></div>
+<pre class="code">number = int(input("Enter a number: "))
+if number &gt; 0:
+    print("Number is positive")
+elif number &lt; 0:
+    print("Number is negative")
+else:
+    print("Number is zero")</pre>
+<p>The number of <code>elif</code>s depends on the number of conditions to be checked. Example 6.3 (traffic signal) uses <code>signal == "red" or signal == "RED"</code>: a compound condition with <code>or</code>.</p>
+
+<h3>4. Nested <code>if</code></h3>
+<p>An <code>if</code> (or <code>if..else</code>) placed <strong>inside</strong> another <code>if</code>/<code>elif</code>/<code>else</code> block is a <strong>nested if</strong>. There can be many levels of nesting. Program 6-3 (four-function calculator) nests an <code>if..else</code> inside the <code>"-"</code> and <code>"/"</code> branches:</p>
+<pre class="code">#Program 6-3: simple calculator
+result = 0
+val1 = float(input("Enter value 1: "))
+val2 = float(input("Enter value 2: "))
+op = input("Enter any one of the operator (+,-,*,/): ")
+if op == "+":
+    result = val1 + val2
+elif op == "-":
+    if val1 &gt; val2:              # nested if
+        result = val1 - val2
+    else:
+        result = val2 - val1
+elif op == "*":
+    result = val1 * val2
+elif op == "/":
+    if val2 == 0:                # nested if
+        print("Error! Division by zero is not allowed. Program terminated")
+    else:
+        result = val1/val2
+else:
+    print("Wrong input,program terminated")
+print("The result is ",result)</pre>
+<p>Input 84, 4, <code>/</code> gives <code>The result is  21.0</code> (float, because <code>/</code> always gives a float and the inputs were converted with <code>float()</code>).</p>
+
+<div class="tablewrap"><table>
+<thead><tr><th>Point</th><th><code>else</code></th><th><code>elif</code></th></tr></thead>
+<tbody>
+<tr><td>Condition?</td><td>Has no condition</td><td>Has its own condition</td></tr>
+<tr><td>When it runs</td><td>When all conditions above it are False</td><td>When all conditions above are False <em>and</em> its own is True</td></tr>
+<tr><td>How many</td><td>At most one, always last</td><td>Any number, between <code>if</code> and <code>else</code></td></tr>
+</tbody></table></div>
+
+<div class="mistake"><strong>Separate ifs ≠ elif chain.</strong> With separate <code>if</code> statements every condition is tested and more than one block can run. In an <code>if..elif</code> chain at most one block runs. Example: for <code>marks = 95</code>, <code>if marks&gt;90: print("A")</code> followed by a separate <code>if marks&gt;80: print("B")</code> prints both A and B.</div>
+
+<div class="check">
+<h3>Quick check</h3>
+<ol>
+<li>What is the output if <code>x = 7</code>?
+<pre class="code">if x % 2 == 0:
+    print("even")
+elif x &gt; 5:
+    print("big odd")
+else:
+    print("small odd")</pre>
+<details><summary>Show answer</summary><div class="ans"><code>big odd</code></div></details></li>
+<li>What does <code>elif</code> stand for, and how many <code>else</code> parts can one <code>if</code> statement have?
+<details><summary>Show answer</summary><div class="ans"><code>elif</code> = else if. At most one <code>else</code>, and it must come last.</div></details></li>
+<li>What is a nested if? Name the NCERT program that uses it.
+<details><summary>Show answer</summary><div class="ans">An if / if..else inside the block of another if/elif/else. Program 6-3, the four-function calculator (inside the "-" and "/" branches).</div></details></li>
+<li><span class="star">★</span> Rewrite using a single <code>if</code> with a logical operator: <code>if a &gt; 0:</code> / <code>&nbsp;&nbsp;if b &gt; 0:</code> / <code>&nbsp;&nbsp;&nbsp;&nbsp;print("both positive")</code>
+<details><summary>Show answer</summary><div class="ans"><code>if a &gt; 0 and b &gt; 0:</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;print("both positive")</code></div></details></li>
+<li><span class="star">★</span> For <code>op = "%"</code> in Program 6-3 with values 10 and 3, what is printed?
+<details><summary>Show answer</summary><div class="ans"><code>Wrong input,program terminated</code> then <code>The result is  0</code> (result keeps its initial value 0).</div></details></li>
+</ol>
+<div class="done-row"><button class="done-btn" type="button" aria-pressed="false">Mark section complete</button><span>Got all 5 right?</span></div>
+</div>
+</section>
+
+<section class="unit" id="indent" data-title="Indentation">
+<h2><span class="num">03</span>Indentation</h2>
+
+<p>Most languages (C, C++, Java) mark a block with curly brackets <code>{ }</code>. <strong>Python uses indentation</strong> for blocks and nested blocks.</p>
+<ul>
+  <li><strong>Indentation</strong> = leading whitespace (spaces and tabs) at the beginning of a statement.</li>
+  <li>Statements with the <strong>same level of indentation form one block</strong>.</li>
+  <li>The interpreter checks indentation strictly and raises an error (<code>IndentationError</code>, a kind of <code>SyntaxError</code>) if it is wrong.</li>
+  <li>A colon <code>:</code> ends every header line (<code>if</code>, <code>elif</code>, <code>else</code>, <code>for</code>, <code>while</code>); the next line must be indented.</li>
+  <li>Common practice: one tab (or 4 spaces) per level. Do not mix tabs and spaces.</li>
+</ul>
+<pre class="code">num1 = 5
+num2 = 6
+if num1 &gt; num2:          #Block1
+    print("first number is larger")
+    print("Bye")
+else:                    #Block2
+    print("second number is larger")
+    print("Bye Bye")</pre>
+<p>Output: <code>second number is larger</code> and <code>Bye Bye</code>.</p>
+<div class="mistake"><strong>Careful with the NCERT printing of Program 6-4.</strong> In the book, <code>print("Bye")</code> is indented by 2 spaces while the line above uses 4. Python will refuse to run that: <code>IndentationError: unindent does not match any outer indentation level</code>. Every statement of one block must have exactly the same indentation.</div>
+<div class="tip">Guido van Rossum (creator of Python): making indentation part of the syntax <em>guarantees that all code is properly indented</em>.</div>
+
+<div class="check">
+<h3>Quick check</h3>
+<ol>
+<li>How does Python identify a block of code?
+<details><summary>Show answer</summary><div class="ans">By indentation: consecutive statements with the same leading whitespace form a block.</div></details></li>
+<li>What is the output?
+<pre class="code">x = 10
+if x &gt; 20:
+    print("A")
+print("B")</pre>
+<details><summary>Show answer</summary><div class="ans"><code>B</code>. The <code>print("B")</code> is not indented, so it is outside the if block and always runs.</div></details></li>
+<li><span class="star">★</span> Which error is raised by <code>if True:</code> followed by an unindented <code>print("hi")</code> on the next line?
+<details><summary>Show answer</summary><div class="ans"><code>IndentationError: expected an indented block</code></div></details></li>
+</ol>
+<div class="done-row"><button class="done-btn" type="button" aria-pressed="false">Mark section complete</button><span>Got all 3 right?</span></div>
+</div>
+</section>
+
+<section class="unit" id="for" data-title="The for loop and range()">
+<h2><span class="num">04</span>Repetition: the <code>for</code> loop and <code>range()</code></h2>
+
+<p><strong>Repetition</strong> (iteration) is doing a set of statements again and again: paying a bill every month, the life cycle of a butterfly. Printing 1 to 100,000 with 100,000 <code>print</code>s is tedious; a <strong>loop</strong> does it in three lines.</p>
+<ul>
+  <li>The statements in a loop run as long as a logical condition stays True. The condition depends on the <strong>loop control variable</strong>.</li>
+  <li>When the condition becomes False the loop ends. The programmer must make sure this eventually happens, otherwise it is an <strong>infinite loop</strong>.</li>
+  <li>Python has two looping constructs: <code>for</code> and <code>while</code>.</li>
+</ul>
+
+<h3>The <code>for</code> loop</h3>
+<div class="formula">for &lt;control-variable&gt; in &lt;sequence / range&gt;:<br>&nbsp;&nbsp;&nbsp;&nbsp;&lt;statements in body of loop&gt;<small>Runs the body once for every item. When the items are exhausted, control goes to the statement after the loop. The number of iterations is known in advance.</small></div>
+<pre class="code">for letter in 'PYTHON':        # string: P Y T H O N, one per line
+    print(letter)
+
+count = [10,20,30,40,50]       # list
+for num in count:
+    print(num)
+
+numbers = [1,2,3,4,5,6,7,8,9,10]
+for num in numbers:            # Program 6-8: even numbers
+    if (num % 2) == 0:
+        print(num,'is an even Number')</pre>
+
+<h3>The <code>range()</code> function</h3>
+<div class="formula">range([start], stop[, step])<small>Generates integers from start up to stop − 1 (stop is EXCLUDED), increasing by step. Defaults: start = 0, step = 1. All arguments must be integers; step may be negative but never 0.</small></div>
+<div class="tablewrap"><table>
+<thead><tr><th>Call</th><th><code>list(...)</code> gives</th><th>Note</th></tr></thead>
+<tbody>
+<tr><td><code>range(10)</code></td><td><code>[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]</code></td><td>start 0, step 1; 10 values</td></tr>
+<tr><td><code>range(2, 10)</code></td><td><code>[2, 3, 4, 5, 6, 7, 8, 9]</code></td><td>default step 1</td></tr>
+<tr><td><code>range(0, 30, 5)</code></td><td><code>[0, 5, 10, 15, 20, 25]</code></td><td>30 is not included</td></tr>
+<tr><td><code>range(0, -9, -1)</code></td><td><code>[0, -1, -2, -3, -4, -5, -6, -7, -8]</code></td><td>negative step counts down</td></tr>
+<tr><td><code>range(10, 1, -3)</code></td><td><code>[10, 7, 4]</code></td><td>stops before reaching 1</td></tr>
+<tr><td><code>range(5, 2)</code></td><td><code>[]</code></td><td>empty: start ≥ stop with positive step, so the loop body never runs</td></tr>
+<tr><td><code>range(1, 10, 0)</code></td><td>—</td><td><code>ValueError: range() arg 3 must not be zero</code></td></tr>
+<tr><td><code>range(2.5)</code></td><td>—</td><td><code>TypeError</code>: float not allowed</td></tr>
+</tbody></table></div>
+<div class="formula text"><strong>Number of values in range(start, stop, step)</strong> (positive step, start &lt; stop) = ⌈(stop − start) / step⌉<small>e.g. range(20, 30, 2) → (30 − 20)/2 = 5 values: 20 22 24 26 28. range(1, 10, 3) → ⌈9/3⌉ = 3 values: 1 4 7</small></div>
+<pre class="code">#Program 6-9: multiples of 10
+for num in range(5):
+    if num &gt; 0:
+        print(num * 10)     # 10 20 30 40</pre>
+
+<div class="check">
+<h3>Quick check</h3>
+<ol>
+<li>Write the list produced by <code>range(3, 15, 4)</code>.
+<details><summary>Show answer</summary><div class="ans"><code>[3, 7, 11]</code> (15 is not reached: 11 + 4 = 15 is excluded).</div></details></li>
+<li>Which arguments of <code>range()</code> are optional, and what are their defaults?
+<details><summary>Show answer</summary><div class="ans"><code>start</code> (default 0) and <code>step</code> (default 1). Only <code>stop</code> is compulsory.</div></details></li>
+<li>How many times does <code>print</code> run? <code>for i in range(10, 0, -2): print(i)</code>
+<details><summary>Show answer</summary><div class="ans">5 times: 10 8 6 4 2.</div></details></li>
+<li>What is the output? <code>for ch in "AI": print(ch * 2)</code>
+<details><summary>Show answer</summary><div class="ans"><code>AA</code> and <code>II</code> on separate lines.</div></details></li>
+<li><span class="star">★</span> Write a <code>range()</code> call that gives <code>5, 10, 15, …, 50</code>.
+<details><summary>Show answer</summary><div class="ans"><code>range(5, 51, 5)</code> (any stop from 51 to 55 works).</div></details></li>
+</ol>
+<div class="done-row"><button class="done-btn" type="button" aria-pressed="false">Mark section complete</button><span>Got all 5 right?</span></div>
+</div>
+</section>
+
+<section class="unit" id="while" data-title="The while loop">
+<h2><span class="num">05</span>The <code>while</code> loop</h2>
+
+<div class="formula">while test_condition:<br>&nbsp;&nbsp;&nbsp;&nbsp;body of while<small>The condition is tested BEFORE each iteration (entry-controlled loop). If it is False at the start, the body never runs, not even once.</small></div>
+<p>A while loop has three parts: <strong>initialisation</strong> of the control variable (before the loop), the <strong>test condition</strong>, and an <strong>update</strong> inside the body that eventually makes the condition False.</p>
+<pre class="code">#Program 6-10: first 5 natural numbers
+count = 1               # initialisation
+while count &lt;= 5:       # test condition
+    print(count)
+    count += 1          # update</pre>
+<pre class="code">#Program 6-11: factors of a number
+num = int(input("Enter a number to find its factor: "))
+print (1, end=' ')      #1 is a factor of every number
+factor = 2
+while factor &lt;= num/2 :
+    if num % factor == 0:
+        print(factor, end=' ')
+    factor += 1
+print (num, end=' ')    #every number is a factor of itself</pre>
+<p>For 6 the output is <code>1 2 3 6</code>. The <code>end=' '</code> parameter of <code>print()</code> prints a space instead of a new line, so the values stay on one line.</p>
+
+<div class="tablewrap"><table>
+<thead><tr><th>Point</th><th><code>for</code> loop</th><th><code>while</code> loop</th></tr></thead>
+<tbody>
+<tr><td>Best used when</td><td>Number of iterations is known in advance</td><td>Repetition depends on a condition (e.g. "until user enters −1")</td></tr>
+<tr><td>Iterates over</td><td>A sequence or a range</td><td>As long as a condition is True</td></tr>
+<tr><td>Control variable update</td><td>Automatic (next item)</td><td>Programmer must write it in the body</td></tr>
+<tr><td>Risk of infinite loop</td><td>Very low</td><td>High if the update is forgotten</td></tr>
+</tbody></table></div>
+
+<h3>Infinite loop</h3>
+<p>A loop whose condition <strong>never becomes False</strong> runs forever. This is a <strong>logical error</strong> (the program is valid but does not stop). Press <kbd>Ctrl+C</kbd> to stop it.</p>
+<pre class="code">i = 1
+while i &lt;= 5:
+    print(i)       # forgot i += 1, so i stays 1 and the loop never ends</pre>
+<p><code>while True:</code> is a deliberate infinite loop; it must contain a <code>break</code> to exit (see Program 6-13).</p>
+
+<h3>Dry-run (trace) table</h3>
+<p>For output questions, track every variable in a table. Example: <code>i = 0; sum = 0</code> / <code>while i &lt; 9: if i % 4 == 0: sum = sum + i; i = i + 2</code> / <code>print(sum)</code></p>
+<div class="tablewrap"><table>
+<thead><tr><th>i</th><th>i &lt; 9?</th><th>i % 4 == 0?</th><th>sum</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>T</td><td>T</td><td>0</td></tr>
+<tr><td>2</td><td>T</td><td>F</td><td>0</td></tr>
+<tr><td>4</td><td>T</td><td>T</td><td>4</td></tr>
+<tr><td>6</td><td>T</td><td>F</td><td>4</td></tr>
+<tr><td>8</td><td>T</td><td>T</td><td>12</td></tr>
+<tr><td>10</td><td>F (stop)</td><td>—</td><td>12</td></tr>
+</tbody></table></div>
+<p>Output: <code>12</code>.</p>
+
+<div class="check">
+<h3>Quick check</h3>
+<ol>
+<li>What is the output?
+<pre class="code">a = 110
+while a &gt; 100:
+    print(a)
+    a -= 2</pre>
+<details><summary>Show answer</summary><div class="ans"><code>110 108 106 104 102</code> (one per line). When a becomes 100 the condition is False.</div></details></li>
+<li>How many times does the body run? <code>n = 0</code> / <code>while n &gt; 0: n = n - 1</code>
+<details><summary>Show answer</summary><div class="ans">Zero times: the condition is False at the start.</div></details></li>
+<li>What is an infinite loop? Give one example.
+<details><summary>Show answer</summary><div class="ans">A loop whose condition never becomes False, so it never ends (a logical error). Example: <code>x = 5</code> / <code>while x &gt; 0: print(x)</code> (x is never decreased).</div></details></li>
+<li><span class="star">★</span> Rewrite using <code>while</code>: <code>for i in range(10, 0, -3): print(i)</code>
+<details><summary>Show answer</summary><div class="ans"><code>i = 10</code> / <code>while i &gt; 0:</code> / <code>&nbsp;&nbsp;&nbsp;&nbsp;print(i)</code> / <code>&nbsp;&nbsp;&nbsp;&nbsp;i -= 3</code> → prints 10 7 4 1</div></details></li>
+</ol>
+<div class="done-row"><button class="done-btn" type="button" aria-pressed="false">Mark section complete</button><span>Got all 4 right?</span></div>
+</div>
+</section>
+
+<section class="unit" id="jump" data-title="break and continue">
+<h2><span class="num">06</span><code>break</code> and <code>continue</code></h2>
+
+<div class="tablewrap"><table>
+<thead><tr><th>Point</th><th><code>break</code></th><th><code>continue</code></th></tr></thead>
+<tbody>
+<tr><td>Effect</td><td><strong>Terminates</strong> the current loop</td><td><strong>Skips</strong> the rest of the body for the current iteration only</td></tr>
+<tr><td>Control goes to</td><td>The statement immediately after the loop</td><td>The beginning of the loop (next iteration; condition re-checked)</td></tr>
+<tr><td>Loop after it</td><td>Ends for ever</td><td>Carries on</td></tr>
+<tr><td>Typical use</td><td>Stop searching once found (prime check); stop on a sentinel value</td><td>Ignore some values (skip 3, skip negatives)</td></tr>
+</tbody></table></div>
+
+<pre class="code">#Program 6-12: break
+num = 0
+for num in range(10):
+    num = num + 1
+    if num == 8:
+        break
+    print('Num has value ' + str(num))
+print('Encountered break!! Out of loop')</pre>
+<p>Prints <code>Num has value 1</code> … <code>Num has value 7</code>, then <code>Encountered break!! Out of loop</code>.</p>
+
+<pre class="code">#Program 6-15: continue (prints 1 to 6 except 3)
+num = 0
+for num in range(6):
+    num = num + 1
+    if num == 3:
+        continue
+    print('Num has value ' + str(num))
+print('End of loop')</pre>
+<p>Prints values 1, 2, 4, 5, 6, then <code>End of loop</code>.</p>
+<div class="tip">Changing the loop variable inside a <code>for</code> loop (<code>num = num + 1</code>) does <strong>not</strong> change the next value taken from <code>range()</code>. The next iteration simply takes the next item.</div>
+
+<h3><code>while True</code> with <code>break</code> (sentinel loop)</h3>
+<pre class="code">#Program 6-13: sum positive numbers until a negative one is entered
+sum1 = 0
+print("Enter numbers to find their sum, negative number ends the loop:")
+while True:
+    entry = int(input())
+    if (entry &lt; 0):
+        break
+    sum1 += entry
+print("Sum =", sum1)          # inputs 3, 4, 5, -1  -&gt;  Sum = 12</pre>
+
+<h3>Prime check with a flag and <code>break</code></h3>
+<pre class="code">num = int(input("Enter the number to be checked: "))
+flag = 0                          #presume num is a prime number
+if num &gt; 1:
+    for i in range(2, int(num / 2) + 1):
+        if (num % i == 0):
+            flag = 1              #num is not a prime number
+            break                 #no need to check any further
+    if flag == 1:
+        print(num , "is not a prime number")
+    else:
+        print(num , "is a prime number")
+else:
+    print("Entered number is &lt;= 1, execute again!")</pre>
+<div class="mistake"><strong>Book version bug:</strong> NCERT Program 6-14 uses <code>range(2, int(num / 2))</code>. For <code>num = 4</code> this is <code>range(2, 2)</code>, which is empty, so 4 is wrongly reported as prime. Use <code>int(num/2) + 1</code> (as above) so that num/2 itself is tested.</div>
+
+<div class="check">
+<h3>Quick check</h3>
+<ol>
+<li>What is the output?
+<pre class="code">for i in range(1, 10):
+    if i % 4 == 0:
+        break
+    print(i, end=" ")</pre>
+<details><summary>Show answer</summary><div class="ans"><code>1 2 3</code></div></details></li>
+<li>Change <code>break</code> to <code>continue</code> in Q1. Output?
+<details><summary>Show answer</summary><div class="ans"><code>1 2 3 5 6 7 9</code> (4 and 8 skipped).</div></details></li>
+<li>Where does control go after <code>continue</code> in a <code>while</code> loop?
+<details><summary>Show answer</summary><div class="ans">Back to the test condition of the while loop; if still True the next iteration starts, else control leaves the loop.</div></details></li>
+<li><span class="star">★</span> Why can a <code>continue</code> in a <code>while</code> loop cause an infinite loop?
+<details><summary>Show answer</summary><div class="ans">If the update statement (e.g. <code>i += 1</code>) comes after <code>continue</code>, it is skipped, so the control variable never changes and the condition stays True. Put the update before <code>continue</code>.</div></details></li>
+<li><span class="star">★</span> Why is <code>break</code> useful in the prime-number program?
+<details><summary>Show answer</summary><div class="ans">Once one factor is found the number is already known to be non-prime; break stops further pointless checks and saves time.</div></details></li>
+</ol>
+<div class="done-row"><button class="done-btn" type="button" aria-pressed="false">Mark section complete</button><span>Got all 5 right?</span></div>
+</div>
+</section>
+
+<section class="unit" id="nested" data-title="Nested loops">
+<h2><span class="num">07</span>Nested loops</h2>
+
+<p>A <strong>loop inside another loop</strong> is a <strong>nested loop</strong>. Python puts no limit on the levels of nesting, and any loop (for/while) may be nested inside any other. For <strong>every single iteration of the outer loop, the inner loop runs completely</strong>.</p>
+<div class="formula text"><strong>Total inner-body executions</strong> = (outer iterations) × (inner iterations)<small>when the inner range does not depend on the outer variable. Program 6-16: 3 × 2 = 6 inner prints.</small></div>
+<pre class="code">#Program 6-16
+for var1 in range(3):
+    print( "Iteration " + str(var1 + 1) + " of outer loop")
+    for var2 in range(2):    #nested loop
+        print(var2 + 1)
+    print("Out of inner loop")
+print("Out of outer loop")</pre>
+
+<h3>Pattern printing (Program 6-17)</h3>
+<p>Rule of thumb: <strong>outer loop = rows</strong>, <strong>inner loop = items in that row</strong>, <code>print(…, end=" ")</code> inside, and an empty <code>print()</code> after the inner loop to move to the next line.</p>
+<pre class="code">num = int(input("Enter a number to generate its pattern = "))
+for i in range(1,num + 1):
+    for j in range(1,i + 1):
+        print(j, end = " ")
+    print()</pre>
+<pre class="code out">1
+1 2
+1 2 3
+1 2 3 4
+1 2 3 4 5</pre>
+
+<h3>Primes between 2 and 50 (Program 6-18): <code>while</code> nested in <code>for</code></h3>
+<pre class="code">for i in range(2, 50):
+    j = 2
+    while ( j &lt;= (i/2)):
+        if (i % j == 0):     #factor found
+            break            #break out of while loop only
+        j += 1
+    if ( j &gt; i/j) :          #no factor found
+        print ( i, "is a prime number")
+print ("Bye Bye!!")</pre>
+<div class="important"><code>break</code> in an inner loop exits <strong>only the inner loop</strong>; the outer loop carries on with its next iteration.</div>
+
+<h3>Factorial (Program 6-19): <code>for</code> nested in <code>if..else</code></h3>
+<pre class="code">num = int(input("Enter a number: "))
+fact = 1
+if num &lt; 0:
+    print("Sorry, factorial does not exist for negative numbers")
+elif num == 0:
+    print("The factorial of 0 is 1")
+else:
+    for i in range(1, num + 1):
+        fact = fact * i
+    print("factorial of ", num, " is ", fact)     # 5 -&gt; 120</pre>
+
+<div class="check">
+<h3>Quick check</h3>
+<ol>
+<li>How many times is <code>"*"</code> printed? <code>for i in range(4):</code> / <code>&nbsp;&nbsp;for j in range(3): print("*")</code>
+<details><summary>Show answer</summary><div class="ans">4 × 3 = 12 times.</div></details></li>
+<li>What is the output?
+<pre class="code">for x in range(1,4):
+    for y in range(2,5):
+        if x * y &gt; 10:
+            break
+        print (x * y)</pre>
+<details><summary>Show answer</summary><div class="ans"><code>2 3 4 4 6 8 6 9</code> (one per line). For x = 3, y = 4 gives 12 &gt; 10 so the inner loop breaks.</div></details></li>
+<li>Write code for the pattern: <code>*</code> / <code>* *</code> / <code>* * *</code>
+<details><summary>Show answer</summary><div class="ans"><code>for i in range(1, 4):</code> / <code>&nbsp;&nbsp;&nbsp;&nbsp;print("* " * i)</code> — or with a nested loop: inner <code>for j in range(i): print("*", end=" ")</code> then <code>print()</code>.</div></details></li>
+<li><span class="star">★</span> How many times does the inner body run? <code>for i in range(1, 5):</code> / <code>&nbsp;&nbsp;for j in range(i): …</code>
+<details><summary>Show answer</summary><div class="ans">1 + 2 + 3 + 4 = 10 times (inner range depends on i).</div></details></li>
+</ol>
+<div class="done-row"><button class="done-btn" type="button" aria-pressed="false">Mark section complete</button><span>Got all 4 right?</span></div>
+</div>
+</section>
+
+<section class="unit" id="programs" data-title="Must-know programs">
+<h2><span class="num">08</span>Must-know programs (NCERT exercises)</h2>
+<p>These are the programming exercises at the end of the chapter, the ones CBSE most often asks for 3–5 marks. Learn the <em>logic</em>, not just the code.</p>
+
+<h3>Leap year (if..elif..else with and/or)</h3>
+<pre class="code">year = int(input("Enter year: "))
+if (year % 4 == 0 and year % 100 != 0) or (year % 400 == 0):
+    print(year, "is a leap year")
+else:
+    print(year, "is not a leap year")</pre>
+<p>2024 → leap; 1900 → not leap (divisible by 100 but not 400); 2000 → leap.</p>
+
+<h3>Sum of digits (digit-extraction loop)</h3>
+<pre class="code">n = int(input("Enter a number: "))
+s = 0
+while n &gt; 0:
+    digit = n % 10      # last digit
+    s = s + digit
+    n = n // 10         # remove last digit
+print("Sum of digits =", s)     # 4256 -&gt; 17</pre>
+
+<h3>Palindrome number (reverse the digits)</h3>
+<pre class="code">n = int(input("Enter a number: "))
+temp = n
+rev = 0
+while temp &gt; 0:
+    rev = rev * 10 + temp % 10
+    temp = temp // 10
+if rev == n:
+    print(n, "is a palindrome")      # 12321
+else:
+    print(n, "is not a palindrome")  # 123421</pre>
+
+<h3>Minimum and maximum of five numbers</h3>
+<pre class="code">n = float(input("Enter number 1: "))
+mx = mn = n
+for i in range(2, 6):
+    n = float(input("Enter number " + str(i) + ": "))
+    if n &gt; mx:
+        mx = n
+    if n &lt; mn:
+        mn = n
+print("Maximum:", mx, "Minimum:", mn)</pre>
+
+<h3>Multiplication table</h3>
+<pre class="code">n = int(input("Enter a number: "))
+for i in range(1, 11):
+    print(n, "x", i, "=", n * i)</pre>
+
+<h3>Sequence −5, 10, −15, 20, … (alternating signs)</h3>
+<pre class="code">n = int(input("How many terms? "))
+for i in range(1, n + 1):
+    if i % 2 == 1:
+        print(-5 * i, end=" ")
+    else:
+        print(5 * i, end=" ")</pre>
+
+<h3>Sum of series 1 + 1/8 + 1/27 + … + 1/n³</h3>
+<pre class="code">n = int(input("Enter n: "))
+total = 0
+for i in range(1, n + 1):
+    total = total + 1 / i**3
+print("Sum =", total)            # n = 3 -&gt; 1.162037037037037</pre>
+
+<h3>Grade from percentage (if..elif ladder)</h3>
+<pre class="code">per = float(input("Enter percentage: "))
+if per &gt; 90:
+    grade = "A"
+elif per &gt;= 80:
+    grade = "B"
+elif per &gt;= 70:
+    grade = "C"
+elif per &gt;= 60:
+    grade = "D"
+else:
+    grade = "E"
+print("Grade:", grade)</pre>
+<div class="tip">In an elif ladder, test from the <strong>highest</strong> range downwards. Then each later condition only needs a lower limit, because the earlier conditions have already ruled out the higher marks.</div>
+
+<h3>Menu-driven program (case study pattern)</h3>
+<pre class="code">while True:
+    print("1. Enter marks  2. Percentage  3. Exit")
+    choice = int(input("Enter choice: "))
+    if choice == 1:
+        ...
+    elif choice == 2:
+        ...
+    elif choice == 3:
+        break
+    else:
+        print("Invalid choice")</pre>
+
+<div class="check">
+<h3>Quick check</h3>
+<ol>
+<li>What do <code>n % 10</code> and <code>n // 10</code> give for <code>n = 4256</code>?
+<details><summary>Show answer</summary><div class="ans"><code>6</code> (last digit) and <code>425</code> (number without last digit).</div></details></li>
+<li>Why is 1900 not a leap year though it is divisible by 4?
+<details><summary>Show answer</summary><div class="ans">Century years must be divisible by 400 to be leap years. 1900 is divisible by 100 but not by 400.</div></details></li>
+<li><span class="star">★</span> In the palindrome program, why do we copy <code>n</code> into <code>temp</code>?
+<details><summary>Show answer</summary><div class="ans">The loop destroys the number (it becomes 0). The original value is needed at the end to compare with the reverse.</div></details></li>
+<li><span class="star">★</span> Write the loop that counts the digits of a positive integer <code>n</code>.
+<details><summary>Show answer</summary><div class="ans"><code>c = 0</code> / <code>while n &gt; 0:</code> / <code>&nbsp;&nbsp;&nbsp;&nbsp;c += 1</code> / <code>&nbsp;&nbsp;&nbsp;&nbsp;n //= 10</code> / <code>print(c)</code></div></details></li>
+</ol>
+<div class="done-row"><button class="done-btn" type="button" aria-pressed="false">Mark section complete</button><span>Got all 4 right?</span></div>
+</div>
+</section>
+
+<section class="unit" id="exercise" data-title="NCERT output questions">
+<h2><span class="num">09</span>NCERT exercise: find the output (solved)</h2>
+<p>Exercise Q5 of the chapter. Try each yourself first.</p>
+<ol>
+<li><code>a = 110</code> / <code>while a &gt; 100: print(a); a -= 2</code>
+<details><summary>Show answer</summary><div class="ans">110, 108, 106, 104, 102 (one per line).</div></details></li>
+<li><code>for i in range(20,30,2): print(i)</code>
+<details><summary>Show answer</summary><div class="ans">20, 22, 24, 26, 28.</div></details></li>
+<li><code>country = 'INDIA'</code> / <code>for i in country: print(i)</code>
+<details><summary>Show answer</summary><div class="ans">I, N, D, I, A (one letter per line).</div></details></li>
+<li><code>i = 0; sum = 0</code> / <code>while i &lt; 9: if i % 4 == 0: sum = sum + i; i = i + 2</code> / <code>print(sum)</code>
+<details><summary>Show answer</summary><div class="ans"><code>12</code> (0 + 4 + 8; see the trace table in section 05).</div></details></li>
+<li>The nested <code>x * y</code> loop with <code>break</code> when <code>x * y &gt; 10</code>
+<details><summary>Show answer</summary><div class="ans">2, 3, 4, 4, 6, 8, 6, 9.</div></details></li>
+<li>
+<pre class="code">var = 7
+while var &gt; 0:
+    print ('Current variable value: ', var)
+    var = var -1
+    if var == 3:
+        break
+    else:
+        if var == 6:
+            var = var -1
+            continue
+    print ("Good bye!")</pre>
+<details><summary>Show answer</summary><div class="ans"><code>Current variable value:  7</code><br><code>Current variable value:  5</code><br><code>Good bye!</code><br><code>Current variable value:  4</code><br>
+(7 → var 6 → becomes 5, continue skips "Good bye!"; 5 → var 4, prints Good bye!; 4 → var 3 → break.)</div></details></li>
+</ol>
+<div class="done-row"><button class="done-btn" type="button" aria-pressed="false">Mark section complete</button><span>Got all 6 right?</span></div>
+</section>
+
+<section class="unit" id="traps" data-title="Common mistakes">
+<h2><span class="num">✓</span>Common mistakes to avoid</h2>
+<ul class="traps">
+  <li><strong><code>range()</code> excludes the stop value.</strong> <code>range(1, 10)</code> ends at 9. To include n, write <code>range(1, n + 1)</code>.</li>
+  <li><strong><code>range()</code> step can't be 0 and arguments must be integers.</strong> <code>range(1, 5, 0)</code> → ValueError; <code>range(2.0)</code> → TypeError.</li>
+  <li><strong>A negative step needs start &gt; stop.</strong> <code>range(1, 10, -1)</code> is empty.</li>
+  <li><strong>Forgetting the colon</strong> after <code>if</code>, <code>elif</code>, <code>else</code>, <code>for</code>, <code>while</code> → SyntaxError.</li>
+  <li><strong><code>=</code> vs <code>==</code>.</strong> <code>if x = 5:</code> is a SyntaxError; use <code>==</code> for comparison.</li>
+  <li><strong>Writing <code>else if</code></strong> instead of <code>elif</code>.</li>
+  <li><strong>Forgetting the update in a while loop</strong> → infinite loop (logical error, not syntax error).</li>
+  <li><strong>break exits the loop, continue skips one iteration.</strong> In nested loops, break leaves only the innermost loop.</li>
+  <li><strong>A while loop may run zero times;</strong> it checks the condition first.</li>
+  <li><strong>Inconsistent indentation</strong> inside one block → IndentationError.</li>
+  <li><strong><code>input()</code> returns a string.</strong> Convert with <code>int()</code>/<code>float()</code> before comparing numbers, otherwise <code>"9" &gt; "10"</code> is True (string comparison).</li>
+  <li><strong><code>/</code> always gives a float</strong> (<code>84/4 = 21.0</code>); use <code>//</code> for integer quotient in digit programs.</li>
+</ul>
+</section>
+
+</main>
+</div>
+<script>
+(function () {
+  var KEY = "cs11-flow-of-control-done";
+  var sections = Array.prototype.slice.call(document.querySelectorAll("section.unit[data-title]")).filter(function (s) { return s.querySelector(".done-btn"); });
+  var toc = document.getElementById("toc");
+  var done = {};
+  try { done = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { done = {}; }
+  var links = {};
+  document.querySelectorAll("section.unit[data-title]").forEach(function (s, i) {
+    var li = document.createElement("li");
+    var a = document.createElement("a");
+    a.href = "#" + s.id;
+    var t = document.createElement("span"); t.className = "tick"; t.setAttribute("aria-hidden", "true");
+    var label = document.createElement("span"); label.textContent = s.getAttribute("data-title");
+    a.appendChild(t); a.appendChild(label);
+    li.appendChild(a); toc.appendChild(li);
+    links[s.id] = t;
+  });
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} }
+  function render() {
+    var n = 0;
+    sections.forEach(function (s) {
+      var on = !!done[s.id];
+      if (on) n++;
+      s.classList.toggle("done", on);
+      var b = s.querySelector(".done-btn");
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.textContent = on ? "Section complete ✓ (click to undo)" : "Mark section complete";
+      if (links[s.id]) links[s.id].textContent = on ? "✓" : "";
+    });
+    document.getElementById("bar").style.width = (n / sections.length * 100) + "%";
+    document.getElementById("count").textContent = n + " of " + sections.length + " sections complete";
+  }
+  sections.forEach(function (s, i) {
+    s.querySelector(".done-btn").addEventListener("click", function () {
+      done[s.id] = !done[s.id];
+      save(); render();
+      if (done[s.id] && sections[i + 1]) {
+        sections[i + 1].scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      }
+    });
+  });
+  render();
+})();
+</script>
+</body>
+</html>
