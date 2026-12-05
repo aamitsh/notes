@@ -163,6 +163,10 @@ window.CATALOG = {
               "label": "CBSE Set 2"
             },
             {
+              "href": "maths/02-introduction-to-linear-polynomials/Polynomials_Full_Chapter_Test.pdf",
+              "label": "Full Chapter"
+            },
+            {
               "href": "maths/02-introduction-to-linear-polynomials/Polynomials_JEE_Test_Set1.pdf",
               "label": "JEE Set 1"
             },
@@ -171,7 +175,7 @@ window.CATALOG = {
               "label": "JEE Set 2"
             }
           ],
-          "updated": "2026-11-15"
+          "updated": "2026-12-05"
         },
         {
           "num": 3,
@@ -220,6 +224,10 @@ window.CATALOG = {
               "label": "CBSE Set 2"
             },
             {
+              "href": "maths/07-the-mathematics-of-maybe/Probability_Full_Chapter_Test.pdf",
+              "label": "Full Chapter"
+            },
+            {
               "href": "maths/07-the-mathematics-of-maybe/Probability_JEE_Test_Set1.pdf",
               "label": "JEE Set 1"
             },
@@ -228,7 +236,7 @@ window.CATALOG = {
               "label": "JEE Set 2"
             }
           ],
-          "updated": "2026-11-15"
+          "updated": "2026-12-05"
         },
         {
           "num": 8,
@@ -277,6 +285,10 @@ window.CATALOG = {
               "label": "CBSE Set 2"
             },
             {
+              "href": "maths/12-quadrilaterals/Quadrilaterals_Full_Chapter_Test.pdf",
+              "label": "Full Chapter"
+            },
+            {
               "href": "maths/12-quadrilaterals/Quadrilaterals_JEE_Test_Set1.pdf",
               "label": "JEE Set 1"
             },
@@ -285,7 +297,7 @@ window.CATALOG = {
               "label": "JEE Set 2"
             }
           ],
-          "updated": "2026-11-16"
+          "updated": "2026-12-05"
         },
         {
           "num": 13,
@@ -316,11 +328,35 @@ window.CATALOG = {
               "label": "CBSE 30Q"
             },
             {
+              "href": "maths/15-circles/Circles_Full_Chapter_Test.pdf",
+              "label": "Full Chapter"
+            },
+            {
               "href": "maths/15-circles/Circles_JEE_Test_30Q.pdf",
               "label": "JEE 30Q"
             }
           ],
-          "updated": "2026-11-13"
+          "updated": "2026-12-05"
+        },
+        {
+          "num": 16,
+          "title": "Mixed Tests",
+          "notes": [],
+          "tests": [
+            {
+              "href": "maths/16-mixed-tests/Mixed_Test_SetA.pdf",
+              "label": "Set A"
+            },
+            {
+              "href": "maths/16-mixed-tests/Mixed_Test_SetB.pdf",
+              "label": "Set B"
+            },
+            {
+              "href": "maths/16-mixed-tests/Mixed_Test_SetC.pdf",
+              "label": "Set C"
+            }
+          ],
+          "updated": "2026-12-05"
         }
       ]
     },
