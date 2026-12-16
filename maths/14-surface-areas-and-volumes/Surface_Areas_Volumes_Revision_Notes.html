@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Surface Areas and Volumes Revision Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,650&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Layout: sticky left contents rail with progress, single reading column of section cards */
+  --ink: #16202e;
+  --muted: #566274;
+  --paper: #f4f6f8;
+  --card: #ffffff;
+  --line: #d9dfe6;
+  --accent: #1d5fa8;
+  --accent-soft: #e5eef8;
+  --formula: #fff7e6;
+  --formula-line: #e9c46a;
+  --good: #217a4b;
+  --good-soft: #e3f3ea;
+  --display: "Literata", Georgia, "Times New Roman", serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ink: #e6ebf1; --muted: #9aa7b8; --paper: #0f141b; --card: #171e28; --line: #2a3443;
+    --accent: #7db3ee; --accent-soft: #1b2b40; --formula: #2a2414; --formula-line: #8a6d24;
+    --good: #6fd29b; --good-soft: #17301f; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --ink: #e6ebf1; --muted: #9aa7b8; --paper: #0f141b; --card: #171e28; --line: #2a3443;
+  --accent: #7db3ee; --accent-soft: #1b2b40; --formula: #2a2414; --formula-line: #8a6d24;
+  --good: #6fd29b; --good-soft: #17301f; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--paper); color: var(--ink); font: 16px/1.65 var(--body); }
+a { color: var(--accent); }
+.wrap { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 32px; max-width: 1120px; margin: 0 auto; padding: 28px 20px 60px; }
+aside { position: sticky; top: 20px; align-self: start; display: grid; gap: 14px; }
+aside h2 { font: 600 13px/1.3 var(--body); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0; }
+.progress { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: grid; gap: 8px; }
+.bar { height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+.bar span { display: block; height: 100%; width: 0; background: var(--good); transition: width .3s; }
+.progress p { margin: 0; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+nav ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+nav a { display: flex; gap: 8px; align-items: baseline; padding: 6px 8px; border-radius: 6px; text-decoration: none; color: var(--ink); font-size: 14px; line-height: 1.35; }
+nav a:hover, nav a:focus-visible { background: var(--accent-soft); outline: none; }
+nav a .tick { width: 14px; flex: none; color: var(--good); font-weight: 600; }
+main { display: grid; gap: 28px; min-width: 0; }
+header.top h1 { font: 650 clamp(28px, 4vw, 40px)/1.15 var(--display); margin: 0 0 8px; text-wrap: balance; }
+header.top p { margin: 0 0 6px; color: var(--muted); max-width: 68ch; }
+.howto { background: var(--accent-soft); border-radius: 10px; padding: 14px 18px; max-width: 70ch; }
+.howto ul { margin: 6px 0 0; padding-left: 20px; }
+section.unit { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 26px 28px; scroll-margin-top: 16px; }
+section.unit.done { border-color: var(--good); }
+section.unit > h2 { font: 650 24px/1.25 var(--display); margin: 0 0 12px; text-wrap: balance; display: flex; gap: 12px; align-items: baseline; }
+section.unit > h2 .num { font: 500 15px var(--mono); color: var(--accent); }
+h3 { font: 600 17px/1.3 var(--body); margin: 22px 0 8px; }
+p, li { max-width: 72ch; }
+ul, ol { padding-left: 22px; }
+li { margin: 4px 0; }
+.formula { background: var(--formula); border-left: 4px solid var(--formula-line); padding: 10px 16px; margin: 14px 0; font: 500 18px/1.5 var(--mono); border-radius: 0 8px 8px 0; overflow-x: auto; }
+.formula small { display: block; font: 400 13px var(--body); color: var(--muted); }
+.example { border: 1px dashed var(--line); border-radius: 8px; padding: 10px 16px; margin: 14px 0; }
+.example strong:first-child { color: var(--accent); }
+.tablewrap { overflow-x: auto; margin: 12px 0; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th, td { border-bottom: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+th { font-weight: 600; background: var(--accent-soft); }
+figure { margin: 16px 0; }
+figure svg { width: 100%; max-width: 560px; height: auto; display: block; }
+figcaption { font-size: 13px; color: var(--muted); }
+svg .stroke { stroke: var(--ink); }
+svg .fillink { fill: var(--ink); }
+svg .acc { stroke: var(--accent); fill: none; }
+svg .accfill { fill: var(--accent); }
+svg text { fill: var(--ink); font: 13px var(--body); }
+.check { margin-top: 22px; border-top: 2px solid var(--accent); padding-top: 14px; }
+.check h3 { margin-top: 0; color: var(--accent); }
+.check > ol { display: grid; gap: 12px; padding-left: 24px; }
+.check li { max-width: 74ch; }
+.star { color: #c48a12; font-weight: 600; }
+details { margin-top: 6px; }
+summary { cursor: pointer; color: var(--accent); font-size: 14px; font-weight: 500; width: fit-content; }
+summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+details .ans { background: var(--good-soft); border-radius: 8px; padding: 8px 12px; margin-top: 6px; font-size: 15px; }
+.done-row { margin-top: 18px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.done-btn { font: 500 15px var(--body); padding: 9px 16px; border-radius: 8px; border: 1px solid var(--good); background: transparent; color: var(--good); cursor: pointer; }
+.done-btn:hover { background: var(--good-soft); }
+.done-btn:focus-visible { outline: 2px solid var(--good); outline-offset: 2px; }
+.done-btn[aria-pressed="true"] { background: var(--good); color: var(--card); }
+.done-row span { font-size: 14px; color: var(--muted); }
+.traps li { margin: 8px 0; }
+@media (max-width: 860px) {
+  .wrap { grid-template-columns: 1fr; }
+  aside { position: static; }
+  section.unit { padding: 20px 18px; }
+}
+@media (prefers-reduced-motion: reduce) { .bar span { transition: none; } }
+
+sup { font-size: .72em; line-height: 0; }
+.formula sup { font-size: .7em; }
+.figrow { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 10px 24px; margin: 14px 0; align-items: start; }
+.figrow figure { margin: 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<aside>
+  <div class="progress">
+    <h2>Your progress</h2>
+    <div class="bar"><span id="bar"></span></div>
+    <p id="count">0 sections complete</p>
+  </div>
+  <nav aria-label="Sections">
+    <h2>Sections</h2>
+    <ol id="toc"></ol>
+  </nav>
+</aside>
+<main>
+<header class="top">
+  <h1>Surface Areas and Volumes</h1>
+  <p>Class 9 Mathematics, Chapter 14. Revision notes on the right circular cone, the sphere and the hemisphere: surface areas, volumes, scaling, melting and recasting, and combined solids.</p>
+  <div class="howto">
+    <strong>How to use these notes</strong>
+    <ul>
+      <li>Take π = 22/7 unless a question says otherwise, or leave the answer in terms of π when asked.</li>
+      <li>Read a section, then answer its quick-check questions on paper before opening the answers.</li>
+      <li>Questions marked <span class="star">★</span> are at the level of the long-answer and case-based questions in the tests.</li>
+      <li>Press <em>Mark section complete</em> only when you got every question right. Then move on.</li>
+    </ul>
+  </div>
+</header>
+
+<section class="unit" id="formulas" data-title="All the formulas on one page">
+<h2><span class="num">00</span>All the formulas on one page</h2>
+<p>r = radius, h = height, l = slant height. Areas are in square units (cm<sup>2</sup>), volumes in cubic units (cm<sup>3</sup>).</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Solid</th><th>Curved surface area</th><th>Total surface area</th><th>Volume</th></tr></thead>
+<tbody>
+<tr><td>Cylinder</td><td>2πrh</td><td>2πr(r + h)</td><td>πr<sup>2</sup>h</td></tr>
+<tr><td>Right circular cone</td><td>πrl</td><td>πr(l + r)</td><td>⅓πr<sup>2</sup>h</td></tr>
+<tr><td>Sphere</td><td colspan="2">4πr<sup>2</sup> (a sphere has only one surface)</td><td>⁴⁄₃πr<sup>3</sup></td></tr>
+<tr><td>Hemisphere (solid)</td><td>2πr<sup>2</sup></td><td>3πr<sup>2</sup> (curved 2πr<sup>2</sup> + flat circle πr<sup>2</sup>)</td><td>⅔πr<sup>3</sup></td></tr>
+<tr><td>Spherical shell</td><td colspan="2">outer 4πR<sup>2</sup>, inner 4πr<sup>2</sup></td><td>⁴⁄₃π(R<sup>3</sup> − r<sup>3</sup>)</td></tr>
+<tr><td>Hemispherical bowl (thick)</td><td colspan="2">inner 2πr<sup>2</sup>, outer 2πR<sup>2</sup>, rim π(R<sup>2</sup> − r<sup>2</sup>)</td><td>⅔π(R<sup>3</sup> − r<sup>3</sup>)</td></tr>
+</tbody></table></div>
+<div class="formula">l<sup>2</sup> = r<sup>2</sup> + h<sup>2</sup><small>slant height of a cone, by Pythagoras</small></div>
+<h3>Useful values with π = 22/7</h3>
+<ul>
+  <li>r = 7: πr<sup>2</sup> = 154, 2πr = 44, 4πr<sup>2</sup> = 616, ⁴⁄₃πr<sup>3</sup> = 1437⅓</li>
+  <li>r = 14: πr<sup>2</sup> = 616, 4πr<sup>2</sup> = 2464</li>
+  <li>r = 21: πr<sup>2</sup> = 1386, ⅔πr<sup>3</sup> = 19404</li>
+  <li>r = 3.5: πr<sup>2</sup> = 38.5, 4πr<sup>2</sup> = 154</li>
+  <li>Units: 1 m<sup>3</sup> = 1000 L, 1 L = 1000 cm<sup>3</sup>, 1 m = 100 cm, 1 cm = 10 mm</li>
+</ul>
+<div class="check">
+<h3>Quick check</h3>
+<ol>
+<li>Write the TSA of a solid hemisphere and explain where each part comes from.
+<details><summary>Show answer</summary><div class="ans">3πr<sup>2</sup> = curved part 2πr<sup>2</sup> (half of 4πr<sup>2</sup>) + flat circular face πr<sup>2</sup>.</div></details></li>
+<li>How many litres is 19404 cm<sup>3</sup>?
+<details><summary>Show answer</summary><div class="ans">19404 ÷ 1000 = 19.404 L.</div></details></li>
+<li>A cone and a cylinder have the same r and h. Compare their volumes.
+<details><summary>Show answer</summary><div class="ans">⅓πr<sup>2</sup>h : πr<sup>2</sup>h = 1 : 3.</div></details></li>
+</ol>
+<div class="done-row"><button class="done-btn" type="button" aria-pressed="false">Mark section complete</button><span>Got all 3 right?</span></div>
+</div>
+</section>
+
+<section class="unit" id="cone" data-title="The right circular cone">
+<h2><span class="num">01</span>The right circular cone</h2>
+<p>A <strong>right circular cone</strong> is made by turning a right triangle about one of its perpendicular sides. That side becomes the height h, the other perpendicular side becomes the radius r, and the hypotenuse becomes the slant height l.</p>
+<figure>
+<svg viewBox="0 0 440 230" role="img" aria-label="Cone with apex A, base centre O, radius r, height h and slant height l." style="max-width:480px">
+<path d="M70,180 A110,30 0 0 0 290,180" fill="var(--accent-soft)" class="stroke" stroke-width="2"/>
+<path d="M70,180 A110,30 0 0 1 290,180" fill="none" class="stroke" stroke-width="1.5" stroke-dasharray="5 4"/>
+<polygon points="180,30 70,180 290,180" fill="var(--accent-soft)" stroke="none"/>
+<line x1="180" y1="30" x2="70" y2="180" class="stroke" stroke-width="2"/>
+<line x1="180" y1="30" x2="290" y2="180" class="stroke" stroke-width="2"/>
+<line x1="180" y1="30" x2="180" y2="180" class="acc" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="180" y1="180" x2="290" y2="180" class="acc" stroke-width="2"/>
+<polyline points="180,170 190,170 190,180" fill="none" class="stroke" stroke-width="1.2"/>
+<text x="174" y="22">A</text><text x="166" y="196">O</text>
+<text x="186" y="110">h</text><text x="232" y="196">r</text><text x="244" y="100">l</text>
+<text x="320" y="80">l² = r² + h²</text>
+<text x="320" y="110">CSA = πrl</text>
+<text x="320" y="140">V = ⅓πr²h</text>
+</svg>
+<figcaption>Triangle AOB is right-angled at O, so l<sup>2</sup> = r<sup>2</sup> + h<sup>2</sup>.</figcaption>
+</figure>
+<div class="formula">CSA = πrl &nbsp;&nbsp; TSA = πr(l + r) &nbsp;&nbsp; V = ⅓πr<sup>2</sup>h</div>
+<ul>
+  <li><strong>Why πrl?</strong> Cut the curved surface along a slant edge and open it out: you get a sector of a circle of radius l whose arc is the base circumference 2πr. Its area is ½ × l × 2πr = πrl.</li>
+  <li><strong>Why ⅓?</strong> Three cones of the same base and height as a cylinder fill it exactly.</li>
+  <li>A <strong>tent</strong> or a <strong>hollow cone</strong> (ice-cream cone, funnel, clown's cap) has no base: use only the CSA.</li>
+  <li><strong>Volume uses h; surface area uses l.</strong> If you are given one, find the other with Pythagoras first.</li>
+</ul>
+<div class="example"><strong>Worked example.</strong> A cone has height 24 cm and curved surface area 550 cm<sup>2</sup>. Find its volume.<br>
+πrl = 550 with l = √(r<sup>2</sup> + 576). Try the Pythagorean triple 7, 24, 25: (22/7) × 7 × 25 = 550 ✓. So r = 7 cm.<br>
+V = ⅓ × (22/7) × 49 × 24 = 1232 cm<sup>3</sup>.</div>
+<div class="check">
+<h3>Quick check</h3>
+<ol>
+<li>A cone has r = 6 cm and h = 8 cm. Find l, the CSA and the TSA in terms of π.
+<details><summary>Show answer</summary><div class="ans">l = 10 cm. CSA = π × 6 × 10 = 60π cm<sup>2</sup>. TSA = π × 6 × (10 + 6) = 96π cm<sup>2</sup>.</div></details></li>
+<li>Find the volume of a cone of radius 7 cm and height 15 cm.
+<details><summary>Show answer</summary><div class="ans">⅓ × (22/7) × 49 × 15 = 770 cm<sup>3</sup>.</div></details></li>
+<li>The CSA of a cone is 308 cm<sup>2</sup> and its slant height is 14 cm. Find its radius.
+<details><summary>Show answer</summary><div class="ans">(22/7) × r × 14 = 44r = 308, so r = 7 cm.</div></details></li>
+<li>A cone of radius 7 cm has volume 1232 cm<sup>3</sup>. Find its slant height.
+<details><summary>Show answer</summary><div class="ans">⅓ × 154 × h = 1232, so h = 24 cm. l = √(49 + 576) = 25 cm.</div></details></li>
+<li><span class="star">★</span> A right triangle with legs 3 cm and 4 cm is turned about each leg in turn. Find the ratio of the volumes of the two cones.
+<details><summary>Show answer</summary><div class="ans">About the 4 cm leg: r = 3, h = 4, V = 12π. About the 3 cm leg: r = 4, h = 3, V = 16π. Ratio 12π : 16π = 3 : 4.</div></details></li>
+</ol>
+<div class="done-row"><button class="done-btn" type="button" aria-pressed="false">Mark section complete</button><span>Got all 5 right?</span></div>
+</div>
+</section>
+
+<section class="unit" id="sphere" data-title="Sphere and hemisphere">
+<h2><span class="num">02</span>Sphere and hemisphere</h2>
+<div class="figrow">
+<figure>
+<svg viewBox="0 0 260 200" role="img" aria-label="Sphere with centre O and radius r." style="max-width:300px">
+<circle cx="130" cy="100" r="80" fill="var(--accent-soft)" class="stroke" stroke-width="2"/>
+<path d="M50,100 A80,22 0 0 0 210,100" fill="none" class="stroke" stroke-width="1.5"/>
+<path d="M50,100 A80,22 0 0 1 210,100" fill="none" class="stroke" stroke-width="1.2" stroke-dasharray="5 4"/>
+<line x1="130" y1="100" x2="210" y2="100" class="acc" stroke-width="2"/>
+<circle cx="130" cy="100" r="3" class="accfill"/>
+<text x="120" y="96">O</text><text x="166" y="94">r</text>
+</svg>
+<figcaption>Sphere: SA = 4πr<sup>2</sup>, V = ⁴⁄₃πr<sup>3</sup>.</figcaption>
+</figure>
+<figure>
+<svg viewBox="0 0 260 200" role="img" aria-label="Solid hemisphere with a flat circular face on top and a curved surface below." style="max-width:300px">
+<path d="M50,70 A80,80 0 0 0 210,70" fill="var(--accent-soft)" class="stroke" stroke-width="2"/>
+<ellipse cx="130" cy="70" rx="80" ry="22" fill="var(--good-soft)" class="stroke" stroke-width="2"/>
+<line x1="130" y1="70" x2="210" y2="70" class="acc" stroke-width="2"/>
+<circle cx="130" cy="70" r="3" class="accfill"/>
+<text x="120" y="66">O</text><text x="166" y="64">r</text>
+<text x="96" y="130">curved 2πr²</text>
+<text x="88" y="190">flat face πr²</text>
+</svg>
+<figcaption>Solid hemisphere: CSA = 2πr<sup>2</sup>, TSA = 3πr<sup>2</sup>, V = ⅔πr<sup>3</sup>.</figcaption>
+</figure>
+</div>
+<div class="formula">Sphere: SA = 4πr<sup>2</sup> &nbsp;&nbsp; V = ⁴⁄₃πr<sup>3</sup><small>the surface area of a sphere is four times the area of its great circle</small></div>
+<div class="formula">Hemisphere: CSA = 2πr<sup>2</sup> &nbsp;&nbsp; TSA = 3πr<sup>2</sup> &nbsp;&nbsp; V = ⅔πr<sup>3</sup></div>
+<ul>
+  <li><strong>Bowl, dome, tank, inner surface:</strong> these are open, so use the curved surface 2πr<sup>2</sup> only. A <strong>solid</strong> hemisphere (paperweight, toy base) has TSA 3πr<sup>2</sup>.</li>
+  <li><strong>Hollow sphere or shell:</strong> volume of metal = ⁴⁄₃π(R<sup>3</sup> − r<sup>3</sup>), where R = external radius and r = internal radius = R − thickness.</li>
+  <li><strong>Mass = volume × density.</strong> Change grams to kilograms at the end (÷ 1000).</li>
+  <li>When given the <strong>diameter</strong>, halve it first.</li>
+</ul>
+<div class="example"><strong>Worked example.</strong> A hollow spherical shell has external diameter 14 cm and is 1 cm thick. Find the volume of metal.<br>
+R = 7 cm, r = 7 − 1 = 6 cm. V = ⁴⁄₃ × (22/7) × (343 − 216) = ⁴⁄₃ × (22/7) × 127 = 11176/21 ≈ 532.19 cm<sup>3</sup>.</div>
+<div class="check">
+<h3>Quick check</h3>
+<ol>
+<li>Find the surface area and volume of a sphere of radius 7 cm.
+<details><summary>Show answer</summary><div class="ans">SA = 4 × 154 = 616 cm<sup>2</sup>. V = ⁴⁄₃ × (22/7) × 343 = 4312/3 ≈ 1437.33 cm<sup>3</sup>.</div></details></li>
+<li>Find the CSA and TSA of a solid hemisphere of radius 14 cm.
+<details><summary>Show answer</summary><div class="ans">CSA = 2 × 616 = 1232 cm<sup>2</sup>. TSA = 3 × 616 = 1848 cm<sup>2</sup>.</div></details></li>
+<li>The surface area of a sphere is 2464 cm<sup>2</sup>. Find its radius.
+<details><summary>Show answer</summary><div class="ans">4 × (22/7) × r<sup>2</sup> = 2464, so r<sup>2</sup> = 196 and r = 14 cm.</div></details></li>
+<li>A hollow sphere has internal radius 2 cm and external radius 4 cm. Find the volume of metal in terms of π.
+<details><summary>Show answer</summary><div class="ans">⁴⁄₃π(64 − 8) = 224π/3 cm<sup>3</sup>.</div></details></li>
+<li><span class="star">★</span> A hemispherical bowl has inner radius 10.5 cm. How many litres of milk can it hold?
+<details><summary>Show answer</summary><div class="ans">⅔ × (22/7) × 10.5<sup>3</sup> = ⅔ × (22/7) × 1157.625 = 2425.5 cm<sup>3</sup> = 2.4255 L (about 2.43 L).</div></details></li>
+</ol>
+<div class="done-row"><button class="done-btn" type="button" aria-pressed="false">Mark section complete</button><span>Got all 5 right?</span></div>
+</div>
+</section>
+
+<section class="unit" id="scaling" data-title="Ratios, scaling and percentage change">
+<h2><span class="num">03</span>Ratios, scaling and percentage change</h2>
+<p>If every length of a solid is multiplied by k, every <strong>area</strong> is multiplied by k<sup>2</sup> and every <strong>volume</strong> by k<sup>3</sup>.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Radius ratio</th><th>Surface-area ratio</th><th>Volume ratio</th></tr></thead>
+<tbody>
+<tr><td>a : b</td><td>a<sup>2</sup> : b<sup>2</sup></td><td>a<sup>3</sup> : b<sup>3</sup></td></tr>
+<tr><td>1 : 2 (radius doubled)</td><td>1 : 4</td><td>1 : 8</td></tr>
+<tr><td>3 : 4</td><td>9 : 16</td><td>27 : 64</td></tr>
+</tbody></table></div>
+<ul>
+  <li><strong>Going backwards:</strong> from an area ratio, take square roots to get the radius ratio, then cube. 9 : 16 → 3 : 4 → 27 : 64.</li>
+  <li><strong>Percentage change:</strong> radius × 0.75 (25% less) gives area × 0.5625, a 43.75% decrease. Area up 21% means × 1.21 = 1.1<sup>2</sup>, so radius up 10%.</li>
+  <li><strong>Cone with only one dimension changed:</strong> V ∝ r<sup>2</sup>h. Doubling h doubles V; doubling r makes V four times; doubling r and halving h makes V twice.</li>
+</ul>
+<h3>Standard ratios to remember</h3>
+<div class="formula">Cone : Hemisphere : Cylinder = 1 : 2 : 3<small>same base radius r and same height h = r</small></div>
+<div class="formula">Sphere : Cylinder (sphere fits exactly) = 2 : 3 in volume<small>and the sphere's SA 4πr<sup>2</sup> equals the cylinder's CSA 2πr × 2r</small></div>
+<ul>
+  <li>A cone of radius r has the same volume as a hemisphere of radius r when h = 2r, and as a sphere of radius r when h = 4r.</li>
+  <li>A cylinder of radius r has the same volume as a sphere of radius r when h = 4r/3.</li>
+</ul>
+<div class="check">
+<h3>Quick check</h3>
+<ol>
+<li>The radius of a sphere is tripled. What happens to its surface area and volume?
+<details><summary>Show answer</summary><div class="ans">SA becomes 9 times, volume becomes 27 times.</div></details></li>
+<li>The volumes of two spheres are in the ratio 8 : 27. Find the ratio of their surface areas.
+<details><summary>Show answer</summary><div class="ans">Radii 2 : 3, so SA ratio 4 : 9.</div></details></li>
+<li>The radius of a sphere increases by 10%. Find the percentage increase in its surface area and in its volume.
+<details><summary>Show answer</summary><div class="ans">SA × 1.21: up 21%. Volume × 1.331: up 33.1%.</div></details></li>
+<li>The radius of a cone is halved and its height is doubled. What happens to its volume?
+<details><summary>Show answer</summary><div class="ans">V ∝ r<sup>2</sup>h: (½)<sup>2</sup> × 2 = ½. The volume is halved.</div></details></li>
+<li><span class="star">★</span> A cone and a sphere have the same radius r and the same volume. Find the height of the cone.
+<details><summary>Show answer</summary><div class="ans">⅓πr<sup>2</sup>h = ⁴⁄₃πr<sup>3</sup>, so h = 4r.</div></details></li>
+</ol>
+<div class="done-row"><button class="done-btn" type="button" aria-pressed="false">Mark section complete</button><span>Got all 5 right?</span></div>
+</div>
+</section>
+
+<section class="unit" id="recast" data-title="Melting, recasting and flow">
+<h2><span class="num">04</span>Melting, recasting, immersion and flow</h2>
+<p>All of these questions rest on one fact: <strong>volume does not change</strong> when a solid is melted and reshaped, or when water moves from one container to another.</p>
+<div class="formula">Volume of original solid = total volume of new solid(s)</div>
+<div class="tablewrap"><table>
+<thead><tr><th>Type</th><th>Equation to write</th></tr></thead>
+<tbody>
+<tr><td>Recast into one solid</td><td>V(old) = V(new); solve for the unknown radius or height</td></tr>
+<tr><td>Number of small pieces</td><td>n = V(big) ÷ V(one small piece). Sphere into balls of radius r: n = (R/r)<sup>3</sup></td></tr>
+<tr><td>Several solids into one</td><td>Sum of volumes = new volume. Three spheres into one: R<sup>3</sup> = r<sub>1</sub><sup>3</sup> + r<sub>2</sub><sup>3</sup> + r<sub>3</sub><sup>3</sup></td></tr>
+<tr><td>Drawn into a wire</td><td>The wire is a long cylinder: V(sphere) = π(wire radius)<sup>2</sup> × length</td></tr>
+<tr><td>Dropped into water (fully submerged)</td><td>Volume of objects = π R<sup>2</sup> × rise in level (R = radius of the vessel)</td></tr>
+<tr><td>Water through a pipe</td><td>Volume per second = π r<sup>2</sup> × speed. Time = tank volume ÷ volume per second</td></tr>
+</tbody></table></div>
+<ul>
+  <li><strong>Units first.</strong> Change everything to the same unit before you equate: wire diameter in mm, speed in m/s, tank in cm.</li>
+  <li><strong>Cancel π and common factors</strong> before multiplying out. It saves a lot of arithmetic.</li>
+</ul>
+<div class="example"><strong>Worked example.</strong> 150 marbles, each of diameter 1.4 cm, are dropped into a cylindrical vessel of radius 7 cm. Find the rise in water level.<br>
+150 × ⁴⁄₃π(0.7)<sup>3</sup> = π × 7<sup>2</sup> × h. Cancel π: 200 × 0.343 = 49h, so 68.6 = 49h and h = 1.4 cm.</div>
+<div class="check">
+<h3>Quick check</h3>
+<ol>
+<li>A solid sphere of radius 6 cm is melted into cones of radius 3 cm and height 4 cm. How many cones are made?
+<details><summary>Show answer</summary><div class="ans">⁴⁄₃π × 216 = 288π; one cone = ⅓π × 9 × 4 = 12π. 288π ÷ 12π = 24 cones.</div></details></li>
+<li>A sphere of radius 3 cm is recast into a cylinder of radius 2 cm. Find the height of the cylinder.
+<details><summary>Show answer</summary><div class="ans">36π = 4πh, so h = 9 cm.</div></details></li>
+<li>A sphere of radius 6 cm is drawn into a wire of diameter 2 mm. Find the length of the wire in metres.
+<details><summary>Show answer</summary><div class="ans">Wire radius 0.1 cm. 288π = π × 0.01 × L, so L = 28800 cm = 288 m.</div></details></li>
+<li>A sphere of radius 3 cm is dropped into a cylindrical jar of radius 6 cm, partly filled with water. By how much does the water rise?
+<details><summary>Show answer</summary><div class="ans">36π = π × 36 × h, so h = 1 cm.</div></details></li>
+<li><span class="star">★</span> Water flows at 10 m/s through a pipe of internal radius 7 mm into a conical vessel of radius 21 cm and depth 30 cm. How long does it take to fill?
+<details><summary>Show answer</summary><div class="ans">Per second: (22/7) × 0.7<sup>2</sup> × 1000 = 1540 cm<sup>3</sup>. Vessel: ⅓ × (22/7) × 441 × 30 = 13860 cm<sup>3</sup>. Time = 13860 ÷ 1540 = 9 s.</div></details></li>
+</ol>
+<div class="done-row"><button class="done-btn" type="button" aria-pressed="false">Mark section complete</button><span>Got all 5 right?</span></div>
+</div>
+</section>
+
+<section class="unit" id="combined" data-title="Combined solids">
+<h2><span class="num">05</span>Combined solids</h2>
+<p>Toys, tents, capsules and spinning tops are made by joining basic solids. The rule for volume and for surface area is different.</p>
+<figure>
+<svg viewBox="0 0 460 230" role="img" aria-label="Three combined solids: a cone on a hemisphere, a tent made of a cylinder with a cone on top, and a capsule made of a cylinder with a hemisphere at each end." style="max-width:560px">
+<polygon points="80,20 30,110 130,110" fill="var(--accent-soft)" class="stroke" stroke-width="2" stroke-linejoin="round"/>
+<path d="M30,110 A50,50 0 0 0 130,110" fill="var(--good-soft)" class="stroke" stroke-width="2"/>
+<line x1="30" y1="110" x2="130" y2="110" class="stroke" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="80" y="200" text-anchor="middle" font-weight="600">Toy / top</text>
+<text x="80" y="218" text-anchor="middle" font-size="11.5" style="fill:var(--muted)">cone + hemisphere</text>
+<polygon points="230,20 175,80 285,80" fill="var(--accent-soft)" class="stroke" stroke-width="2" stroke-linejoin="round"/>
+<rect x="175" y="80" width="110" height="80" fill="var(--good-soft)" class="stroke" stroke-width="2"/>
+<line x1="175" y1="80" x2="285" y2="80" class="stroke" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="230" y="200" text-anchor="middle" font-weight="600">Tent</text>
+<text x="230" y="218" text-anchor="middle" font-size="11.5" style="fill:var(--muted)">cylinder + cone (no floor)</text>
+<path d="M350,70 A30,30 0 0 0 350,130" fill="var(--accent-soft)" class="stroke" stroke-width="2"/>
+<path d="M420,70 A30,30 0 0 1 420,130" fill="var(--accent-soft)" class="stroke" stroke-width="2"/>
+<rect x="350" y="70" width="70" height="60" fill="var(--good-soft)" stroke="none"/>
+<line x1="350" y1="70" x2="420" y2="70" class="stroke" stroke-width="2"/>
+<line x1="350" y1="130" x2="420" y2="130" class="stroke" stroke-width="2"/>
+<line x1="350" y1="70" x2="350" y2="130" class="stroke" stroke-width="1.2" stroke-dasharray="5 4"/>
+<line x1="420" y1="70" x2="420" y2="130" class="stroke" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="385" y="200" text-anchor="middle" font-weight="600">Capsule</text>
+<text x="385" y="218" text-anchor="middle" font-size="11.5" style="fill:var(--muted)">hemisphere + cylinder + hemisphere</text>
+</svg>
+<figcaption>The dashed lines are joins. They are inside the solid, so they are not part of its surface area.</figcaption>
+</figure>
+<div class="formula">Volume: add the parts (or subtract what is scooped out)<small>Surface area: add only the surfaces you can see or touch from outside</small></div>
+<ul>
+  <li><strong>Cone on hemisphere (same r):</strong> SA = πrl + 2πr<sup>2</sup>. V = ⅓πr<sup>2</sup>h + ⅔πr<sup>3</sup>. If the total height is given, cone height = total − r.</li>
+  <li><strong>Tent (cylinder + cone):</strong> canvas = 2πrH + πrl (no floor, no join). Air inside = πr<sup>2</sup>H + ⅓πr<sup>2</sup>h.</li>
+  <li><strong>Capsule (hemisphere at each end):</strong> cylinder length = total length − 2r. SA = 2πrh + 4πr<sup>2</sup>. V = πr<sup>2</sup>h + ⁴⁄₃πr<sup>3</sup>.</li>
+  <li><strong>Scooped out:</strong> removing a cone or hemisphere from a cylinder <em>reduces the volume</em> but <em>adds</em> the inside curved surface to the surface area (and removes a flat circle).</li>
+  <li><strong>Conical tent for n people:</strong> floor area per person × n = πr<sup>2</sup>; air per person × n = ⅓πr<sup>2</sup>h.</li>
+</ul>
+<div class="example"><strong>Worked example.</strong> A toy is a cone on a hemisphere, both of radius 3.5 cm. The total height is 15.5 cm. Find its total surface area.<br>
+Cone height = 15.5 − 3.5 = 12 cm, so l = √(12.25 + 144) = 12.5 cm.<br>
+SA = πrl + 2πr<sup>2</sup> = (22/7)(3.5)(12.5) + 2(38.5) = 137.5 + 77 = 214.5 cm<sup>2</sup>.</div>
+<div class="check">
+<h3>Quick check</h3>
+<ol>
+<li>A toy is a cone of height 24 cm on a hemisphere, both of radius 7 cm. Find its total surface area.
+<details><summary>Show answer</summary><div class="ans">l = 25 cm. SA = (22/7)(7)(25) + 2(154) = 550 + 308 = 858 cm<sup>2</sup>.</div></details></li>
+<li>Find the volume of the same toy.
+<details><summary>Show answer</summary><div class="ans">⅓ × 154 × 24 + ⅔ × (22/7) × 343 = 1232 + 718.67 ≈ 1950.67 cm<sup>3</sup>.</div></details></li>
+<li>A tent is a cylinder of radius 7 m and height 3 m with a cone of slant height 10 m on top. Find the canvas needed.
+<details><summary>Show answer</summary><div class="ans">2πrH + πrl = 2(22/7)(7)(3) + (22/7)(7)(10) = 132 + 220 = 352 m<sup>2</sup>.</div></details></li>
+<li>A cone of radius 3 cm and height 4 cm is scooped out of a cylinder of the same radius and height. Find the volume and the total surface area of what is left, in terms of π.
+<details><summary>Show answer</summary><div class="ans">V = π(9)(4) − ⅓π(9)(4) = 36π − 12π = 24π cm<sup>3</sup>. SA = cylinder CSA + bottom face + cone CSA = 24π + 9π + 15π = 48π cm<sup>2</sup>.</div></details></li>
+<li><span class="star">★</span> A cube of edge 7 cm has a hemisphere of diameter 7 cm fixed on its top face. Find the surface area of the solid.
+<details><summary>Show answer</summary><div class="ans">6 × 49 − πr<sup>2</sup> + 2πr<sup>2</sup> = 294 + πr<sup>2</sup> = 294 + 38.5 = 332.5 cm<sup>2</sup>.</div></details></li>
+</ol>
+<div class="done-row"><button class="done-btn" type="button" aria-pressed="false">Mark section complete</button><span>Got all 5 right?</span></div>
+</div>
+</section>
+
+<section class="unit" id="traps" data-title="Common mistakes">
+<h2><span class="num">✓</span>Common mistakes to avoid</h2>
+<ul class="traps">
+  <li><strong>Mixing up h and l.</strong> Volume of a cone uses the height h; curved surface area uses the slant height l.</li>
+  <li><strong>Using the diameter as the radius.</strong> Halve it first.</li>
+  <li><strong>Hemisphere TSA is 3πr<sup>2</sup>, not 2πr<sup>2</sup>.</strong> Use 2πr<sup>2</sup> only for an open bowl, dome or tank.</li>
+  <li><strong>Counting the joins.</strong> In a combined solid, the flat circle where two parts meet is not on the surface.</li>
+  <li><strong>Tents have no floor.</strong> Do not add πr<sup>2</sup> for canvas.</li>
+  <li><strong>Squaring instead of cubing.</strong> Areas scale with k<sup>2</sup>, volumes with k<sup>3</sup>.</li>
+  <li><strong>Mixed units.</strong> A wire in mm with a sphere in cm, or a pipe speed in m/s with a tank in cm, must be converted first.</li>
+  <li><strong>Shell volume is ⁴⁄₃π(R<sup>3</sup> − r<sup>3</sup>), not ⁴⁄₃π(R − r)<sup>3</sup>.</strong></li>
+  <li><strong>Number of pieces must be a whole number.</strong> If asked for complete pieces, round down.</li>
+</ul>
+</section>
+</main>
+</div>
+<script>
+(function () {
+  var KEY = "sav-notes-done";
+  var sections = Array.prototype.slice.call(document.querySelectorAll("section.unit[data-title]")).filter(function (s) { return s.querySelector(".done-btn"); });
+  var toc = document.getElementById("toc");
+  var done = {};
+  try { done = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { done = {}; }
+  var links = {};
+  document.querySelectorAll("section.unit[data-title]").forEach(function (s, i) {
+    var li = document.createElement("li");
+    var a = document.createElement("a");
+    a.href = "#" + s.id;
+    var t = document.createElement("span"); t.className = "tick"; t.setAttribute("aria-hidden", "true");
+    var label = document.createElement("span"); label.textContent = s.getAttribute("data-title");
+    a.appendChild(t); a.appendChild(label);
+    li.appendChild(a); toc.appendChild(li);
+    links[s.id] = t;
+  });
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} }
+  function render() {
+    var n = 0;
+    sections.forEach(function (s) {
+      var on = !!done[s.id];
+      if (on) n++;
+      s.classList.toggle("done", on);
+      var b = s.querySelector(".done-btn");
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.textContent = on ? "Section complete ✓ (click to undo)" : "Mark section complete";
+      if (links[s.id]) links[s.id].textContent = on ? "✓" : "";
+    });
+    document.getElementById("bar").style.width = (n / sections.length * 100) + "%";
+    document.getElementById("count").textContent = n + " of " + sections.length + " sections complete";
+  }
+  sections.forEach(function (s, i) {
+    s.querySelector(".done-btn").addEventListener("click", function () {
+      done[s.id] = !done[s.id];
+      save(); render();
+      if (done[s.id] && sections[i + 1]) {
+        sections[i + 1].scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      }
+    });
+  });
+  render();
+})();
+</script>
+</body>
+</html>

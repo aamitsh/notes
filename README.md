@@ -23,7 +23,7 @@ physics/                                    ← subject
   10-sound-waves/
 chemistry/   05-exploring-mixtures-…/  08-journey-inside-the-atom/  09-atomic-foundations-of-matter/
 biology/     11-reproduction-how-life-continues/
-maths/       01-orienting-yourself/ … 14-math-of-space/
+maths/       01-orienting-yourself/ … 14-surface-areas-and-volumes/
 ```
 
 - **To fill a chapter, drop the notes `.html` and/or test `.pdf`s into its folder.** The "Coming soon" card

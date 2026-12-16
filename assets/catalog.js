@@ -308,10 +308,24 @@ window.CATALOG = {
         },
         {
           "num": 14,
-          "title": "Math of Space: Surface Area and Volume",
-          "notes": [],
-          "tests": [],
-          "updated": null
+          "title": "Surface Areas and Volumes",
+          "notes": [
+            {
+              "href": "maths/14-surface-areas-and-volumes/Surface_Areas_Volumes_Revision_Notes.html",
+              "label": "Notes"
+            }
+          ],
+          "tests": [
+            {
+              "href": "maths/14-surface-areas-and-volumes/Cones_Spheres_Test_SetA.pdf",
+              "label": "Cones Spheres Set A"
+            },
+            {
+              "href": "maths/14-surface-areas-and-volumes/Cones_Spheres_Test_SetB.pdf",
+              "label": "Cones Spheres Set B"
+            }
+          ],
+          "updated": "2026-12-16"
         },
         {
           "num": 15,
