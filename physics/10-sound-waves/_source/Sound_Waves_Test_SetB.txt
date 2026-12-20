@@ -1,0 +1,55 @@
+@header CLASS IX – SCIENCE
+@subject Physics
+@chapter Sound Waves: Characteristics and Applications
+@set B
+@instructions All questions are compulsory. ;; The paper has 18 questions in five sections: A (MCQ, 1 mark each), B (2 marks each), C (3 marks each), D (5 marks each) and E (case-based, 4 marks). ;; Internal choice is given in some questions; attempt only one of the alternatives. ;; Show all steps in numerical problems and write units with every answer. ;; Use the values given in the question wherever needed.
+## SECTION A – Multiple Choice Questions (8 × 1 = 8)
+Q 1|When a bansuri (flute) is played, the sound is produced by the vibration of [1]
+O a stretched string|a stretched membrane|the air column inside it|its metal body
+Q 2|In humans, sound is produced by the vibration of the [1]
+O eardrum|vocal cords in the larynx|cochlea|nasal cavity
+Q 3|As a sound wave passes through air, the air particles [1]
+O travel with the wave from the source to the listener|vibrate perpendicular to the direction of propagation|vibrate about their mean positions parallel to the direction of propagation|remain completely at rest
+Q 4|The time period of a sound wave of frequency 250 Hz is [1]
+O 0.4 s|0.04 s|0.004 s|250 s
+Q 5|The loudness of sound is commonly measured in [1]
+O hertz|decibels|metres|seconds
+Q 6|Which of the following will increase the speed of sound in air? [1]
+O Increasing the frequency of the source|Increasing the amplitude of the sound|Increasing the temperature of the air|Decreasing the humidity of the air
+Q 7|**Assertion (A):** When the frequency of a source of sound in air is doubled, the wavelength of the sound becomes half. // **Reason (R):** The speed of sound in air depends on the frequency of the source. [1]
+O Both A and R are true, and R is the correct explanation of A.|Both A and R are true, but R is not the correct explanation of A.|A is true, but R is false.|A is false, but R is true.
+Q 8|Match Column I with Column II and choose the correct option. [1]
+T Column I|Column II
+T P. Infrasonic waves|1. Imaging internal organs
+T Q. Ultrasonography|2. Bats locating prey
+T R. Echolocation|3. Finding the depth of the sea
+T S. SONAR|4. Detecting earthquakes
+O P-4, Q-1, R-2, S-3|P-1, Q-4, R-2, S-3|P-4, Q-1, R-3, S-2|P-2, Q-1, R-4, S-3
+## SECTION B – Very Short Answer Questions (3 × 2 = 6)
+Q 9|Define the frequency and the time period of a sound wave. Write the relation between them. [2]
+OR
+L Define the wavelength of a sound wave and write its SI unit. On a density–distance graph, what do a crest and a trough represent? [2]
+Q 10|A tuning fork completes 800 oscillations in 2 s. Find the frequency and the time period of the sound it produces. [2]
+Q 11|State two differences between the loudness and the intensity of sound. [2]
+## SECTION C – Short Answer Questions (4 × 3 = 12)
+Q 12|Describe an activity using a container covered with a stretched sheet and some grains to show that sound carries energy. What change is seen when the sound is made louder, and why? [3]
+Q 13|Two students stand 680 m apart along a long steel railing. One knocks the railing while the other keeps an ear pressed to it. Calculate the time gap between the sound reaching through the steel and through the air. Will the listener hear two separate sounds? (Speed of sound: steel = 5000 m s⁻¹, air = 340 m s⁻¹; two sounds are heard separately only if they are at least 0.1 s apart) [3]
+OR
+L Using the speeds of sound at 15 °C (steel 5000 m s⁻¹, water 1500 m s⁻¹, air 340 m s⁻¹), find the ratio of the speed of sound (a) in steel to that in water and (b) in water to that in air. In which state of matter does sound travel slowest? [3]
+Q 14|What energy change takes place in (a) a microphone and (b) a speaker? Briefly explain how each works. [3]
+OR
+L Briefly describe how the human ear converts sound into signals for the brain. How do two ears help us find the direction of a sound? [3]
+Q 15|On the density–distance graph of a sound wave in air, the distance between the first crest and the third crest is 8 cm. If the speed of sound is 340 m s⁻¹, find (a) the wavelength, (b) the frequency of the wave. Is this sound audible to humans? [3]
+## SECTION D – Long Answer Questions (2 × 5 = 10)
+Q 16|(a) What are mechanical waves? Name their two types and define each. // (b) Give one example of each type. // (c) Light from the Sun reaches the Earth, but sound cannot travel through space. Explain why. [5]
+OR
+L (a) How are pitch and loudness related to the physical properties of a sound wave? // (b) What is the audible range of human hearing? Define infrasonic and ultrasonic waves and name one animal that can detect each. // (c) A note has a frequency of 300 Hz. What is the frequency of the note one octave higher? [5]
+Q 17|(a) What is an echo? Show that the minimum distance of a reflecting surface for an echo to be heard is 17 m, taking the speed of sound as 340 m s⁻¹. // (b) Why are echoes heard clearly from a hard, smooth wall but not from curtains or rough surfaces? // (c) An experiment needs the echo to return at least 0.3 s after the sound is produced. Find the minimum distance of the reflecting surface (speed of sound = 340 m s⁻¹). [5]
+OR
+L (a) What is echolocation? Explain how bats use it to find prey in the dark. // (b) A car's parking sensor sends out ultrasonic waves that travel at 340 m s⁻¹. How long does a wave take to reach an obstacle 1.7 m away and return? // (c) Give two uses of ultrasonic waves in industry. [5]
+## SECTION E – Case-Based Question (4)
+Q 18|Read the passage and answer the questions that follow.
+P Kabir lives in the hill town of Sundarpur. One evening during a storm he started his stopwatch the moment he saw a lightning flash and stopped it when he heard the thunder. It read 6 s. His teacher later explained that the speed of sound in air depends on temperature: in dry air it is about 331 m s⁻¹ at 0 °C and about 344 m s⁻¹ at 22 °C. Kabir then wondered how much the temperature would change the time taken by thunder to reach him from a fixed distance.
+L (i) Why did Kabir start the stopwatch on seeing the flash rather than at some other moment? [1]
+L (ii) Taking the speed of sound as 340 m s⁻¹, estimate the distance of the lightning strike from Kabir. [1]
+L (iii) Thunder from a strike 3310 m away reaches Kabir. Calculate the time taken at 0 °C and at 22 °C. On which day does the sound arrive sooner, and by roughly how much? [2]

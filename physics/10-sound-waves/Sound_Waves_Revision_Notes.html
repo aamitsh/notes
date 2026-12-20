@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sound Waves Revision Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,650&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #16202e; --muted: #566274; --paper: #f4f6f8; --card: #ffffff; --line: #d9dfe6;
+  --accent: #1d5fa8; --accent-soft: #e5eef8; --formula: #fff7e6; --formula-line: #e9c46a;
+  --good: #217a4b; --good-soft: #e3f3ea;
+  --display: "Literata", Georgia, "Times New Roman", serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ink: #e6ebf1; --muted: #9aa7b8; --paper: #0f141b; --card: #171e28; --line: #2a3443;
+    --accent: #7db3ee; --accent-soft: #1b2b40; --formula: #2a2414; --formula-line: #8a6d24;
+    --good: #6fd29b; --good-soft: #17301f; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --ink: #e6ebf1; --muted: #9aa7b8; --paper: #0f141b; --card: #171e28; --line: #2a3443;
+  --accent: #7db3ee; --accent-soft: #1b2b40; --formula: #2a2414; --formula-line: #8a6d24;
+  --good: #6fd29b; --good-soft: #17301f; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--paper); color: var(--ink); font: 16px/1.65 var(--body); }
+a { color: var(--accent); }
+.wrap { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 32px; max-width: 1120px; margin: 0 auto; padding: 28px 20px 60px; }
+aside { position: sticky; top: 20px; align-self: start; display: grid; gap: 14px; }
+aside h2 { font: 600 13px/1.3 var(--body); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0; }
+.progress { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: grid; gap: 8px; }
+.bar { height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+.bar span { display: block; height: 100%; width: 0; background: var(--good); transition: width .3s; }
+.progress p { margin: 0; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+nav ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+nav a { display: flex; gap: 8px; align-items: baseline; padding: 6px 8px; border-radius: 6px; text-decoration: none; color: var(--ink); font-size: 14px; line-height: 1.35; }
+nav a:hover, nav a:focus-visible { background: var(--accent-soft); outline: none; }
+nav a .tick { width: 14px; flex: none; color: var(--good); font-weight: 600; }
+main { display: grid; gap: 28px; min-width: 0; }
+header.top h1 { font: 650 clamp(28px, 4vw, 40px)/1.15 var(--display); margin: 0 0 8px; text-wrap: balance; }
+header.top p { margin: 0 0 6px; color: var(--muted); max-width: 68ch; }
+.howto { background: var(--accent-soft); border-radius: 10px; padding: 14px 18px; max-width: 70ch; }
+.howto ul { margin: 6px 0 0; padding-left: 20px; }
+section.unit { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 26px 28px; scroll-margin-top: 16px; }
+section.unit.done { border-color: var(--good); }
+section.unit > h2 { font: 650 24px/1.25 var(--display); margin: 0 0 12px; text-wrap: balance; display: flex; gap: 12px; align-items: baseline; }
+section.unit > h2 .num { font: 500 15px var(--mono); color: var(--accent); }
+h3 { font: 600 17px/1.3 var(--body); margin: 22px 0 8px; }
+p, li { max-width: 72ch; }
+ul, ol { padding-left: 22px; }
+li { margin: 4px 0; }
+.formula { background: var(--formula); border-left: 4px solid var(--formula-line); padding: 10px 16px; margin: 14px 0; font: 500 18px/1.5 var(--mono); border-radius: 0 8px 8px 0; overflow-x: auto; }
+.formula small { display: block; font: 400 13px var(--body); color: var(--muted); }
+.formula.text { font: 500 16px/1.6 var(--body); }
+.formula.text strong { font-weight: 600; }
+.example { border: 1px dashed var(--line); border-radius: 8px; padding: 10px 16px; margin: 14px 0; }
+.example strong:first-child { color: var(--accent); }
+.tablewrap { overflow-x: auto; margin: 12px 0; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th, td { border-bottom: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+th { font-weight: 600; background: var(--accent-soft); }
+figure { margin: 16px 0; }
+figure svg { width: 100%; max-width: 560px; height: auto; display: block; }
+figcaption { font-size: 13px; color: var(--muted); }
+svg .stroke { stroke: var(--ink); }
+svg .fillink { fill: var(--ink); }
+svg .acc { stroke: var(--accent); fill: none; }
+svg .accfill { fill: var(--accent); }
+svg text { fill: var(--ink); font: 13px var(--body); }
+.timeline { list-style: none; padding: 0; margin: 14px 0; border-left: 3px solid var(--accent); }
+.timeline li { position: relative; padding: 4px 0 4px 18px; margin: 0; max-width: 72ch; }
+.timeline li::before { content: ""; position: absolute; left: -8px; top: 12px; width: 13px; height: 13px; border-radius: 50%; background: var(--card); border: 3px solid var(--accent); }
+.timeline b { font-family: var(--mono); font-weight: 500; color: var(--accent); margin-right: 6px; }
+.check { margin-top: 22px; border-top: 2px solid var(--accent); padding-top: 14px; }
+.check h3 { margin-top: 0; color: var(--accent); }
+.check > ol { display: grid; gap: 12px; padding-left: 24px; }
+.check li { max-width: 74ch; }
+.star { color: #c48a12; font-weight: 600; }
+details { margin-top: 6px; }
+summary { cursor: pointer; color: var(--accent); font-size: 14px; font-weight: 500; width: fit-content; }
+summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+details .ans { background: var(--good-soft); border-radius: 8px; padding: 8px 12px; margin-top: 6px; font-size: 15px; }
+.done-row { margin-top: 18px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.done-btn { font: 500 15px var(--body); padding: 9px 16px; border-radius: 8px; border: 1px solid var(--good); background: transparent; color: var(--good); cursor: pointer; }
+.done-btn:hover { background: var(--good-soft); }
+.done-btn:focus-visible { outline: 2px solid var(--good); outline-offset: 2px; }
+.done-btn[aria-pressed="true"] { background: var(--good); color: var(--card); }
+.done-row span { font-size: 14px; color: var(--muted); }
+.traps li { margin: 8px 0; }
+sup { font-size: .72em; line-height: 0; }
+.formula sup { font-size: .7em; }
+@media (max-width: 860px) {
+  .wrap { grid-template-columns: 1fr; }
+  aside { position: static; }
+  section.unit { padding: 20px 18px; }
+}
+@media (prefers-reduced-motion: reduce) { .bar span { transition: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<aside>
+  <div class="progress">
+    <h2>Your progress</h2>
+    <div class="bar"><span id="bar"></span></div>
+    <p id="count">0 sections complete</p>
+  </div>
+  <nav aria-label="Sections">
+    <h2>Sections</h2>
+    <ol id="toc"></ol>
+  </nav>
+</aside>
+<main>
+<header class="top">
+  <h1>Sound Waves: Characteristics and Applications</h1>
+  <p>Class 9 Science (Exploration), Chapter 10 — production and propagation of sound, sound waves, wavelength, frequency and speed, pitch and loudness, echo, reverberation, ultrasound and sonar.</p>
+  <div class="howto">
+    <strong>How to use these notes</strong>
+    <ul>
+      <li>Read a section, then answer its quick-check questions on paper before opening the answers.</li>
+      <li>Questions marked <span class="star">★</span> are higher-order (HOTS) questions of the kind set in CBSE case-based and long-answer sections.</li>
+      <li>Press <em>Mark section complete</em> only when you got every question right. Then move on.</li>
+    </ul>
+  </div>
+</header>
+<section class="unit" id="production" data-title="Production of sound">
+<h2><span class="num">01</span>Production of sound</h2>
+<p>Sound is a form of <strong>energy</strong>. It is produced by <strong>vibrating objects</strong>. A <strong>vibration</strong> is the periodic to and fro motion (oscillation) of an object. When the vibration stops, the sound stops. The object that produces the sound is called the <strong>source</strong>.</p>
+<div class="formula text"><strong>Key fact:</strong> Sound is produced by vibrations. No vibration → no sound.</div>
+<h3>What vibrates in different sources</h3>
+<div class="tablewrap"><table>
+<tr><th>Source</th><th>Vibrating part</th></tr>
+<tr><td>Rubber band on a box, sitar, veena</td><td>Stretched string</td></tr>
+<tr><td>Tabla, mridangam, drum</td><td>Stretched membrane</td></tr>
+<tr><td>Bansuri (flute)</td><td>Air column inside the hollow pipe</td></tr>
+<tr><td>Taal, bell (metals are sonorous)</td><td>Metal body when struck</td></tr>
+<tr><td>Humans (and some animals)</td><td><strong>Vocal cords</strong> — stretched muscular flaps in the <strong>larynx</strong> (voice box)</td></tr>
+<tr><td>Grasshoppers, crickets</td><td>Wings or legs rubbed together</td></tr>
+</table></div>
+<p>In humans, the tongue, lips, mouth and nasal cavity shape the sound into speech or music. Most musical instruments have more than one vibrating part.</p>
+<h3>Activity 10.1 — rubber band on a box</h3>
+<ul>
+<li>Plucking the stretched band makes it vibrate and produces sound; once it stops vibrating, the sound stops.</li>
+<li>Changing the tension changes the sound.</li>
+<li>Without the box the sound is fainter — the box also vibrates and makes it louder.</li>
+</ul>
+<h3>Tuning fork (Activity 10.2)</h3>
+<p>A <strong>U-shaped metal bar with a stem</strong>, usually of steel or aluminium. The arms are called <strong>prongs (tines)</strong>. Strike a prong on a <strong>rubber pad</strong> (never a hard surface). Touching a vibrating prong to water makes waves — proof that the prongs vibrate. It is heard in different orientations, so sound spreads in many directions. A tuning fork gives a nearly <strong>single-frequency</strong> sound.</p>
+<div class="check">
+<h3>Quick check</h3>
+<ol>
+<li>What produces sound in a bansuri?
+<details><summary>Show answer</summary><div class="ans">Vibration of the air column inside the hollow pipe.</div></details></li>
+<li>Where are the vocal cords located?
+<details><summary>Show answer</summary><div class="ans">Inside the voice box (larynx) in the throat.</div></details></li>
+<li>Name the parts of a tuning fork.
+<details><summary>Show answer</summary><div class="ans">Two prongs (tines) and a stem.</div></details></li>
+<li>Why is a tuning fork struck on a rubber pad?
+<details><summary>Show answer</summary><div class="ans">To make it vibrate without damaging it — striking a hard surface should be avoided.</div></details></li>
+<li><span class="star">★</span> A vibrating tuning fork is dipped in water and splashes appear. What does this prove?
+<details><summary>Show answer</summary><div class="ans">The prongs are vibrating while the fork produces sound — sound comes from vibrating objects.</div></details></li>
+</ol>
+<div class="done-row"><button class="done-btn" type="button" aria-pressed="false">Mark section complete</button><span>Got all 5 right?</span></div>
+</div>
+</section>
+
+<section class="unit" id="medium" data-title="Sound needs a medium">
+<h2><span class="num">02</span>Propagation: sound needs a medium</h2>
+<p>The material through which sound travels is a <strong>medium</strong>. Sound travels through <strong>solids, liquids and gases</strong>.</p>
+<ul>
+<li><strong>Solid:</strong> ear on a desk — a knock is heard clearly through the wood (Activity 10.3).</li>
+<li><strong>Liquid:</strong> spoons tapped under water are still heard (Activity 10.4).</li>
+<li><strong>Gas:</strong> everyday sound reaches us through air.</li>
+</ul>
+<p>A space with no matter is a <strong>vacuum</strong>. Sound <strong>cannot</strong> travel through a vacuum.</p>
+<h3>Vacuum bell jar experiment</h3>
+<ol class="timeline">
+<li><b>Step 1</b>An electric bell rings inside a bell jar — sound is heard clearly.</li>
+<li><b>Step 2</b>Air is pumped out with a vacuum pump — sound becomes fainter.</li>
+<li><b>Step 3</b>Near vacuum — almost no sound, though the bell is <em>seen</em> ringing.</li>
+<li><b>Step 4</b>Air let back in — sound gradually becomes as loud as before.</li>
+</ol>
+<div class="formula text"><strong>Conclusion:</strong> sound needs a material medium (solid, liquid or gas) to propagate.</div>
+<div class="example"><strong>Example.</strong> Space is nearly a vacuum, so astronauts on a spacewalk cannot directly hear each other or metal clanking. They talk through communication devices in their spacesuits (these use radio waves, which do not need a medium).</div>
+<div class="check">
+<h3>Quick check</h3>
+<ol>
+<li>What is a medium?
+<details><summary>Show answer</summary><div class="ans">The material through which sound propagates.</div></details></li>
+<li>In the bell jar experiment, why can we still see the bell but not hear it?
+<details><summary>Show answer</summary><div class="ans">Light can travel through a vacuum, but sound cannot.</div></details></li>
+<li>Which activity shows sound travels through liquids?
+<details><summary>Show answer</summary><div class="ans">Tapping two metal spoons together under water in a bucket (Activity 10.4).</div></details></li>
+<li><span class="star">★</span> Assertion: A ringing bell in a jar becomes inaudible after most air is pumped out. Reason: Sound requires a medium. Choose the correct option.
+<details><summary>Show answer</summary><div class="ans">Both A and R are true, and R is the correct explanation of A.</div></details></li>
+<li><span class="star">★</span> A film shows a spaceship exploding in space with a loud bang heard at the same moment as the flash. Give two errors.
+<details><summary>Show answer</summary><div class="ans">(1) No sound can travel through the near-vacuum of space, so no bang would be heard. (2) Even in air, sound travels far slower than light, so the bang would come after the flash, not with it.</div></details></li>
+</ol>
+<div class="done-row"><button class="done-btn" type="button" aria-pressed="false">Mark section complete</button><span>Got all 5 right?</span></div>
+</div>
+</section>
+
+<section class="unit" id="waves" data-title="Sound waves">
+<h2><span class="num">03</span>Sound waves: compressions and rarefactions</h2>
+<p><strong>Slinky model (Activity 10.5):</strong> pushing and pulling one end makes regions where turns are <strong>closer together</strong> and regions where they are <strong>spread out</strong>. These regions travel along the slinky, but a marked turn only moves back and forth about its own position.</p>
+<h3>Piston in a tube</h3>
+<ul>
+<li>Piston moves <strong>forward</strong> → pushes air → region of <strong>higher density</strong> than average = <strong>compression (C)</strong>.</li>
+<li>Piston moves <strong>backward</strong> → region of <strong>lower density</strong> than average = <strong>rarefaction (R)</strong>.</li>
+<li>Oscillating piston → alternate C and R travel away from the source, passed on by collisions between particles.</li>
+</ul>
+<div class="formula text"><strong>Sound wave:</strong> a disturbance made of a series of alternating compressions and rarefactions travelling through a medium, without the actual flow of the particles of the medium.</div>
+<p>Particles only vibrate about their <strong>mean positions</strong>. In open air, sound spreads in all directions as <strong>spherical waves</strong> from a point source.</p>
+<h3>Types of waves</h3>
+<div class="tablewrap"><table>
+<tr><th>Term</th><th>Meaning</th><th>Example</th></tr>
+<tr><td><strong>Mechanical wave</strong></td><td>Needs a material medium</td><td>Sound, seismic waves</td></tr>
+<tr><td><strong>Longitudinal wave</strong></td><td>Particles vibrate <strong>parallel</strong> to the direction of propagation</td><td>Sound</td></tr>
+<tr><td><strong>Transverse wave</strong></td><td>Particles vibrate <strong>perpendicular</strong> to the direction of propagation</td><td>Waves on a string; light (not mechanical)</td></tr>
+</table></div>
+<ul>
+<li>Sound is a <strong>longitudinal mechanical wave</strong>.</li>
+<li><strong>Light</strong> is a transverse wave that does <strong>not</strong> need a medium — that is why sunlight reaches Earth.</li>
+<li>Earthquake (seismic) waves can be longitudinal or transverse; the longitudinal ones reach seismographs first.</li>
+<li>Sudden loud sounds (crackers, thunder): air heated rapidly expands suddenly, sending out a density disturbance (a sound pulse). A plane faster than sound makes a <strong>sonic boom</strong>.</li>
+</ul>
+<div class="check">
+<h3>Quick check</h3>
+<ol>
+<li>Define compression and rarefaction.
+<details><summary>Show answer</summary><div class="ans">Compression: region where density of the medium is higher than average. Rarefaction: region where density is lower than average.</div></details></li>
+<li>Why is sound called a longitudinal wave?
+<details><summary>Show answer</summary><div class="ans">The particles of the medium vibrate parallel to the direction in which the wave travels.</div></details></li>
+<li>Why is sound called a mechanical wave?
+<details><summary>Show answer</summary><div class="ans">It needs a material medium to propagate.</div></details></li>
+<li>Give one wave that is transverse but not mechanical.
+<details><summary>Show answer</summary><div class="ans">Light.</div></details></li>
+<li><span class="star">★</span> Assertion: Compressions and rarefactions move through the medium. Reason: Particles of the medium continuously move forward with the wave. Choose the option.
+<details><summary>Show answer</summary><div class="ans">A is true, but R is false — particles only vibrate about their mean positions.</div></details></li>
+<li><span class="star">★</span> In the slinky activity, what does the marked turn show?
+<details><summary>Show answer</summary><div class="ans">It only oscillates about its position, parallel to the disturbance — the medium does not travel with the wave, only the disturbance does.</div></details></li>
+</ol>
+<div class="done-row"><button class="done-btn" type="button" aria-pressed="false">Mark section complete</button><span>Got all 6 right?</span></div>
+</div>
+</section>
+
+<section class="unit" id="energy" data-title="Energy and graphs">
+<h2><span class="num">04</span>Energy of sound and its graph</h2>
+<p><strong>Activity 10.6:</strong> grains on a tightly stretched sheet over a container jump when a loud sound is made nearby, without touching it. Sound reaches the sheet, makes it vibrate, and the grains move. So sound carries <strong>energy</strong>. Louder sound → grains jump higher.</p>
+<div class="formula text"><strong>Remember:</strong> in a sound wave it is <strong>energy</strong> that is transferred, not the particles of the medium.</div>
+<h3>Microphone and speaker</h3>
+<div class="tablewrap"><table>
+<tr><th>Device</th><th>Energy change</th><th>How</th></tr>
+<tr><td>Microphone</td><td>Sound → electrical</td><td>Sound waves vibrate a thin <strong>diaphragm</strong>; vibrations become an electrical signal</td></tr>
+<tr><td>Speaker</td><td>Electrical → sound</td><td>Electrical signal vibrates a cone/diaphragm, which produces sound</td></tr>
+</table></div>
+<h3>Density–distance graph</h3>
+<p>At an instant, density varies periodically with distance. Distance on the x-axis, density on the y-axis; average density is a dashed horizontal line.</p>
+<figure>
+<svg viewBox="0 0 560 170" role="img" aria-label="Density against distance: crests at compressions, troughs at rarefactions">
+<line x1="40" y1="85" x2="540" y2="85" class="stroke" stroke-dasharray="5 4" stroke-width="1"/>
+<line x1="40" y1="15" x2="40" y2="150" class="stroke" stroke-width="1.5"/>
+<line x1="40" y1="150" x2="545" y2="150" class="stroke" stroke-width="1.5"/>
+<path class="acc" stroke-width="2.5" d="M40 85 Q 77 -5 115 85 T 190 85 T 265 85 T 340 85 T 415 85 T 490 85"/>
+<text x="345" y="30">Crest (C)</text>
+<text x="420" y="145">Trough (R)</text>
+<text x="497" y="78">average</text>
+<text x="500" y="166">Distance</text>
+<text x="2" y="12">Density</text>
+<line x1="77" y1="30" x2="227" y2="30" class="stroke" stroke-width="1"/>
+<text x="148" y="24">λ</text>
+</svg>
+<figcaption>Crests = compressions (maximum density); troughs = rarefactions (minimum density).</figcaption>
+</figure>
+<div class="check">
+<h3>Quick check</h3>
+<ol>
+<li>What does a microphone convert sound into?
+<details><summary>Show answer</summary><div class="ans">Electrical energy (an electrical signal).</div></details></li>
+<li>On a density–distance graph, what does a crest represent?
+<details><summary>Show answer</summary><div class="ans">A compression — the point of maximum density.</div></details></li>
+<li>What do the grains on the sheet show in Activity 10.6?
+<details><summary>Show answer</summary><div class="ans">Sound carries energy that can make objects vibrate.</div></details></li>
+<li><span class="star">★</span> When sound travels from a tuning fork to your ear, what actually reaches your ear — air from near the fork, or energy?
+<details><summary>Show answer</summary><div class="ans">The energy carried by the sound wave. The air particles near the fork only vibrate about their own positions.</div></details></li>
+</ol>
+<div class="done-row"><button class="done-btn" type="button" aria-pressed="false">Mark section complete</button><span>Got all 4 right?</span></div>
+</div>
+</section>
+
+<section class="unit" id="characteristics" data-title="Wavelength, frequency, speed">
+<h2><span class="num">05</span>Characteristics of a sound wave</h2>
+<div class="tablewrap"><table>
+<tr><th>Quantity</th><th>Definition</th><th>Symbol · SI unit</th></tr>
+<tr><td>Wavelength</td><td>Distance between two consecutive crests (or troughs)</td><td>λ · metre (m)</td></tr>
+<tr><td>Frequency</td><td>Number of density oscillations at a fixed point per unit time</td><td>ν · hertz (Hz) = s<sup>−1</sup></td></tr>
+<tr><td>Time period</td><td>Time for one complete density oscillation at a fixed point</td><td>T · second (s)</td></tr>
+<tr><td>Amplitude</td><td>Maximum change in density in a compression (or rarefaction) compared with average density</td><td>—</td></tr>
+<tr><td>Intensity</td><td>Sound energy passing per unit time through a unit area perpendicular to propagation</td><td>—</td></tr>
+<tr><td>Speed</td><td>Distance a point on the wave (e.g. a crest) travels per unit time</td><td>v · m s<sup>−1</sup></td></tr>
+</table></div>
+<p>One complete oscillation = density changes from maximum → minimum → maximum at a fixed point.</p>
+<div class="formula">T × ν = 1 &nbsp;⇒&nbsp; ν = 1/T<small>shorter time period ↔ higher frequency</small></div>
+<div class="formula">v = λ / T = λ × ν<small>speed = wavelength × frequency</small></div>
+<ul>
+<li><strong>Larger amplitude → more energy.</strong> Intensity <strong>decreases with distance</strong> because the same energy spreads over a larger area.</li>
+<li>Speed depends on the <strong>medium</strong>: solids &gt; liquids &gt; gases. About 4–5 times faster in water and 15–20 times faster in solids than in air.</li>
+<li>Speed in air <strong>increases</strong> with temperature and humidity: about <strong>331 m s<sup>−1</sup> at 0 °C</strong> and <strong>344 m s<sup>−1</sup> at 22 °C</strong> (dry air).</li>
+<li>In air, speed does <strong>not</strong> depend on frequency. Change the frequency → the wavelength changes, the speed stays the same.</li>
+</ul>
+<div class="tablewrap"><table>
+<tr><th>Medium (15 °C)</th><th>Approx. speed</th></tr>
+<tr><td>Steel (solid)</td><td>5000 m s<sup>−1</sup></td></tr>
+<tr><td>Water (liquid)</td><td>1500 m s<sup>−1</sup></td></tr>
+<tr><td>Air (gas)</td><td>340 m s<sup>−1</sup></td></tr>
+</table></div>
+<div class="example"><strong>Example.</strong> 10 oscillations in 2 s → ν = 10 ÷ 2 = 5 Hz; T = 2 ÷ 10 = 0.2 s.</div>
+<div class="example"><strong>Example.</strong> Hearing limits in air (v = 344 m s<sup>−1</sup>): λ = 344 ÷ 20 = 17.2 m at 20 Hz; λ = 344 ÷ 20000 = 0.0172 m = 1.72 cm at 20 kHz.</div>
+<div class="example"><strong>Example.</strong> Thunder heard 5 s after lightning (v = 340 m s<sup>−1</sup>): distance = 340 × 5 = 1700 m ≈ 1.7 km. Light arrives almost instantly.</div>
+<div class="example"><strong>Example.</strong> In steel (v = 5000 m s<sup>−1</sup>) a graph shows λ = 50 m → ν = 5000 ÷ 50 = 100 Hz; T = 1/100 = 0.01 s.</div>
+<div class="check">
+<h3>Quick check</h3>
+<ol>
+<li>Write the SI unit of frequency.
+<details><summary>Show answer</summary><div class="ans">Hertz (Hz), equal to s<sup>−1</sup>.</div></details></li>
+<li>A piston oscillates at 20 Hz. How many oscillations per minute?
+<details><summary>Show answer</summary><div class="ans">20 × 60 = 1200 oscillations.</div></details></li>
+<li>A wave has λ = 3.44 m and v = 344 m s<sup>−1</sup>. Find its time period.
+<details><summary>Show answer</summary><div class="ans">ν = 344 ÷ 3.44 = 100 Hz, so T = 1/100 = 0.01 s.</div></details></li>
+<li>Why does intensity decrease as you move away from a source?
+<details><summary>Show answer</summary><div class="ans">The same energy spreads over a larger and larger area, so less energy passes through each unit area.</div></details></li>
+<li>Find the ratio of speed in water to speed in air (Table above).
+<details><summary>Show answer</summary><div class="ans">1500 ÷ 340 ≈ 4.4.</div></details></li>
+<li><span class="star">★</span> Two friends stand 340 m apart along a steel fence. One knocks it. Find the time gap between sound through steel and through air. Can the listener hear two sounds?
+<details><summary>Show answer</summary><div class="ans">Air: 340 ÷ 340 = 1 s. Steel: 340 ÷ 5000 = 0.068 s. Gap = 0.932 s. Yes — it is more than 0.1 s, so two separate sounds are heard.</div></details></li>
+<li><span class="star">★</span> If the frequency of a sound in air is doubled, what happens to its speed and wavelength?
+<details><summary>Show answer</summary><div class="ans">Speed stays the same; wavelength becomes half (since v = λν).</div></details></li>
+</ol>
+<div class="done-row"><button class="done-btn" type="button" aria-pressed="false">Mark section complete</button><span>Got all 7 right?</span></div>
+</div>
+</section>
+
+<section class="unit" id="perception" data-title="Pitch, loudness, timbre">
+<h2><span class="num">06</span>Human perception of sound</h2>
+<p>Physical properties can be measured; how we <em>experience</em> sound is subjective.</p>
+<div class="tablewrap"><table>
+<tr><th>Perception</th><th>Linked to</th><th>Notes</th></tr>
+<tr><td><strong>Pitch</strong></td><td>Frequency</td><td>High pitch = shrill (whistle, siren), higher frequency. Low pitch = deep (thunder, aircraft rumble).</td></tr>
+<tr><td><strong>Loudness</strong></td><td>Amplitude</td><td>Larger amplitude → louder. Falls with distance. Measured commonly in <strong>decibels (dB)</strong>.</td></tr>
+<tr><td><strong>Timbre</strong></td><td>Pattern and intensity of overtones</td><td>Lets us tell a flute, ektara and tabla apart even on the same note at the same loudness.</td></tr>
+</table></div>
+<h3>Audible range</h3>
+<div class="formula">20 Hz to 20 000 Hz (20 kHz)<small>varies from person to person and decreases with age</small></div>
+<ul>
+<li><strong>Infrasonic</strong>: below 20 Hz — elephants detect it.</li>
+<li><strong>Ultrasonic</strong>: above 20 kHz — dogs, cats, bats, dolphins detect it.</li>
+<li><strong>Intensity</strong> is measurable; <strong>loudness</strong> depends on the listener's hearing.</li>
+<li>Rustling leaves: a few dB; conversation: about 60 dB; firecrackers: over 100 dB. <strong>Noise</strong> = unwanted or harmful sound; long exposure can cause hearing loss (tested by audiograms). Hearing aid = microphone + amplifier + speaker.</li>
+</ul>
+<h3>Tone, note, octave</h3>
+<ul>
+<li><strong>Tone</strong>: a sound of a single frequency (tuning fork, oral whistling).</li>
+<li><strong>Musical note</strong>: lowest frequency (<strong>fundamental</strong>) + higher frequencies (<strong>overtones</strong>) — e.g. tanpura, singing.</li>
+<li><strong>Octave</strong>: interval between two notes where one has <strong>double</strong> the frequency of the other (200 Hz and 400 Hz).</li>
+<li>Sa has the lowest frequency; frequency rises through Re, Ga, Ma, Pa, Dha, Ni.</li>
+<li>Boys' voices deepen in adolescence: vocal cords lengthen and thicken and vibrate less frequently.</li>
+<li>The ear: eardrum vibrates → tiny bones amplify → <strong>cochlea</strong> converts to electrical signals → brain. Two ears help locate a sound's direction.</li>
+<li>Sir C. V. Raman studied the acoustics of the tabla and mridangam; the black <strong>syaahi</strong> patch changes how the membrane vibrates.</li>
+</ul>
+<div class="check">
+<h3>Quick check</h3>
+<ol>
+<li>Which physical quantity decides pitch?
+<details><summary>Show answer</summary><div class="ans">Frequency.</div></details></li>
+<li>Name an animal that can hear infrasound.
+<details><summary>Show answer</summary><div class="ans">Elephant.</div></details></li>
+<li>What is the difference between a tone and a note?
+<details><summary>Show answer</summary><div class="ans">A tone has a single frequency; a note is a fundamental frequency plus overtones.</div></details></li>
+<li>A note is at 250 Hz. What frequency is one octave higher?
+<details><summary>Show answer</summary><div class="ans">500 Hz (double).</div></details></li>
+<li>Name the three parts of a hearing aid.
+<details><summary>Show answer</summary><div class="ans">Microphone, amplifier and speaker.</div></details></li>
+<li><span class="star">★</span> A sitar and a flute play the same note equally loudly but sound different. Why?
+<details><summary>Show answer</summary><div class="ans">They have different timbre — their shape, material and construction give different patterns and intensities of overtones.</div></details></li>
+</ol>
+<div class="done-row"><button class="done-btn" type="button" aria-pressed="false">Mark section complete</button><span>Got all 6 right?</span></div>
+</div>
+</section>
+
+<section class="unit" id="reflection" data-title="Echo and reverberation">
+<h2><span class="num">07</span>Reflection of sound: echo and reverberation</h2>
+<p>Sound bounces off obstacles — <strong>reflection of sound</strong>. It follows the same laws as light: angle of incidence = angle of reflection, and the incident direction, reflected direction and normal lie in the same plane.</p>
+<h3>Echo</h3>
+<p>The reflected sound heard again after a while, e.g. near a cliff or in a long corridor. Two sounds are heard separately only if they reach us at least <strong>0.1 s</strong> apart.</p>
+<div class="formula">Minimum echo distance = (v × 0.1 s) ÷ 2 = (340 × 0.1) ÷ 2 = 17 m<small>sound goes to the wall AND back, so divide by 2</small></div>
+<div class="formula">Distance to reflector d = v × t ÷ 2</div>
+<ul>
+<li>Echoes are strongest from <strong>hard, smooth</strong> surfaces. Soft surfaces (curtains) <strong>absorb</strong>; rough surfaces <strong>scatter</strong>.</li>
+<li>No echo in a small room: reflections arrive too quickly to be separated.</li>
+</ul>
+<div class="example"><strong>Example.</strong> Clap in a corridor, echo after 0.5 s (v = 340 m s<sup>−1</sup>): d = 340 × 0.5 ÷ 2 = 85 m.</div>
+<h3>Reverberation</h3>
+<p>Multiple reflections in a large hall make sound <strong>persist</strong> after the source stops. This happens when reflections arrive with a time difference less than <strong>0.05 s</strong>. Too much makes speech garbled; it is reduced with sound-absorbing panels, upholstered chairs, curtains and other soft, porous surfaces. Auditoriums are designed for a <em>desirable</em> amount. The Whispering Gallery of Gol Gumbaz (Bijapur) lets a whisper be heard many times across the dome.</p>
+<div class="check">
+<h3>Quick check</h3>
+<ol>
+<li>What is the minimum time gap needed to hear an echo?
+<details><summary>Show answer</summary><div class="ans">0.1 s.</div></details></li>
+<li>Why don't we hear echoes from a curtain?
+<details><summary>Show answer</summary><div class="ans">Soft surfaces like curtains absorb sound instead of reflecting it.</div></details></li>
+<li>Name two ways to reduce reverberation in a hall.
+<details><summary>Show answer</summary><div class="ans">Any two: sound-absorbing panels, upholstered chairs, curtains, other soft porous surfaces.</div></details></li>
+<li><span class="star">★</span> An experiment needs echoes at least 0.2 s after the sound. Speed 343 m s<sup>−1</sup>. Minimum distance of the reflector?
+<details><summary>Show answer</summary><div class="ans">d = 343 × 0.2 ÷ 2 = 34.3 m.</div></details></li>
+<li><span class="star">★</span> Why is the minimum echo distance 17 m and not 34 m (at 340 m s<sup>−1</sup>)?
+<details><summary>Show answer</summary><div class="ans">In 0.1 s sound covers 34 m in total — that is the trip to the wall and back, so the wall must be half of that, 17 m, away.</div></details></li>
+</ol>
+<div class="done-row"><button class="done-btn" type="button" aria-pressed="false">Mark section complete</button><span>Got all 5 right?</span></div>
+</div>
+</section>
+
+<section class="unit" id="ultrasound" data-title="Ultrasound, infrasound, sonar">
+<h2><span class="num">08</span>Ultrasonic and infrasonic waves, echolocation, sonar</h2>
+<div class="tablewrap"><table>
+<tr><th>Infrasonic (&lt; 20 Hz)</th><th>Ultrasonic (&gt; 20 kHz)</th></tr>
+<tr><td>
+<ul>
+<li>Detecting earthquakes and volcanic eruptions</li>
+<li>Detecting severe storms (they travel long distances through air and the Earth)</li>
+</ul></td><td>
+<ul>
+<li>Imaging internal organs without surgery — <strong>ultrasonography</strong></li>
+<li>Breaking kidney stones into small pieces</li>
+<li>Ultrasonic welding; cleaning delicate machine parts</li>
+<li>Detecting defects inside metal blocks</li>
+<li>Locating objects by reflection (sonar, echolocation)</li>
+</ul></td></tr>
+</table></div>
+<h3>Echolocation</h3>
+<p>Locating objects using reflected sound waves. Most <strong>bats</strong> send out short bursts of ultrasound and sense the echoes from obstacles and prey. Dolphins, whales and some birds also use it. A car's <strong>parking sensor</strong> (about 40 kHz) works the same way.</p>
+<h3>SONAR (Sound Navigation And Ranging)</h3>
+<p>Ultrasonic waves are sent into water from a ship; the reflected waves are analysed to find the <strong>distance, direction and speed</strong> of underwater objects (submarines, shipwrecks) or the ocean's depth. Sound travels much farther than light in water.</p>
+<div class="formula">depth d = v × t ÷ 2<small>t = time for the signal to go down and come back</small></div>
+<div class="example"><strong>Example.</strong> Signal returns after 0.90 s, v = 1530 m s<sup>−1</sup>: one-way time 0.45 s → d = 1530 × 0.45 = 688.5 m.</div>
+<p><strong>Audio surveillance:</strong> sensitive sensors detect the low-frequency hum of drones and aircraft engines for security.</p>
+<div class="check">
+<h3>Quick check</h3>
+<ol>
+<li>What does SONAR stand for?
+<details><summary>Show answer</summary><div class="ans">Sound Navigation And Ranging.</div></details></li>
+<li>Give two medical uses of ultrasound.
+<details><summary>Show answer</summary><div class="ans">Ultrasonography (imaging internal organs) and breaking kidney stones.</div></details></li>
+<li>Give one use of infrasonic waves.
+<details><summary>Show answer</summary><div class="ans">Detecting earthquakes, volcanic eruptions or severe storms.</div></details></li>
+<li>A sonar signal takes 4 s to return; v = 1500 m s<sup>−1</sup>. Find the depth.
+<details><summary>Show answer</summary><div class="ans">d = 1500 × 4 ÷ 2 = 3000 m.</div></details></li>
+<li><span class="star">★</span> A parking sensor beeps when the obstacle is 1.2 m away (v = 345 m s<sup>−1</sup>). Find the time for the wave to go and return.
+<details><summary>Show answer</summary><div class="ans">Total path = 2.4 m; t = 2.4 ÷ 345 ≈ 0.007 s (about 7 ms).</div></details></li>
+<li><span class="star">★</span> A wreck is found by an echo after 5 s (v = 1525 m s<sup>−1</sup>). How deep is it?
+<details><summary>Show answer</summary><div class="ans">d = 1525 × 5 ÷ 2 = 3812.5 m ≈ 3.8 km.</div></details></li>
+</ol>
+<div class="done-row"><button class="done-btn" type="button" aria-pressed="false">Mark section complete</button><span>Got all 6 right?</span></div>
+</div>
+</section>
+
+<section class="unit" id="traps" data-title="Common mistakes">
+<h2><span class="num">✓</span>Common mistakes to avoid</h2>
+<ul class="traps">
+<li><strong>Particles do not travel with the wave.</strong> Only the disturbance (and energy) travels; particles vibrate about mean positions.</li>
+<li><strong>Sound is longitudinal, not transverse.</strong> Particles move parallel to the direction of propagation.</li>
+<li><strong>Divide by 2 in echo and sonar problems.</strong> The measured time is for the trip there <em>and</em> back.</li>
+<li><strong>Convert units first.</strong> kHz → Hz (×1000), cm → m (÷100) before using v = λν.</li>
+<li><strong>Speed does not change with frequency in air.</strong> A higher frequency means a shorter wavelength, same speed.</li>
+<li><strong>Pitch ↔ frequency, loudness ↔ amplitude.</strong> Do not swap them; timbre is about overtones.</li>
+<li><strong>Infra = below 20 Hz, ultra = above 20 kHz.</strong> Elephants hear infrasound; bats, dogs, dolphins hear ultrasound.</li>
+<li><strong>Wavelength is crest to the next crest.</strong> Crest to the next trough is only half a wavelength.</li>
+<li><strong>Echo needs ≥ 0.1 s; reverberation is reflections &lt; 0.05 s apart.</strong> Don't mix the two numbers.</li>
+<li><strong>Intensity is measurable; loudness is perceived.</strong> They are not exactly the same thing.</li>
+</ul>
+</section>
+
+</main>
+</div>
+<script>
+(function () {
+  var KEY = "sci9-soundwaves-done";
+  var sections = Array.prototype.slice.call(document.querySelectorAll("section.unit[data-title]")).filter(function (s) { return s.querySelector(".done-btn"); });
+  var toc = document.getElementById("toc");
+  var done = {};
+  try { done = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { done = {}; }
+  var links = {};
+  document.querySelectorAll("section.unit[data-title]").forEach(function (s) {
+    var li = document.createElement("li");
+    var a = document.createElement("a");
+    a.href = "#" + s.id;
+    var t = document.createElement("span"); t.className = "tick"; t.setAttribute("aria-hidden", "true");
+    var label = document.createElement("span"); label.textContent = s.getAttribute("data-title");
+    a.appendChild(t); a.appendChild(label);
+    li.appendChild(a); toc.appendChild(li);
+    links[s.id] = t;
+  });
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} }
+  function render() {
+    var n = 0;
+    sections.forEach(function (s) {
+      var on = !!done[s.id];
+      if (on) n++;
+      s.classList.toggle("done", on);
+      var b = s.querySelector(".done-btn");
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.textContent = on ? "Section complete ✓ (click to undo)" : "Mark section complete";
+      if (links[s.id]) links[s.id].textContent = on ? "✓" : "";
+    });
+    document.getElementById("bar").style.width = (n / sections.length * 100) + "%";
+    document.getElementById("count").textContent = n + " of " + sections.length + " sections complete";
+  }
+  sections.forEach(function (s, i) {
+    s.querySelector(".done-btn").addEventListener("click", function () {
+      done[s.id] = !done[s.id];
+      save(); render();
+      if (done[s.id] && sections[i + 1]) {
+        sections[i + 1].scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      }
+    });
+  });
+  render();
+})();
+</script>
+</body>
+</html>

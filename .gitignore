@@ -1,2 +1,5 @@
 .history/
 .DS_Store
+_keys/
+.claude/settings.local.json
+**/_source/chapter.pdf

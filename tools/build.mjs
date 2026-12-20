@@ -96,7 +96,7 @@ function buildChapter(subjectDir, name, files) {
 
 const subjects = [];
 for (const entry of fs.readdirSync(ROOT, { withFileTypes: true })) {
-  if (!entry.isDirectory() || SKIP_DIRS.has(entry.name) || entry.name.startsWith(".")) continue;
+  if (!entry.isDirectory() || SKIP_DIRS.has(entry.name) || entry.name.startsWith(".") || entry.name.startsWith("_")) continue;
   const dir = path.join(ROOT, entry.name);
   const chapters = [];
 

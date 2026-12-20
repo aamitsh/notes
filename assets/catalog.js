@@ -56,9 +56,23 @@ window.CATALOG = {
         {
           "num": 10,
           "title": "Sound Waves: Characteristics and Applications",
-          "notes": [],
-          "tests": [],
-          "updated": null
+          "notes": [
+            {
+              "href": "physics/10-sound-waves/Sound_Waves_Revision_Notes.html",
+              "label": "Notes"
+            }
+          ],
+          "tests": [
+            {
+              "href": "physics/10-sound-waves/Sound_Waves_Test_SetA.pdf",
+              "label": "Set A"
+            },
+            {
+              "href": "physics/10-sound-waves/Sound_Waves_Test_SetB.pdf",
+              "label": "Set B"
+            }
+          ],
+          "updated": "2026-12-20"
         }
       ]
     },

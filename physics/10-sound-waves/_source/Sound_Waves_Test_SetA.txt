@@ -1,0 +1,53 @@
+@header CLASS IX – SCIENCE
+@subject Physics
+@chapter Sound Waves: Characteristics and Applications
+@set A
+@instructions All questions are compulsory. ;; The paper has 18 questions in five sections: A (MCQ, 1 mark each), B (2 marks each), C (3 marks each), D (5 marks each) and E (case-based, 4 marks). ;; Internal choice is given in some questions; attempt only one of the alternatives. ;; Show all steps in numerical problems and write units with every answer. ;; Use the values given in the question wherever needed.
+## SECTION A – Multiple Choice Questions (8 × 1 = 8)
+Q 1|Sound is produced when an object [1]
+O moves in a straight line|vibrates|is heated slowly|is kept at rest
+Q 2|In the vacuum bell jar experiment, as air is pumped out of the jar, the sound of the ringing bell [1]
+O becomes louder|stays the same|becomes fainter|changes to a higher pitch
+Q 3|A sound wave travelling through air is [1]
+O transverse and mechanical|longitudinal and mechanical|transverse and non-mechanical|longitudinal and non-mechanical
+Q 4|If 30 compressions pass a fixed point in 5 seconds, the frequency of the sound wave is [1]
+O 150 Hz|25 Hz|6 Hz|0.17 Hz
+Q 5|At 15 °C, sound travels fastest in [1]
+O air|water|steel|vacuum
+Q 6|Which of the following animals can detect infrasonic sound? [1]
+O Bat|Dolphin|Dog|Elephant
+Q 7|**Assertion (A):** Astronauts on a spacewalk cannot directly hear each other speak. // **Reason (R):** Sound cannot travel through a vacuum. [1]
+O Both A and R are true, and R is the correct explanation of A.|Both A and R are true, but R is not the correct explanation of A.|A is true, but R is false.|A is false, but R is true.
+Q 8|Match Column I with Column II and choose the correct option. [1]
+T Column I|Column II
+T P. Pitch|1. Amplitude
+T Q. Loudness|2. Reflection of sound
+T R. Timbre|3. Frequency
+T S. Echo|4. Pattern of overtones
+O P-3, Q-1, R-4, S-2|P-1, Q-3, R-4, S-2|P-3, Q-1, R-2, S-4|P-4, Q-1, R-3, S-2
+## SECTION B – Very Short Answer Questions (3 × 2 = 6)
+Q 9|Distinguish between a compression and a rarefaction in a sound wave. [2]
+OR
+L Distinguish between a longitudinal wave and a transverse wave, giving one example of each. [2]
+Q 10|A sound wave has a frequency of 500 Hz. Calculate (a) its time period, and (b) the number of density oscillations at a point in one minute. [2]
+Q 11|During a storm, Meera hears thunder 3 s after seeing the lightning flash. Why is the flash seen before the thunder is heard? Estimate the distance of the lightning strike. (Speed of sound in air = 340 m s⁻¹) [2]
+## SECTION C – Short Answer Questions (4 × 3 = 12)
+Q 12|Describe an activity with a slinky which shows that the particles of a medium do not travel along with a wave. What do the closely spaced and spread-out turns of the slinky represent? [3]
+Q 13|A sound wave travels in air at 344 m s⁻¹ and has a wavelength of 0.86 m. Calculate its frequency and time period. Will a person with normal hearing hear this sound? Give a reason. [3]
+OR
+L Taking the speed of sound in air as 340 m s⁻¹, find the wavelengths of sounds of frequency (a) 50 Hz and (b) 17 kHz. State whether each is audible to humans. [3]
+Q 14|Define the amplitude and the intensity of a sound wave. Explain why the intensity of sound decreases as we move away from the source. [3]
+Q 15|Why is an echo not heard in a small room? Calculate the minimum distance of a reflecting surface from a person for an echo to be heard, if the speed of sound in air is 350 m s⁻¹. [3]
+## SECTION D – Long Answer Questions (2 × 5 = 10)
+Q 16|(a) Describe the vacuum bell jar experiment, stating what is observed as air is removed and as it is let back in. // (b) What conclusion is drawn from this experiment? // (c) Why can we still see the bell ringing when almost no sound is heard? // (d) Why do astronauts need special communication devices in their spacesuits during a spacewalk? [5]
+OR
+L (a) Explain, with the help of a piston moving back and forth in a long air-filled tube, how compressions and rarefactions are formed and how they travel. // (b) Define a sound wave. // (c) Why is a sound wave called a mechanical wave? Name one wave that is not mechanical. [5]
+Q 17|(a) What is SONAR? State the principle on which it works. // (b) A ship sends an ultrasonic signal towards the seabed and receives the echo after 3 s. If the speed of sound in seawater is 1520 m s⁻¹, find the depth of the sea at that place. // (c) Give two uses of ultrasonic waves other than SONAR. [5]
+OR
+L (a) Differentiate between an echo and reverberation, stating the time condition for each. // (b) Suggest two ways in which unwanted reverberation is reduced in an auditorium. // (c) Arjun claps in a long empty corridor and hears the echo after 0.6 s. If the speed of sound is 340 m s⁻¹, how far is the wall from him? [5]
+## SECTION E – Case-Based Question (4)
+Q 18|Read the passage and answer the questions that follow.
+P At the Navapur school science fair, Riya's team used a free phone app to measure the frequencies of notes sung by their classmates. When Kabir sang 'Sa', the app showed 240 Hz. As he moved up through Re, Ga, Ma and Pa, the reading kept rising, and when he reached the higher 'Sa' it showed exactly twice the first value. Next, a flute and a sitar played the same note equally loudly. The app showed the same lowest frequency for both, yet every visitor could tell the two instruments apart. On that cool morning, the team took the speed of sound in the hall as 336 m s⁻¹.
+L (i) What is the name given to the interval between the two 'Sa' notes, where one has double the frequency of the other? [1]
+L (ii) Name the property of sound that lets visitors tell the flute and the sitar apart, and state what it depends on. [1]
+L (iii) Calculate the wavelengths of the 240 Hz note and the higher 'Sa' in the hall. How does the wavelength change when the frequency is doubled? [2]

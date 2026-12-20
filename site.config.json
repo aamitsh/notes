@@ -32,6 +32,11 @@
       "name": "Artificial Intelligence",
       "icon": "🤖",
       "order": 6
+    },
+    "weekly-tests": {
+      "name": "Weekly Tests",
+      "icon": "🗓️",
+      "order": 7
     }
   }
 }

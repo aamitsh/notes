@@ -56,6 +56,39 @@ git add -A && git commit -m "Add Describing Motion notes" && git push
 If the title doesn't match an existing chapter, `npm run new` creates the next numbered folder.
 (If you forget `npm run build`, the GitHub Action does it for you after you push.)
 
+## Making notes and tests with Claude CLI
+
+Everything Claude needs to know (folder layout, notes design, test-paper pattern, weekly tests) is in
+**`CLAUDE.md`**, which Claude CLI reads automatically when you run `claude` in this folder.
+
+One-time setup:
+
+```bash
+pip3 install reportlab                                            # builds the PDF papers
+mkdir -p .claude/commands && cp tools/claude-commands/*.md .claude/commands/   # slash commands
+```
+
+Then, from the repo folder, run `claude` and type:
+
+| You type | You get |
+|---|---|
+| `/chapter physics 4 ~/Downloads/describing-motion.pdf` | notes page + Test Set A and Set B in `physics/04-…/` |
+| `/chapter social-science 3` *(then paste the class notes)* | same, from pasted notes |
+| `/weekly-test` | one mixed paper per subject group covering **every chapter done so far** |
+| `/weekly-test science` | Science only (all finished Physics, Chemistry, Biology chapters) |
+| `/weekly-test maths only: circles, quadrilaterals` | a mixed paper on just those chapters |
+| "make the answer key for Sound Waves Set A" | key in `_keys/` (git-ignored, never on the site) |
+
+Plain sentences work too — e.g. *"Ayush finished Chapter 6 Physics today, here's the PDF, do notes and tests."*
+
+- The chapter PDF/notes are saved in the chapter's `_source/` folder (not shown on the site), together
+  with the editable `.txt` source of each paper. To change a paper, edit the `.txt` and rebuild:
+  `python3 tools/papers/build_paper.py physics/10-sound-waves/_source/Sound_Waves_Test_SetA.txt --out physics/10-sound-waves/Sound_Waves_Test_SetA.pdf`
+- **`PROGRESS.md`** tracks each chapter: date finished in class, notes ✓, tests ✓, weekly test.
+  `/weekly-test` includes every chapter marked finished, so tell Claude when a chapter is done
+  (or fill in the date yourself).
+- Claude doesn't commit or push unless you ask ("commit and push").
+
 ## Add a new subject
 
 Create a folder (e.g. `english/`) with chapter folders inside. Each folder holds a `title.txt` and/or files.
@@ -90,4 +123,8 @@ Maths: write `$E = mc^2$` (MathJax). Your own fully-designed HTML pages work too
 | `assets/notes.css`, `templates/` | look of template-based notes pages |
 | `tools/build.mjs` | scans folders → writes the catalog |
 | `tools/new-chapter.mjs` | creates a new chapter folder |
+| `CLAUDE.md`, `tools/claude-commands/` | instructions and slash commands for Claude CLI |
+| `tools/papers/build_paper.py` | turns a paper `.txt` source into a PDF |
+| `templates/revision-notes-shell.html` | design of the interactive revision-notes pages |
+| `PROGRESS.md` | chapter tracker |
 | `.github/workflows/build-catalog.yml` | runs the build on every push |
