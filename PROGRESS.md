@@ -2,7 +2,7 @@
 
 Updated by Claude (`/chapter`, `/weekly-test`) — you can also edit it by hand.
 
-- **Finished**: date the chapter was finished in class (`YYYY-MM-DD`). `/weekly-test` covers every chapter with a Finished entry.
+- **Finished**: date the chapter was finished in class (`YYYY-MM-DD`). `/weekly-test <subject>` covers every chapter of that subject with a Finished entry.
 - **Notes / Tests**: ✓ when the notes page / Set A + B papers exist.
 - **Weekly test**: date of the weekly mixed paper that covered the chapter.
 

@@ -11,7 +11,7 @@ Two slash commands do the regular work (source in `tools/claude-commands/`; inst
 | Command | What it does |
 |---|---|
 | `/chapter <subject> <chapter no.> [path to chapter PDF or notes]` | Revision notes page + test papers (Set A and Set B) for one chapter |
-| `/weekly-test [subject…] [only: chapters…]` | Mixed test paper covering every chapter finished so far |
+| `/weekly-test <subject>` | Mixed test paper for that subject, covering all its available chapters (subject is required) |
 
 Everything below is the house style those commands follow. Follow it for any notes or paper work here,
 even without a slash command.
@@ -159,19 +159,20 @@ Answer keys only when asked ("key", "solutions"): write them to `_keys/<subject>
 
 ## Weekly mixed test
 
-Built by `/weekly-test`. Defaults:
-- **Which chapters:** **all chapters that are done** — every row in `PROGRESS.md` with a *Finished* entry
-  (a date or "before tracker") or Notes/Tests ✓. Narrow it only if the user names chapters (`only: …`)
-  or gives a `since` date.
-- **One paper per subject group:** Science (physics + chemistry + biology together), Maths,
-  Social Science, AI. Skip a group with no chapters that week.
+Built by `/weekly-test <subject>`. Rules:
+- **Subject name is mandatory.** If no subject is given, ask which one and wait; don't start, guess, or make
+  papers for every subject. Subjects: Maths, Science (physics + chemistry + biology together), Physics,
+  Chemistry, Biology, Social Science, AI.
+- **Which chapters:** mix **all available chapters of that subject** — every row in `PROGRESS.md` with a
+  *Finished* entry (a date or "before tracker") or Notes/Tests ✓. Leave chapters out only if the user asks.
+- **One paper** for the subject named (one each if the user names several).
 - **Pattern:** the same 40-mark pattern as chapter tests (Maths: the CBSE pattern of its past papers).
   Spread marks across all the chapters; with many chapters, each gets at least one question somewhere
   in the paper, leaning a little towards recently finished ones. Each week's paper must use new
   questions (check earlier `weekly-tests/*/_source/`). Label each question's chapter only in the key.
 - New questions — don't reuse questions from that chapter's Set A/B.
-- Output: `weekly-tests/<YYYY-MM-DD>-<group>/` with `title.txt` = `Week of <d Mon> – <d Mon YYYY>: <Group>`,
-  `Weekly_<Group>_Test_<YYYY-MM-DD>.pdf`, the `.txt` source in `_source/`, and `chapters.txt`: the folder of every
+- Output: `weekly-tests/<YYYY-MM-DD>-<subject>/` with `title.txt` = `Week of <d Mon> – <d Mon YYYY>: <Subject>`,
+  `Weekly_<Subject>_Test_<YYYY-MM-DD>.pdf`, the `.txt` source in `_source/`, and `chapters.txt`: the folder of every
   chapter covered, one per line (e.g. `maths/15-circles`). The build uses it to list the paper, with its date, under
   **Weekly tests** in each of those chapters. Never copy the PDF into chapter folders.
   In the source use `@kind Weekly Mixed Test`, `@date <d Month YYYY>` (instead of `@set`) and

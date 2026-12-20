@@ -74,9 +74,8 @@ Then, from the repo folder, run `claude` and type:
 |---|---|
 | `/chapter physics 4 ~/Downloads/describing-motion.pdf` | notes page + Test Set A and Set B in `physics/04-…/` |
 | `/chapter social-science 3` *(then paste the class notes)* | same, from pasted notes |
-| `/weekly-test` | one mixed paper per subject group covering **every chapter done so far** |
-| `/weekly-test science` | Science only (all finished Physics, Chemistry, Biology chapters) |
-| `/weekly-test maths only: circles, quadrilaterals` | a mixed paper on just those chapters |
+| `/weekly-test maths` | one mixed paper covering **all available Maths chapters** (the subject name is required) |
+| `/weekly-test science` | the same for Physics, Chemistry and Biology together (or name just one of them) |
 | "make the answer key for Sound Waves Set A" | key in `_keys/` (git-ignored, never on the site) |
 
 Plain sentences work too — e.g. *"Ayush finished Chapter 6 Physics today, here's the PDF, do notes and tests."*
@@ -88,7 +87,7 @@ Plain sentences work too — e.g. *"Ayush finished Chapter 6 Physics today, here
 - Each weekly paper also appears, with its date, under **Weekly tests** in every chapter listed in its
   `chapters.txt` (one chapter folder per line).
 - **`PROGRESS.md`** tracks each chapter: date finished in class, notes ✓, tests ✓, weekly test.
-  `/weekly-test` includes every chapter marked finished, so tell Claude when a chapter is done
+  `/weekly-test <subject>` includes every chapter of that subject marked finished, so tell Claude when a chapter is done
   (or fill in the date yourself).
 - Claude doesn't commit or push unless you ask ("commit and push").
 
