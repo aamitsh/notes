@@ -50,6 +50,10 @@ if (existing) {
   fs.writeFileSync(path.join(chapterDir, "title.txt"), title + "\n");
 }
 
+// Placeholder for the NCERT chapter PDF (not on the site, git-ignored)
+fs.mkdirSync(path.join(chapterDir, "_reference"), { recursive: true });
+fs.writeFileSync(path.join(chapterDir, "_reference", ".gitkeep"), "");
+
 const config = JSON.parse(fs.readFileSync(path.join(ROOT, "site.config.json"), "utf8"));
 const subjectName = config.subjects?.[subject.toLowerCase()]?.name || subject[0].toUpperCase() + subject.slice(1);
 

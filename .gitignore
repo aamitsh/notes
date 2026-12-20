@@ -3,3 +3,5 @@
 _keys/
 .claude/settings.local.json
 **/_source/chapter.pdf
+**/_reference/*
+!**/_reference/.gitkeep

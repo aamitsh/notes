@@ -10,8 +10,8 @@ Follow `CLAUDE.md` exactly (folder layout, notes design, paper pattern, source f
 1. **Find the chapter.** Work out the subject folder and chapter number from the arguments. Find
    `<subject>/<NN-…>/`; if it doesn't exist, ask for the exact chapter title and create it with
    `npm run new -- <subject> "<title>" --no-notes`. Read its `title.txt`.
-2. **Get the material.** If a file path or pasted notes were given, copy them into `_source/`
-   (`chapter.pdf` for a PDF). Otherwise use what is already in `_source/`. If there is nothing, stop and
+2. **Get the material.** If a file path or pasted notes were given, copy them into `_reference/`
+   (`chapter.pdf` for a PDF). Otherwise use what is already in `_reference/`. If there is nothing, stop and
    ask for the chapter PDF or notes. Read all of it, including figure pages and the exercises.
 3. **Notes.** Build `<Short>_Revision_Notes.html` from `templates/revision-notes-shell.html`,
    matching `physics/10-sound-waves/Sound_Waves_Revision_Notes.html` in style and depth.

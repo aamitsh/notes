@@ -26,8 +26,11 @@ even without a slash command.
   <Short>_Revision_Notes.html         notes page (shown on the site)
   <Short>_Test_SetA.pdf               test papers (shown on the site)
   <Short>_Test_SetB.pdf
+  _reference/                         NOT shown on the site; contents git-ignored (only .gitkeep is committed)
+    chapter.pdf                       the actual NCERT chapter (new book)
+    chapter-notes.pdf                 notes from elsewhere, if any
+    old-ncert-<topic>.pdf             old-book chapter on the same topic (background only)
   _source/                            NOT shown on the site (build skips "_" folders)
-    chapter.pdf                       the full textbook chapter, or the teacher's notes
     <Short>_Test_SetA.txt             editable source of each paper
 weekly-tests/<YYYY-MM-DD>-<subject>/  weekly mixed papers (a "subject" on the site)
 _keys/                                answer keys — git-ignored, never published
@@ -43,10 +46,11 @@ PROGRESS.md                           which chapters are finished / have notes /
 ## Source material
 
 The user gives either the **full chapter PDF** or **chapter notes** (pasted, a file, or a photo).
-1. Copy it into `<chapter>/_source/` (PDF as `chapter.pdf`; other notes as `notes.md` or the original name).
+1. Copy it into `<chapter>/_reference/` (NCERT PDF as `chapter.pdf`; other notes as `chapter-notes.pdf`, `notes.md` or the original name).
 2. Read **all** of it, including pages with diagrams, tables and the end-of-chapter exercises.
    Read PDFs page by page if needed; look at pages whose figures carry the content.
-3. If `_source/` already holds material for that chapter and nothing new is given, use it.
+3. If `_reference/` already holds material for that chapter and nothing new is given, use it. `chapter.pdf` is the
+   authority; `old-ncert-*.pdf` follows the previous syllabus, so never rely on it alone.
 4. Every fact, number and definition in the notes and papers must come from that material
    (standard background is fine). Never invent figures, dates or data.
 

@@ -11,7 +11,7 @@ Follow the "Weekly mixed test" rules in `CLAUDE.md`. Steps:
    entry (a date or "before tracker") or with Notes/Tests ✓ — limited to the subject groups named.
    Only if the arguments say `only:` (a list of chapters) or `since <date>`, narrow the list to those. Show the list grouped as Science / Maths / Social Science / AI. If the list is empty,
    say so and ask which chapters to use.
-2. **Read the material** for each chapter: its `_source/` files first, then its notes page.
+2. **Read the material** for each chapter: its `_reference/` files first, then its notes page.
    Look at its Set A/B sources so you don't repeat those questions.
 3. **Write one paper per group** (40 marks, 1½ hours, the chapter-test pattern). Spread marks across all the
    chapters; with many chapters, give each at least one question somewhere in the paper and lean a little

@@ -81,8 +81,9 @@ Then, from the repo folder, run `claude` and type:
 
 Plain sentences work too — e.g. *"Ayush finished Chapter 6 Physics today, here's the PDF, do notes and tests."*
 
-- The chapter PDF/notes are saved in the chapter's `_source/` folder (not shown on the site), together
-  with the editable `.txt` source of each paper. To change a paper, edit the `.txt` and rebuild:
+- Put the NCERT chapter PDF in the chapter's `_reference/` folder as `chapter.pdf`. It is not shown on the
+  site and is git-ignored, so it stays on this computer only.
+- The editable `.txt` source of each paper is in `_source/`. To change a paper, edit the `.txt` and rebuild:
   `python3 tools/papers/build_paper.py physics/10-sound-waves/_source/Sound_Waves_Test_SetA.txt --out physics/10-sound-waves/Sound_Waves_Test_SetA.pdf`
 - **`PROGRESS.md`** tracks each chapter: date finished in class, notes ✓, tests ✓, weekly test.
   `/weekly-test` includes every chapter marked finished, so tell Claude when a chapter is done
