@@ -7,7 +7,7 @@
 Needs:  pip3 install reportlab      (fonts are bundled in tools/papers/fonts)
 The source format is described in CLAUDE.md ("Test paper source format").
 Header keys:  @header (default CLASS IX), @kind (default Chapter Test), @subject, @chapter,
-              @set, @time (default 1½ hours), @marks (default 40), @instructions
+              @set, @date (optional, shown instead of the set), @time (default 1½ hours), @marks (default 40), @instructions
 """
 import os
 import re, sys
@@ -125,9 +125,10 @@ def build(src, out):
     H2 = ParagraphStyle('h2', fontName='Serif-B', fontSize=12, leading=16, alignment=TA_CENTER)
     H3 = ParagraphStyle('h3', fontName='Serif', fontSize=10.5, leading=14, alignment=TA_CENTER)
     R = ParagraphStyle('r', parent=BASE, alignment=2)
+    label = meta['date'] if 'date' in meta else f"SET {meta['set']}"
     head = [Paragraph(fmt(meta.get('header', 'CLASS IX')), H1),
             Paragraph(f"{fmt(meta.get('kind', 'Chapter Test'))}: {fmt(meta['subject'])} – {fmt(meta['chapter'])}", H2),
-            Paragraph(f"<b>SET {meta['set']}</b>", H3), Spacer(1, 6)]
+            Paragraph(f"<b>{label}</b>", H3), Spacer(1, 6)]
     info = Table([[Paragraph(f"<b>Time allowed:</b> {meta.get('time', '1½ hours')}", BASE), Paragraph(f"<b>Maximum marks:</b> {meta.get('marks', '40')}", R)],
                   [Paragraph('Name: ______________________________', BASE), Paragraph('Roll No.: ________', R)]],
                  colWidths=[W / 2, W / 2])
@@ -141,12 +142,12 @@ def build(src, out):
 
     def footer(c, d):
         c.saveState(); c.setFont('Sans', 8.5); c.setFillColor(colors.HexColor('#555555'))
-        c.drawString(18 * mm, 10 * mm, f"{meta.get('header', 'CLASS IX')} · {meta['subject']} · Set {meta['set']}")
+        c.drawString(18 * mm, 10 * mm, f"{meta.get('header', 'CLASS IX')} · {meta['subject']} · {label.replace('SET', 'Set')}")
         c.drawRightString(A4[0] - 18 * mm, 10 * mm, f'Page {d.page}')
         c.restoreState()
 
     doc = SimpleDocTemplate(out, pagesize=A4, leftMargin=18 * mm, rightMargin=18 * mm, topMargin=15 * mm, bottomMargin=18 * mm,
-                            title=f"{meta['chapter']} – Set {meta['set']}")
+                            title=f"{meta['chapter']} – {label.replace('SET', 'Set')}")
     doc.build(story, onFirstPage=footer, onLaterPages=footer)
 
 if __name__ == '__main__':

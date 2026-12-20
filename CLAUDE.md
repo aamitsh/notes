@@ -32,7 +32,7 @@ even without a slash command.
     old-ncert-<topic>.pdf             old-book chapter on the same topic (background only)
   _source/                            NOT shown on the site (build skips "_" folders)
     <Short>_Test_SetA.txt             editable source of each paper
-weekly-tests/<YYYY-MM-DD>-<subject>/  weekly mixed papers (a "subject" on the site)
+weekly-tests/<YYYY-MM-DD>-<subject>/  weekly mixed papers (a "subject" on the site, and shown in each chapter covered)
 _keys/                                answer keys — git-ignored, never published
 PROGRESS.md                           which chapters are finished / have notes / tests
 ```
@@ -132,7 +132,7 @@ python3 tools/papers/build_paper.py <chapter>/_source/<Short>_Test_SetA.txt --ou
 @kind Chapter Test                    (Weekly Mixed Test for weekly papers)
 @subject Physics
 @chapter Sound Waves: Characteristics and Applications
-@set A
+@set A                                (weekly papers: `@date 20 December 2026` instead)
 @time 1½ hours                        (optional, default 1½ hours)
 @marks 40                             (optional, default 40)
 @instructions First ;; Second ;; Third
@@ -171,7 +171,10 @@ Built by `/weekly-test`. Defaults:
   questions (check earlier `weekly-tests/*/_source/`). Label each question's chapter only in the key.
 - New questions — don't reuse questions from that chapter's Set A/B.
 - Output: `weekly-tests/<YYYY-MM-DD>-<group>/` with `title.txt` = `Week of <d Mon> – <d Mon YYYY>: <Group>`,
-  `Weekly_<Group>_Test.pdf`, and the `.txt` source in `_source/`. Use `@kind Weekly Mixed Test` and
+  `Weekly_<Group>_Test_<YYYY-MM-DD>.pdf`, the `.txt` source in `_source/`, and `chapters.txt`: the folder of every
+  chapter covered, one per line (e.g. `maths/15-circles`). The build uses it to list the paper, with its date, under
+  **Weekly tests** in each of those chapters. Never copy the PDF into chapter folders.
+  In the source use `@kind Weekly Mixed Test`, `@date <d Month YYYY>` (instead of `@set`) and
   `@chapter` = the chapter names joined with ", ".
 - Then fill the *Weekly test* column in `PROGRESS.md` for those chapters and add a row to its *Weekly tests* table.
 

@@ -85,6 +85,8 @@ Plain sentences work too — e.g. *"Ayush finished Chapter 6 Physics today, here
   site and is git-ignored, so it stays on this computer only.
 - The editable `.txt` source of each paper is in `_source/`. To change a paper, edit the `.txt` and rebuild:
   `python3 tools/papers/build_paper.py physics/10-sound-waves/_source/Sound_Waves_Test_SetA.txt --out physics/10-sound-waves/Sound_Waves_Test_SetA.pdf`
+- Each weekly paper also appears, with its date, under **Weekly tests** in every chapter listed in its
+  `chapters.txt` (one chapter folder per line).
 - **`PROGRESS.md`** tracks each chapter: date finished in class, notes ✓, tests ✓, weekly test.
   `/weekly-test` includes every chapter marked finished, so tell Claude when a chapter is done
   (or fill in the date yourself).

@@ -189,7 +189,14 @@ window.CATALOG = {
               "label": "JEE Set 2"
             }
           ],
-          "updated": "2026-12-05"
+          "updated": "2026-12-05",
+          "weekly": [
+            {
+              "href": "weekly-tests/2026-12-20-maths/Weekly_Maths_Test_2026-12-20.pdf",
+              "label": "Weekly Test – 20 Dec 2026",
+              "date": "2026-12-20"
+            }
+          ]
         },
         {
           "num": 3,
@@ -250,7 +257,14 @@ window.CATALOG = {
               "label": "JEE Set 2"
             }
           ],
-          "updated": "2026-12-05"
+          "updated": "2026-12-05",
+          "weekly": [
+            {
+              "href": "weekly-tests/2026-12-20-maths/Weekly_Maths_Test_2026-12-20.pdf",
+              "label": "Weekly Test – 20 Dec 2026",
+              "date": "2026-12-20"
+            }
+          ]
         },
         {
           "num": 8,
@@ -311,7 +325,14 @@ window.CATALOG = {
               "label": "JEE Set 2"
             }
           ],
-          "updated": "2026-12-05"
+          "updated": "2026-12-05",
+          "weekly": [
+            {
+              "href": "weekly-tests/2026-12-20-maths/Weekly_Maths_Test_2026-12-20.pdf",
+              "label": "Weekly Test – 20 Dec 2026",
+              "date": "2026-12-20"
+            }
+          ]
         },
         {
           "num": 13,
@@ -339,7 +360,14 @@ window.CATALOG = {
               "label": "Cones Spheres Set B"
             }
           ],
-          "updated": "2026-12-16"
+          "updated": "2026-12-16",
+          "weekly": [
+            {
+              "href": "weekly-tests/2026-12-20-maths/Weekly_Maths_Test_2026-12-20.pdf",
+              "label": "Weekly Test – 20 Dec 2026",
+              "date": "2026-12-20"
+            }
+          ]
         },
         {
           "num": 15,
@@ -364,7 +392,14 @@ window.CATALOG = {
               "label": "JEE 30Q"
             }
           ],
-          "updated": "2026-12-05"
+          "updated": "2026-12-05",
+          "weekly": [
+            {
+              "href": "weekly-tests/2026-12-20-maths/Weekly_Maths_Test_2026-12-20.pdf",
+              "label": "Weekly Test – 20 Dec 2026",
+              "date": "2026-12-20"
+            }
+          ]
         },
         {
           "num": 16,
@@ -546,6 +581,25 @@ window.CATALOG = {
             }
           ],
           "updated": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "weekly-tests",
+      "name": "Weekly Tests",
+      "icon": "🗓️",
+      "chapters": [
+        {
+          "num": null,
+          "title": "Week of 14 Dec – 20 Dec 2026: Maths",
+          "notes": [],
+          "tests": [
+            {
+              "href": "weekly-tests/2026-12-20-maths/Weekly_Maths_Test_2026-12-20.pdf",
+              "label": "Weekly Test – 20 Dec 2026"
+            }
+          ],
+          "updated": "2026-12-20"
         }
       ]
     }

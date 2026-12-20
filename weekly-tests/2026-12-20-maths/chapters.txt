@@ -1,0 +1,5 @@
+maths/02-introduction-to-linear-polynomials
+maths/07-the-mathematics-of-maybe
+maths/12-quadrilaterals
+maths/14-surface-areas-and-volumes
+maths/15-circles

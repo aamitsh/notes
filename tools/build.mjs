@@ -94,6 +94,26 @@ function buildChapter(subjectDir, name, files) {
   };
 }
 
+// Weekly mixed papers: weekly-tests/<YYYY-MM-DD>-<group>/ with a chapters.txt that lists the chapter
+// folders covered (one per line, e.g. maths/15-circles). Each paper is shown in those chapters too.
+const WEEKLY = "weekly-tests";
+const weeklyDate = name => (name.match(/^\d{4}-\d{2}-\d{2}(?=-|$)/) || [null])[0];
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const longDate = d => { const [y, m, day] = d.split("-").map(Number); return `${day} ${MONTHS[m - 1]} ${y}`; };
+const weeklyByChapter = new Map();
+const weeklyRoot = path.join(ROOT, WEEKLY);
+for (const name of fs.existsSync(weeklyRoot) ? fs.readdirSync(weeklyRoot).sort(natural).reverse() : []) {   // newest first
+  const date = weeklyDate(name), list = path.join(weeklyRoot, name, "chapters.txt");
+  if (!date) continue;
+  if (!fs.existsSync(list)) { warnings.push(`${WEEKLY}/${name} has no chapters.txt — not shown inside any chapter.`); continue; }
+  const papers = walk(path.join(weeklyRoot, name)).filter(f => /\.pdf$/i.test(f)).sort(natural)
+    .map(f => ({ href: posix(path.relative(ROOT, f)), label: `Weekly Test – ${longDate(date)}`, date }));
+  for (const ch of fs.readFileSync(list, "utf8").split(/\r?\n/).map(l => l.trim()).filter(Boolean)) {
+    if (!fs.existsSync(path.join(ROOT, ch))) { warnings.push(`${WEEKLY}/${name}/chapters.txt: no folder "${ch}".`); continue; }
+    weeklyByChapter.set(ch, [...(weeklyByChapter.get(ch) || []), ...papers]);
+  }
+}
+
 const subjects = [];
 for (const entry of fs.readdirSync(ROOT, { withFileTypes: true })) {
   if (!entry.isDirectory() || SKIP_DIRS.has(entry.name) || entry.name.startsWith(".") || entry.name.startsWith("_")) continue;
@@ -105,7 +125,15 @@ for (const entry of fs.readdirSync(ROOT, { withFileTypes: true })) {
     const abs = path.join(dir, child.name);
     if (child.isDirectory()) {
       const ch = buildChapter(dir, child.name, walk(abs));
-      if (ch) chapters.push(ch);
+      if (!ch) continue;
+      const date = entry.name === WEEKLY && weeklyDate(child.name);
+      if (date) {                          // the folder starts with a date, not a chapter number
+        ch.num = null;
+        ch.tests.forEach(t => { t.label = `Weekly Test – ${longDate(date)}`; });
+      }
+      const weekly = weeklyByChapter.get(`${entry.name}/${child.name}`);
+      if (weekly) { ch.weekly = weekly; ch.updated ||= weekly[0].date; }
+      chapters.push(ch);
     } else if (/\.(html?|pdf)$/i.test(child.name)) {
       warnings.push(`${entry.name}/${child.name} is not inside a chapter folder — shown as its own chapter. Tip: npm run new -- ${entry.name} "Chapter name"`);
       chapters.push(buildChapter(dir, child.name, [abs]));

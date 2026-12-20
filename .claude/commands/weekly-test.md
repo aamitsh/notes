@@ -17,7 +17,7 @@ Follow the "Weekly mixed test" rules in `CLAUDE.md`. Steps:
    chapters; with many chapters, give each at least one question somewhere in the paper and lean a little
    towards recently finished chapters. Make the questions different from earlier weekly papers (check
    `weekly-tests/*/_source/`). Source: `weekly-tests/<today>-<group>/_source/Weekly_<Group>_Test.txt`
-   with `@kind Weekly Mixed Test`. Check the total is 40, build the PDF next to it, add `title.txt`,
+   with `@kind Weekly Mixed Test`. Check the total is 40, build the PDF next to it, add `title.txt` and `chapters.txt`,
    and look at every page.
 4. **Track.** In `PROGRESS.md`, put the weekly folder date in the *Weekly test* column for each chapter used, and add a row to the *Weekly tests* table.
 5. **Finish.** `npm run build`, report what was made. Don't commit unless asked; key only if asked (in `_keys/`).

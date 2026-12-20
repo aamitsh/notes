@@ -36,7 +36,9 @@
       `<a class="chip chip-notes" href="${url(n.href)}">📝 ${esc(n.label)}</a>`).join("");
     const tests = c.tests.map(t =>
       `<a class="chip chip-test" href="${url(t.href)}" target="_blank" rel="noopener" title="Open PDF in a new tab">📄 ${esc(t.label)}</a>`).join("");
-    const search = [c.title, c.subject.name, ...c.notes.map(n => n.label), ...c.tests.map(t => t.label)].join(" ").toLowerCase();
+    const weekly = (c.weekly || []).map(t =>
+      `<a class="chip chip-weekly" href="${url(t.href)}" target="_blank" rel="noopener" title="Open PDF in a new tab">🗓️ ${esc(t.label)}</a>`).join("");
+    const search = [c.title, c.subject.name, ...c.notes.map(n => n.label), ...c.tests.map(t => t.label), ...(c.weekly || []).map(t => t.label)].join(" ").toLowerCase();
     return `
       <article class="chapter" data-subject="${esc(c.subject.id)}" data-search="${esc(search)}">
         <div class="chapter-head">
@@ -49,6 +51,7 @@
           ${extraNotes}
         </div>
         ${tests ? `<div class="tests"><span class="tests-label">Practice tests</span><div class="chips">${tests}</div></div>` : ""}
+        ${weekly ? `<div class="tests"><span class="tests-label">Weekly tests</span><div class="chips">${weekly}</div></div>` : ""}
         <div class="chapter-foot">Updated ${fmtDate(c.updated)}</div>
       </article>`;
   };
@@ -66,7 +69,7 @@
   if (recent.length && all.length > 3) {
     $("recent").hidden = false;
     $("recent-list").innerHTML = recent.map(c => {
-      const href = (c.notes[0] || c.tests[0]).href;
+      const href = (c.notes[0] || c.tests[0] || c.weekly[0]).href;
       return `<a class="recent-item" href="${url(href)}"><span>${c.subject.icon} ${esc(c.subject.name)}</span><strong>${esc(c.title)}</strong></a>`;
     }).join("");
   }

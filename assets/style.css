@@ -88,6 +88,7 @@ a { color: var(--accent); }
 .chip { font-size: 13px; text-decoration: none; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
 .chip-test { color: var(--test); background: var(--test-soft); }
 .chip-notes { color: var(--accent); background: var(--accent-soft); }
+.chip-weekly { color: var(--accent); background: var(--accent-soft); }
 .chip:hover { filter: brightness(.95); text-decoration: underline; }
 .chapter-foot { margin-top: auto; font-size: 12px; color: var(--muted); }
 .chapter.soon { background: transparent; box-shadow: none; border-style: dashed; gap: 4px; padding: 14px 18px; }

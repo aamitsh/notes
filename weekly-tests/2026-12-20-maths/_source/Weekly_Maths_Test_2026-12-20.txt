@@ -1,0 +1,58 @@
+@header CLASS IX – MATHEMATICS
+@kind Weekly Mixed Test
+@subject Mathematics
+@chapter Linear Polynomials, Probability, Quadrilaterals, Surface Areas and Volumes, Circles
+@date 20 December 2026
+@time 1½ hours
+@marks 40
+@instructions All questions are compulsory. ;; The paper has 18 questions in five sections: A (MCQ, 1 mark each), B (2 marks each), C (3 marks each), D (5 marks each) and E (case-based, 4 marks). ;; Internal choice is given in some questions; attempt only one of the alternatives. ;; Take π = 22/7 unless the question asks for the answer in terms of π. ;; Draw neat figures wherever required and give a reason for each step of a proof. Use of calculators is not allowed.
+## SECTION A – Multiple Choice Questions (8 × 1 = 8)
+Q 1|If x = −1 is a zero of the polynomial p(x) = kx² − 3x + 2, then the value of k is [1]
+O 5|−5|1|−1
+Q 2|A day of the week is chosen at random. The probability that its name begins with the letter T is [1]
+O 1/7|2/7|3/7|5/7
+Q 3|In a parallelogram PQRS, ∠P is four times ∠Q. Then ∠R is equal to [1]
+O 36°|72°|108°|144°
+Q 4|A right circular cone has base radius 9 cm and slant height 15 cm. Its volume is [1]
+O 135π cm³|324π cm³|405π cm³|972π cm³
+Q 5|AB is a diameter of a circle and C is a point on the circle. If AB = 17 cm and AC = 8 cm, then BC is equal to [1]
+O 9 cm|12.5 cm|15 cm|25 cm
+Q 6|The total surface area of a solid hemisphere is 108π cm². Its radius is [1]
+O 6 cm|9 cm|12 cm|36 cm
+Q 7|**Assertion (A):** A rhombus with one angle equal to 80° is a cyclic quadrilateral. // **Reason (R):** The opposite angles of a cyclic quadrilateral are supplementary. [1]
+O Both A and R are true, and R is the correct explanation of A.|Both A and R are true, but R is not the correct explanation of A.|A is true, but R is false.|A is false, but R is true.
+Q 8|Match Column I with Column II and choose the correct option. [1]
+T Column I|Column II
+T P. Degree of the polynomial (x² + 1)(x³ − 2)|1. 27
+T Q. Number of outcomes when two dice are rolled together|2. 5
+T R. Angle (in degrees) between the diagonals of a rhombus|3. 90
+T S. Number of balls of radius 1 cm made by melting a solid sphere of radius 3 cm|4. 36
+O P-2, Q-4, R-3, S-1|P-2, Q-1, R-3, S-4|P-4, Q-2, R-3, S-1|P-1, Q-4, R-2, S-3
+## SECTION B – Very Short Answer Questions (3 × 2 = 6)
+Q 9|Factorise 12x² − x − 6 by splitting the middle term. [2]
+OR
+L Without actually calculating the cubes, find the value of 15³ + (−8)³ + (−7)³. State the result you use. [2]
+Q 10|An integer is chosen at random from −4 to +4, both included. Write the sample space, and find the probability that the square of the chosen integer is greater than 5. [2]
+Q 11|A chord of length 14 cm is at a distance of 24 cm from the centre of a circle. Find the length of another chord of the same circle which is at a distance of 7 cm from the centre. [2]
+## SECTION C – Short Answer Questions (4 × 3 = 12)
+Q 12|Sand is piled in the shape of a cone of base radius 2.8 m and height 2.1 m. Find the volume of the sand. The heap is to be just covered with a plastic sheet to keep it dry. Find the cost of the sheet at ₹60 per m². (The base is not covered.) [3]
+OR
+L The base radii of two cones are in the ratio 2 : 3 and their heights are in the ratio 5 : 4. Find the ratio of their volumes. If the volume of the first cone is 330 cm³, find the volume of the second cone. [3]
+Q 13|ABCD is a parallelogram. The side AB is produced to a point E such that BE = AB. The line segment DE cuts BC at O. Draw the figure and prove that O is the mid-point of BC. [3]
+Q 14|If (x − 3) is a factor of p(x) = x³ + kx² − 14x + 24, find the value of k. Hence factorise p(x) completely. [3]
+OR
+L If x − y = 4 and xy = 21, find the values of x² + y² and x³ − y³ without finding x and y. [3]
+Q 15|A spinner has three equal sectors numbered 1, 2 and 3. It is spun once and then a fair coin is tossed. Draw a tree diagram and write the sample space. Find the probability of getting (i) an odd number and a tail, (ii) a number greater than 1 and a head. [3]
+## SECTION D – Long Answer Questions (2 × 5 = 10)
+Q 16|(a) Prove that chords of a circle which are equidistant from the centre are equal in length. (3) // (b) PQ and RS are two parallel chords of a circle of radius 25 cm, lying on the same side of the centre. If PQ = 30 cm and RS = 48 cm, find the distance between the chords. (2) [5]
+OR
+L (a) In △ABC, AB = AC. A line parallel to BC meets AB at D and AC at E. Prove that the quadrilateral BCED is cyclic. (3) // (b) PQRS is a cyclic quadrilateral whose diagonal PR is a diameter of the circle. If ∠QPR = 28° and ∠PRS = 54°, find ∠PRQ and ∠QPS. (2) [5]
+Q 17|A solid wooden cylinder has radius 3.5 cm and height 10 cm. A hemisphere of radius 3.5 cm is scooped out from each end of it. // (i) Find the total surface area of the article so formed. (2) // (ii) Find the cost of polishing this surface at ₹2 per cm². (1) // (iii) Find the volume of the wood left, correct to two decimal places. (2) [5]
+OR
+L A vessel in the shape of an inverted cone, open at the top, has radius 6 cm and depth 8 cm. It is filled with water up to the brim. // (i) Find its slant height and its inner curved surface area in terms of π. (2) // (ii) When some lead shots, each a sphere of radius 0.5 cm, are dropped into the vessel, one-fourth of the water flows out. Find the volume of this water in terms of π. (1) // (iii) Find the number of lead shots dropped into the vessel. (2) [5]
+## SECTION E – Case-Based Question (4)
+Q 18|Read the passage and answer the questions that follow.
+P A carpenter in Rampur makes a rectangular wooden gate ABCD with AB = 2.4 m and BC = 1.8 m. To keep the gate from bending, two straight strips are fixed along the diagonals AC and BD, crossing at O. For decoration, the mid-points P, Q, R and S of OA, OB, OC and OD are joined in order by thin metal rods PQ, QR, RS and SP.
+L (i) Find the length of the strip BD. [1]
+L (ii) Find the length of the rod PQ, naming the theorem you use. [1]
+L (iii) What special type of quadrilateral is PQRS? Justify your answer and find the total length of the four rods. [2]
