@@ -100,6 +100,8 @@ const WEEKLY = "weekly-tests";
 const weeklyDate = name => (name.match(/^\d{4}-\d{2}-\d{2}(?=-|$)/) || [null])[0];
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const longDate = d => { const [y, m, day] = d.split("-").map(Number); return `${day} ${MONTHS[m - 1]} ${y}`; };
+// A second paper on the same date goes in <date>-<group>-test2/ and is labelled "Weekly Test 2 – <date>".
+const weeklyLabel = (name, date) => { const n = (name.match(/-test-?(\d+)$/i) || [])[1]; return `Weekly Test${n ? " " + n : ""} – ${longDate(date)}`; };
 const weeklyByChapter = new Map();
 const weeklyRoot = path.join(ROOT, WEEKLY);
 for (const name of fs.existsSync(weeklyRoot) ? fs.readdirSync(weeklyRoot).sort(natural).reverse() : []) {   // newest first
@@ -107,7 +109,7 @@ for (const name of fs.existsSync(weeklyRoot) ? fs.readdirSync(weeklyRoot).sort(n
   if (!date) continue;
   if (!fs.existsSync(list)) { warnings.push(`${WEEKLY}/${name} has no chapters.txt — not shown inside any chapter.`); continue; }
   const papers = walk(path.join(weeklyRoot, name)).filter(f => /\.pdf$/i.test(f)).sort(natural)
-    .map(f => ({ href: posix(path.relative(ROOT, f)), label: `Weekly Test – ${longDate(date)}`, date }));
+    .map(f => ({ href: posix(path.relative(ROOT, f)), label: weeklyLabel(name, date), date }));
   for (const ch of fs.readFileSync(list, "utf8").split(/\r?\n/).map(l => l.trim()).filter(Boolean)) {
     if (!fs.existsSync(path.join(ROOT, ch))) { warnings.push(`${WEEKLY}/${name}/chapters.txt: no folder "${ch}".`); continue; }
     weeklyByChapter.set(ch, [...(weeklyByChapter.get(ch) || []), ...papers]);
@@ -129,7 +131,7 @@ for (const entry of fs.readdirSync(ROOT, { withFileTypes: true })) {
       const date = entry.name === WEEKLY && weeklyDate(child.name);
       if (date) {                          // the folder starts with a date, not a chapter number
         ch.num = null;
-        ch.tests.forEach(t => { t.label = `Weekly Test – ${longDate(date)}`; });
+        ch.tests.forEach(t => { t.label = weeklyLabel(child.name, date); });
       }
       const weekly = weeklyByChapter.get(`${entry.name}/${child.name}`);
       if (weekly) { ch.weekly = weekly; ch.updated ||= weekly[0].date; }

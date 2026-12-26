@@ -175,6 +175,9 @@ Built by `/weekly-test <subject>`. Rules:
   `Weekly_<Subject>_Test_<YYYY-MM-DD>.pdf`, the `.txt` source in `_source/`, and `chapters.txt`: the folder of every
   chapter covered, one per line (e.g. `maths/15-circles`). The build uses it to list the paper, with its date, under
   **Weekly tests** in each of those chapters. Never copy the PDF into chapter folders.
+  A second paper on the same day: folder `<YYYY-MM-DD>-<subject>-test2/`, file `…_Test_<YYYY-MM-DD>_Test2.pdf`,
+  `@date <d Month YYYY> · Test 2`, and `(Test 2)` at the end of `title.txt`. The site labels it "Weekly Test 2 – <date>".
+- **Maths is Class 9 syllabus only:** no question may need trigonometry or 30°–60°–90° side ratios.
   In the source use `@kind Weekly Mixed Test`, `@date <d Month YYYY>` (instead of `@set`) and
   `@chapter` = the chapter names joined with ", ".
 - Then fill the *Weekly test* column in `PROGRESS.md` for those chapters and add a row to its *Weekly tests* table.

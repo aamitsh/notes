@@ -192,6 +192,11 @@ window.CATALOG = {
           "updated": "2026-12-05",
           "weekly": [
             {
+              "href": "weekly-tests/2026-12-26-maths-test2/Weekly_Maths_Test_2026-12-26_Test2.pdf",
+              "label": "Weekly Test 2 – 26 Dec 2026",
+              "date": "2026-12-26"
+            },
+            {
               "href": "weekly-tests/2026-12-26-maths/Weekly_Maths_Test_2026-12-26.pdf",
               "label": "Weekly Test – 26 Dec 2026",
               "date": "2026-12-26"
@@ -399,6 +404,11 @@ window.CATALOG = {
           ],
           "updated": "2026-12-05",
           "weekly": [
+            {
+              "href": "weekly-tests/2026-12-26-maths-test2/Weekly_Maths_Test_2026-12-26_Test2.pdf",
+              "label": "Weekly Test 2 – 26 Dec 2026",
+              "date": "2026-12-26"
+            },
             {
               "href": "weekly-tests/2026-12-26-maths/Weekly_Maths_Test_2026-12-26.pdf",
               "label": "Weekly Test – 26 Dec 2026",
@@ -619,6 +629,18 @@ window.CATALOG = {
             {
               "href": "weekly-tests/2026-12-26-maths/Weekly_Maths_Test_2026-12-26.pdf",
               "label": "Weekly Test – 26 Dec 2026"
+            }
+          ],
+          "updated": "2026-12-26"
+        },
+        {
+          "num": null,
+          "title": "Week of 21 Dec – 27 Dec 2026: Maths (Test 2)",
+          "notes": [],
+          "tests": [
+            {
+              "href": "weekly-tests/2026-12-26-maths-test2/Weekly_Maths_Test_2026-12-26_Test2.pdf",
+              "label": "Weekly Test 2 – 26 Dec 2026"
             }
           ],
           "updated": "2026-12-26"

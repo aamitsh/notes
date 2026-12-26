@@ -1,0 +1,58 @@
+@header CLASS IX – MATHEMATICS
+@kind Weekly Mixed Test
+@subject Mathematics
+@chapter Linear Polynomials, Circles (Revision)
+@date 26 December 2026 · Test 2
+@time 1½ hours
+@marks 40
+@instructions All questions are compulsory. ;; The paper has 18 questions in five sections: A (MCQ, 1 mark each), B (2 marks each), C (3 marks each), D (5 marks each) and E (case-based, 4 marks). ;; This is a revision test: some questions are a little harder than the board level. Read each question carefully. ;; Internal choice is given in some questions; attempt only one of the alternatives. ;; Draw a neat figure for every circle question and give a reason for each step. "O" denotes the centre of the circle. Use of calculators is not allowed.
+## SECTION A – Multiple Choice Questions (8 × 1 = 8)
+Q 1|If (x + 2) is a factor of x² + kx + 12, then the other zero of the polynomial is [1]
+O −6|6|−4|4
+Q 2|If a + b = 5 and ab = −6, then the value of a³ + b³ is [1]
+O 35|125|161|215
+Q 3|PQRS is a cyclic quadrilateral. The side PQ is produced to T, and ∠TQR = 72°. Then ∠PSR is [1]
+O 36°|72°|108°|144°
+Q 4|P is a point inside a circle of radius 13 cm such that OP = 5 cm. The length of the shortest chord of the circle that passes through P is [1]
+O 12 cm|13 cm|24 cm|26 cm
+Q 5|Which of the following is NOT a zero of x³ − x² − 4x + 4? [1]
+O 1|−1|2|−2
+Q 6|An angle in the major segment of a circle is 35°. An angle in the corresponding minor segment is [1]
+O 35°|70°|145°|155°
+Q 7|**Assertion (A):** A parallelogram with an angle of 70° can have all four vertices on a circle. // **Reason (R):** A cyclic parallelogram is a rectangle. [1]
+O Both A and R are true, and R is the correct explanation of A.|Both A and R are true, but R is not the correct explanation of A.|A is true, but R is false.|A is false, but R is true.
+Q 8|Match Column I with Column II and choose the correct option. [1]
+T Column I|Column II
+T P. Zero of the polynomial 3x − 2|1. 200
+T Q. Coefficient of x² in (x + 2)³|2. 252
+T R. Value of 7³ + (−4)³ + (−3)³|3. 6
+T S. Value of 51² − 49²|4. 2/3
+O P-4, Q-3, R-2, S-1|P-4, Q-2, R-3, S-1|P-3, Q-4, R-2, S-1|P-4, Q-3, R-1, S-2
+## SECTION B – Very Short Answer Questions (3 × 2 = 6)
+Q 9|Factorise 6x² − 5x − 6 by splitting the middle term. [2]
+OR
+L If 2x + 3y = 8 and xy = 2, find the value of 4x² + 9y². [2]
+Q 10|Two concentric circles have radii 25 cm and 17 cm. A straight line at a distance of 15 cm from their common centre cuts them at A, B, C and D in that order (A and D on the larger circle). Find AB. [2]
+Q 11|A, B and C are points on a circle with centre O, and O lies inside triangle ABC. If ∠AOB = 90° and ∠BOC = 120°, find the three angles of triangle ABC. [2]
+## SECTION C – Short Answer Questions (4 × 3 = 12)
+Q 12|Using the Factor Theorem, factorise completely: x³ − 3x² − 9x − 5. [3]
+OR
+L (x² − x − 2) is a factor of p(x) = x³ + ax² + bx − 4. Find a and b, and hence find the third factor of p(x). [3]
+Q 13|If a² + b² + c² = 50 and ab + bc + ca = 47, find the value of a + b + c (given that it is positive). Hence find the value of a³ + b³ + c³ − 3abc. [3]
+Q 14|Prove that if a diameter of a circle bisects each of two chords (neither of which is a diameter), then the two chords are parallel. [3]
+Q 15|AB is a diameter of a circle and C is a point on it with ∠ABC = 50°. D is a point on the arc AC that does not contain B, and AD = DC. Find ∠BAC, ∠ADC and ∠DAC, giving a reason for each. [3]
+OR
+L Two circles of radii 13 cm and 20 cm intersect, and the distance between their centres is 21 cm. Find the length of their common chord. [3]
+## SECTION D – Long Answer Questions (2 × 5 = 10)
+Q 16|(a) For p(x) = x⁴ − 2x³ − 13x² + 14x + 24, show that (x + 1) and (x − 2) are factors, and hence factorise p(x) completely. (3) // (b) If x − 1/x = 3, find the value of x³ − 1/x³. (2) [5]
+OR
+L (a) The volume of a cuboid is 3x³ − 12x cubic units. Factorise it to find possible expressions for its length, breadth and height. (2) // (b) If a + b = 10 and a³ + b³ = 370, find the values of ab and a² + b². (3) [5]
+Q 17|(a) Prove that the centre of the circle passing through the three vertices of a right triangle is the mid-point of its hypotenuse. (2) // (b) PQRS is a cyclic quadrilateral in which the diagonal PR is a diameter of the circle. If ∠PQS = 35° and ∠QPR = 25°, find ∠PRS, ∠QRS and ∠QSR, giving reasons. (3) [5]
+OR
+L (a) Prove that equal chords of a circle subtend equal angles at the centre. (2) // (b) Triangle ABC, with AB = AC = 15 cm and BC = 24 cm, is drawn inside a circle so that all three vertices lie on the circle. Find the radius of the circle. (3) [5]
+## SECTION E – Case-Based Question (4)
+Q 18|Read the passage and answer the questions that follow.
+P For a craft project in Gopalpur, Meena takes a square sheet of tin of side 12 cm. She cuts out a small square of side x cm from each corner and folds up the four flaps to make an open box. The volume of the box is V(x) = x(12 − 2x)² cubic centimetres.
+L (i) Write the degree of V(x) and name the type of polynomial. [1]
+L (ii) Find the volume of the box when x = 2. [1]
+L (iii) Expand V(x). Using the Factor Theorem, show that (x − 6) is a factor of V(x), and explain why Meena cannot cut squares of side 6 cm. [2]
