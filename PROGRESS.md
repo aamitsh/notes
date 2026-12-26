@@ -17,7 +17,7 @@ Updated by Claude (`/chapter`, `/weekly-test`) — you can also edit it by hand.
 | Chemistry | 09 | Atomic Foundations of Matter | before tracker | ✓ | ✓ | |
 | Biology | 11 | Reproduction: How Life Continues | before tracker | ✓ | ✓ | |
 | Maths | 01 | Orienting Yourself: The Use of Coordinates |  |  |  | |
-| Maths | 02 | Introduction to Linear Polynomials | before tracker | ✓ | ✓ | 2026-12-20 |
+| Maths | 02 | Introduction to Linear Polynomials | before tracker | ✓ | ✓ | 2026-12-20, 2026-12-26 |
 | Maths | 03 | The World of Numbers |  |  |  | |
 | Maths | 04 | Exploring Algebraic Identities |  |  |  | |
 | Maths | 05 | I'm Up and Down, and Round and Round |  |  |  | |
@@ -30,7 +30,7 @@ Updated by Claude (`/chapter`, `/weekly-test`) — you can also edit it by hand.
 | Maths | 12 | Quadrilaterals | before tracker | ✓ | ✓ | 2026-12-20 |
 | Maths | 13 | Two Variables, One Line |  |  |  | |
 | Maths | 14 | Surface Areas and Volumes | before tracker | ✓ | ✓ | 2026-12-20 |
-| Maths | 15 | Circles | before tracker | ✓ | ✓ | 2026-12-20 |
+| Maths | 15 | Circles | before tracker | ✓ | ✓ | 2026-12-20, 2026-12-26 |
 | Social Science | 02 | Shaping of the Earth's Surface | before tracker | ✓ | ✓ | |
 | Social Science | 04 | Early Humans and Beginning of Civilisation | before tracker | ✓ | ✓ | |
 | Social Science | 07 | Elections | before tracker | ✓ | ✓ | |
@@ -44,3 +44,4 @@ Updated by Claude (`/chapter`, `/weekly-test`) — you can also edit it by hand.
 | Date | Group | Chapters | Folder |
 |---|---|---|---|
 | 2026-12-20 | Maths | Linear Polynomials (2), Probability (7), Quadrilaterals (12), Surface Areas and Volumes (14), Circles (15) | `weekly-tests/2026-12-20-maths/` |
+| 2026-12-26 | Maths (revision) | Linear Polynomials (2), Circles (15) | `weekly-tests/2026-12-26-maths/` |

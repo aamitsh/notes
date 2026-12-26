@@ -1,0 +1,58 @@
+@header CLASS IX – MATHEMATICS
+@kind Weekly Mixed Test
+@subject Mathematics
+@chapter Linear Polynomials, Circles (Revision)
+@date 26 December 2026
+@time 1½ hours
+@marks 40
+@instructions All questions are compulsory. ;; The paper has 18 questions in five sections: A (MCQ, 1 mark each), B (2 marks each), C (3 marks each), D (5 marks each) and E (case-based, 4 marks). ;; This is a revision test: some questions are a little harder than the board level. Read each question carefully. ;; Internal choice is given in some questions; attempt only one of the alternatives. ;; Draw a neat figure for every circle question and give a reason for each step. "O" denotes the centre of the circle. Use of calculators is not allowed.
+## SECTION A – Multiple Choice Questions (8 × 1 = 8)
+Q 1|If (x − 1) and (x + 1) are both factors of ax³ + x² − 2x + b, then the value of a + b is [1]
+O 1|−1|3|0
+Q 2|If x − 1/x = 4, then the value of x² + 1/x² is [1]
+O 14|16|18|20
+Q 3|A and B are points on a circle with centre O, and ∠OAB = 35°. If C is a point on the minor arc AB, then ∠ACB is [1]
+O 55°|110°|125°|145°
+Q 4|A chord of a circle of radius 10 cm subtends an angle of 120° at the centre. The distance of the chord from the centre is [1]
+O 2.5 cm|5 cm|5√3 cm|10 cm
+Q 5|Which of the following is a factor of x³ − 7x − 6? [1]
+O x − 1|x + 3|x − 2|x + 2
+Q 6|AB is a diameter of a circle and C is a point on the circle. If ∠CBA is twice ∠CAB, then ∠CAB is [1]
+O 30°|45°|60°|90°
+Q 7|**Assertion (A):** (x² + 1) is a factor of x⁴ − 1. // **Reason (R):** Every factor of a polynomial p(x) is of the form (x − a), where a is a zero of p(x). [1]
+O Both A and R are true, and R is the correct explanation of A.|Both A and R are true, but R is not the correct explanation of A.|A is true, but R is false.|A is false, but R is true.
+Q 8|Match Column I with Column II and choose the correct option. [1]
+T Column I|Column II
+T P. Angle in a semicircle|1. 60°
+T Q. Angle subtended on the major arc by a chord equal to the radius|2. 105°
+T R. Angle opposite to a 75° angle in a cyclic quadrilateral|3. 90°
+T S. Angle subtended at the centre by a side of a regular hexagon drawn in the circle|4. 30°
+O P-3, Q-4, R-2, S-1|P-3, Q-1, R-2, S-4|P-4, Q-3, R-2, S-1|P-3, Q-4, R-1, S-2
+## SECTION B – Very Short Answer Questions (3 × 2 = 6)
+Q 9|(2x − 1) is a factor of p(x) = 2x³ + kx² − 5x + 2. Find k, and hence find the other two zeroes of p(x). [2]
+OR
+L Using a suitable identity, evaluate 102³ − 98³ without finding either cube. [2]
+Q 10|Two parallel chords of a circle, of lengths 6 cm and 12 cm, lie on the same side of the centre and are 3 cm apart. Find the radius of the circle. [2]
+Q 11|Triangle ABC is drawn in a circle with centre O, and O lies inside the triangle. If ∠BAC = 50°, find ∠OBC, giving reasons. [2]
+## SECTION C – Short Answer Questions (4 × 3 = 12)
+Q 12|Using the Factor Theorem, factorise completely: 2x³ − 9x² + 7x + 6. [3]
+OR
+L When p(x) = x³ + ax² + bx + 4 is divided by (x − 1) and (x + 2), the remainders are 5 and 14 respectively. Find a and b. [3]
+Q 13|If a + b + c = 0 and a, b, c are non-zero, prove that a²/(bc) + b²/(ca) + c²/(ab) = 3. [3]
+Q 14|Two circles with centres O and O′ intersect at the points P and Q. Prove that the line OO′ is the perpendicular bisector of the common chord PQ. [3]
+Q 15|Triangle ABC is drawn in a circle with AB = AC and ∠BAC = 40°. E is a point on the minor arc AC. Find ∠ABC, ∠AEC and ∠BEC, giving a reason for each. [3]
+OR
+L Two circles of radii 15 cm and 20 cm intersect, and their common chord is 24 cm long. Find the distance between their centres when the centres are (i) on opposite sides of the common chord, (ii) on the same side of it. [3]
+## SECTION D – Long Answer Questions (2 × 5 = 10)
+Q 16|(a) If x + y + z = 9, xy + yz + zx = 23 and xyz = 15, find the values of x² + y² + z² and x³ + y³ + z³. (3) // (b) Factorise: a³ − b³ + 1 + 3ab. (2) [5]
+OR
+L (a) Factorise x⁴ + 4 by writing it as a difference of two squares. (2) // (b) When x³ + 2x² − 5ax − 7 is divided by (x + 1) the remainder is R₁, and when x³ + ax² − 12x + 6 is divided by (x − 2) the remainder is R₂. If 2R₁ + R₂ = 6, find the value of a. (3) [5]
+Q 17|In an acute triangle ABC, the altitudes BE and CF (E on AC, F on AB) meet at H. // (i) Prove that the points B, C, E and F lie on a circle. (2) // (ii) Prove that the points A, F, H and E lie on a circle. (1) // (iii) If ∠BAC = 55° and ∠ABC = 65°, find ∠AEF and ∠BHC. (2) [5]
+OR
+L (a) ABCD is a parallelogram. A circle through A and B meets AD at P and BC at Q. Prove that P, Q, C and D are concyclic. (3) // (b) AB is a diameter of a circle of radius 13 cm. A chord CD is perpendicular to AB and meets it at M, where OM = 5 cm. Find the length of CD and the area of the quadrilateral ACBD. (2) [5]
+## SECTION E – Case-Based Question (4)
+Q 18|Read the passage and answer the questions that follow.
+P On sports day at a school in Sitapur, Rohan throws a ball straight up from the ground. His science teacher tells the class that the height of the ball above the ground after t seconds is given by the polynomial h(t) = −5t² + 20t metres, until the ball comes back to the ground.
+L (i) Write the degree of h(t) and name the type of polynomial. [1]
+L (ii) Find h(1) and h(3). What do the two answers tell you about the ball? [1]
+L (iii) Factorise h(t). Use it to find when the ball comes back to the ground, and check by the Factor Theorem that (t − 4) is a factor of h(t). [2]

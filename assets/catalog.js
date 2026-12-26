@@ -192,6 +192,11 @@ window.CATALOG = {
           "updated": "2026-12-05",
           "weekly": [
             {
+              "href": "weekly-tests/2026-12-26-maths/Weekly_Maths_Test_2026-12-26.pdf",
+              "label": "Weekly Test – 26 Dec 2026",
+              "date": "2026-12-26"
+            },
+            {
               "href": "weekly-tests/2026-12-20-maths/Weekly_Maths_Test_2026-12-20.pdf",
               "label": "Weekly Test – 20 Dec 2026",
               "date": "2026-12-20"
@@ -394,6 +399,11 @@ window.CATALOG = {
           ],
           "updated": "2026-12-05",
           "weekly": [
+            {
+              "href": "weekly-tests/2026-12-26-maths/Weekly_Maths_Test_2026-12-26.pdf",
+              "label": "Weekly Test – 26 Dec 2026",
+              "date": "2026-12-26"
+            },
             {
               "href": "weekly-tests/2026-12-20-maths/Weekly_Maths_Test_2026-12-20.pdf",
               "label": "Weekly Test – 20 Dec 2026",
@@ -600,6 +610,18 @@ window.CATALOG = {
             }
           ],
           "updated": "2026-12-20"
+        },
+        {
+          "num": null,
+          "title": "Week of 21 Dec – 27 Dec 2026: Maths",
+          "notes": [],
+          "tests": [
+            {
+              "href": "weekly-tests/2026-12-26-maths/Weekly_Maths_Test_2026-12-26.pdf",
+              "label": "Weekly Test – 26 Dec 2026"
+            }
+          ],
+          "updated": "2026-12-26"
         }
       ]
     }
